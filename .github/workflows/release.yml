@@ -87,6 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: verify
     permissions:
+      actions: read # deploy-pages reads the uploaded artifact
       pages: write
       id-token: write
     environment:
