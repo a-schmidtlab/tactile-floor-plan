@@ -88,7 +88,7 @@ The IFC class decides most elements (`IfcWall` is a wall). Elements whose class 
 |---|---|---|
 | `classification` | `IfcClassificationReference` attached with `IfcRelAssociatesClassification`: system name and code | NL-SfB code "21.12" |
 | `layer` | codes or words in the presentation layer name | DIN 276 "2 \| 331 \| Exterior walls" |
-| `keyword` | words anywhere in the layer name (last resort) | "wall", "Wand" |
+| `keyword` | words anywhere in the layer name (last resort) | "wall", "Wand" <!-- lang-ok --> |
 
 **Order** (see [methods.md](methods.md#2-classifying-elements)): space, window and door classes; a stair class, then stair rules; ignored classes, then ignore rules; wall classes; the first wall, window or door rule; for parts and proxies the category of the aggregating element, then keywords (wall before stair before window); otherwise the element is not used. Within the rules, classification references come before layer rules.
 
