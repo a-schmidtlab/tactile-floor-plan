@@ -8,25 +8,40 @@
 // and import, settings kept after reopening). Every step is audited with axe-core in the
 // light and dark theme, and screenshots are taken at three widths.
 //
-//   node tests/e2e/workflow.mjs [--lang en,de] [--out test-output/e2e]
+//   node tests/e2e/workflow.mjs [--lang en,de] [--out test-output/e2e] [--target dev|file|hosted]
+//
+// Targets: dev = the source files (app/) from a local server, with axe-core audits; file = the
+// single-file build opened from disk (file://); hosted = the single-file build served as index.html
+// like GitHub Pages, with the network switched off after loading; live = the same against the
+// published site (--url, default the project's GitHub Pages address). For the build, every request is
+// recorded (only the document itself, blob: and data: are allowed), browser storage is inspected,
+// an injected external script must be blocked by the Content-Security-Policy, and a browser without
+// WebAssembly must get a message. Run "node tools/build.mjs" first.
 //
 // Fails on console errors, failed checks or serious/critical accessibility violations.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { ROOT, startServer, chromePath } from "./support.mjs";
+import { ROOT, startServer, startFileServer, chromePath } from "./support.mjs";
 
 const require = createRequire(import.meta.url);
 const puppeteer = (await import(require.resolve("puppeteer-core"))).default;
 const AXE = require.resolve("axe-core/axe.min.js");
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
 const LANGS = arg("--lang", "en,de").split(",");
-const OUT = path.resolve(arg("--out", path.join(ROOT, "test-output", "e2e")));
+const TARGET = arg("--target", "dev"); // dev | file | hosted | live
+const BUILD = TARGET !== "dev";
+const LIVE_URL = arg("--url", "https://a-schmidtlab.github.io/tactile-floor-plan/");
+const OUT = path.resolve(arg("--out", path.join(ROOT, "test-output", BUILD ? `e2e-${TARGET}` : "e2e")));
+const BUILT = path.join(ROOT, "dist", "tactile-floor-plan.html");
+if (BUILD && TARGET !== "live" && !existsSync(BUILT)) { console.error(`${BUILT} missing – run "node tools/build.mjs" first`); process.exit(2); }
 const IFC = path.join(ROOT, "fixtures/synthetic/apartment.ifc");
 const PDF = path.join(ROOT, "fixtures/synthetic/apartment-guide-paths.pdf");
 const WIDTHS = [1400, 1000, 800];
 
-const { server, url } = await startServer();
+const { server, url } = TARGET === "hosted" ? await startFileServer(BUILT) : await startServer();
+const START = TARGET === "dev" ? `${url}/app/` : TARGET === "file" ? `file://${BUILT}` : TARGET === "live" ? LIVE_URL : url;
+console.log(`target ${TARGET}: ${START}`);
 const browser = await puppeteer.launch({ executablePath: chromePath(), args: ["--no-sandbox"], protocolTimeout: 600000 });
 const failures = [];
 const fail = (lang, msg) => { failures.push(`[${lang}] ${msg}`); console.log(`  ✗ ${msg}`); };
@@ -40,7 +55,11 @@ for (const lang of LANGS) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1400, height: 950 });
   const errors = [];
-  page.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !/WEB-IFC/.test(m.text())) errors.push(`${m.type()}: ${m.text()}`); });
+  // the injected script of the CSP test is expected to be refused
+  page.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !/WEB-IFC/.test(m.text()) && !/example\.org/.test(m.text())) errors.push(`${m.type()}: ${m.text()}`); });
+  // requests that were actually carried out (a request blocked by the Content-Security-Policy is not)
+  const requests = [];
+  page.on("requestfinished", (r) => requests.push(r.url()));
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.stack || e.message}`));
   // no transitions: axe must not measure colours in the middle of a transition (also tests prefers-reduced-motion)
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
@@ -62,6 +81,7 @@ for (const lang of LANGS) {
   const check = (cond, msg) => { if (cond) console.log(`  ✓ ${msg}`); else fail(lang, msg); };
 
   async function audit(name) {
+    if (BUILD) return; // the build's Content-Security-Policy forbids injecting axe; the interface is the same as in dev
     if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ path: AXE });
     for (const theme of ["light", "dark"]) {
       await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
@@ -80,10 +100,24 @@ for (const lang of LANGS) {
     await page.setViewport({ width: 1400, height: 950 });
   }
 
-  await page.goto(`${url}/app/`, { waitUntil: "load" });
+  await page.goto(START, { waitUntil: "load" });
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: "load" });
-  await page.waitForFunction(() => document.body.dataset.ready === "1", { timeout: 30000 });
+  await page.waitForFunction(() => document.body.dataset.ready === "1", { timeout: 60000 });
+  if (BUILD) {
+    // the Content-Security-Policy blocks scripts from other origins
+    const blocked = await page.evaluate(() => new Promise((resolve) => {
+      document.addEventListener("securitypolicyviolation", (e) => resolve(e.blockedURI), { once: true });
+      const s = document.createElement("script");
+      s.src = "https://example.org/x.js";
+      document.head.appendChild(s);
+      setTimeout(() => resolve(null), 3000);
+    }));
+    check(String(blocked).startsWith("https://example.org"), "injected external script blocked by the Content-Security-Policy");
+    check(!requests.some((r) => r.includes("example.org")), "no request to the external origin");
+    check((await page.evaluate(() => globalThis.TFP_VERSION)) === JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8")).version, "version injected by the build");
+  }
+  if (TARGET === "hosted" || TARGET === "live") await page.setOfflineMode(true);
   check(await page.$eval("html", (e) => e.lang) === lang, `interface language ${lang}`);
   check((await text(".privacy-note")).length > 20, "privacy statement shown in step 1");
   await audit("step 1");
@@ -275,6 +309,15 @@ for (const lang of LANGS) {
   if (legend) check(readFileSync(path.join(out, legend), "utf8").includes(lang === "de" ? "gegenlesen" : "proof-read"), "legend in the interface language");
   const project = got.find((f) => f.endsWith(".tfp.json"));
   check(!!project && JSON.parse(readFileSync(path.join(out, project), "utf8")).format === "tactile-floor-plan-project", "project file saved");
+  if (BUILD) {
+    const version = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8")).version;
+    const ifcFile = got.find((f) => f.endsWith(".ifc"));
+    check(readFileSync(path.join(out, ifcFile), "utf8").includes(`'${version}','Tactile Floor Plan'`), `version ${version} in the IFC export (IfcApplication)`);
+    check(JSON.parse(readFileSync(path.join(out, project), "utf8")).app_version === version, `version ${version} in the project file`);
+    await click("#aboutButton");
+    check((await text("#appVersion")) === version, `version ${version} in the About dialog`);
+    await page.keyboard.press("Escape");
+  }
 
   // ---- project round trip
   await (await page.$("#projectFile")).uploadFile(path.join(out, project));
@@ -299,6 +342,17 @@ for (const lang of LANGS) {
     await settle(n);
     check((await page.$eval("#profile", (e) => e.value)).startsWith("my-") && (await text("#profileSummary")) === summary, "imported profile gives identical settings");
   }
+
+  // ---- privacy: requests and storage after the whole workflow
+  if (BUILD) {
+    const doc = START.split("#")[0];
+    const foreign = [...new Set(requests.filter((r) => r !== doc && !r.startsWith("blob:") && !r.startsWith("data:")))];
+    check(!foreign.length, `only the document, blob: and data: requested${foreign.length ? `: ${foreign.join(", ")}` : ""}`);
+    const keys = await page.evaluate(() => Object.keys(localStorage));
+    check(keys.length > 0 && keys.every((k) => k.startsWith("tfp:")), `only tfp: entries in local storage (${keys.length})`);
+    check((await page.cookies()).length === 0 && (await page.evaluate(() => document.cookie)) === "", "no cookies");
+  }
+  if (TARGET === "hosted" || TARGET === "live") await page.setOfflineMode(false);
 
   // ---- settings kept after reopening the app
   await page.reload({ waitUntil: "load" });
@@ -345,6 +399,18 @@ for (const lang of LANGS) {
   }
 
   if (errors.length) fail(lang, `console: ${errors.join(" | ")}`);
+  await page.close();
+}
+
+// ---- a browser without WebAssembly gets a message (build only)
+if (BUILD) {
+  const page = await browser.newPage();
+  await page.evaluateOnNewDocument(() => { delete globalThis.WebAssembly; });
+  await page.goto(START, { waitUntil: "load" });
+  await page.waitForFunction(() => document.body.dataset.boot === "failed", { timeout: 20000 }).catch(() => {});
+  const msg = await page.$eval("#bootError", (e) => (e.hidden ? "" : e.textContent));
+  if (msg.includes("WebAssembly") && /Chrome/.test(msg)) console.log("  ✓ without WebAssembly: message names the missing feature and supported browsers");
+  else fail("all", `without WebAssembly: no message (${msg})`);
   await page.close();
 }
 

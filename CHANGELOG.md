@@ -30,6 +30,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Scale presets 1:50, 1:96, 1:100, 1:125, 1:192, 1:200; any whole number is accepted.
 - JSON schemas for all data files (`app/profiles/schemas/`); imports report the line of an error.
 - Documentation: braille, profiles and rule sets; tool `tools/update-golden.mjs` for reviewed golden updates.
+- Single-file build (`npm run build`): the whole app in one HTML file that runs from disk and offline, reproducible (two builds are byte-identical), with SHA-256 checksum, a Content-Security-Policy that forbids every external origin, and a message for browsers that lack a required feature or block workers for files opened from disk.
+- Hosted version on GitHub Pages (the same file) and a release workflow on version tags: checks, tests, double build, browser test against the built file from disk and hosted with the network switched off, release files, Pages.
+- Browser test of the build: only the document, `blob:` and `data:` are requested during the whole workflow, only `tfp:` entries in local storage, no cookies, an injected external script is blocked.
+- Documentation: full README, printing, IFC export guide, troubleshooting with every message of the app, documentation index, releasing.
 
 ### Changed
 

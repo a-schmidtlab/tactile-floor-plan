@@ -19,7 +19,8 @@ export class PdfLayerError extends Error {
   }
 }
 
-const open = (data) => pdfjs.getDocument({ data: new Uint8Array(data.slice(0)) }).promise;
+// isEvalSupported: false – the single-file build forbids eval by its Content-Security-Policy
+const open = (data) => pdfjs.getDocument({ data: new Uint8Array(data.slice(0)), isEvalSupported: false }).promise;
 // PDF.js 6: the configuration is iterable ([id, group]); older versions: getGroups()
 const groupsOf = (config) => (config[Symbol.iterator] ? [...config] : Object.entries(config.getGroups?.() || {}));
 

@@ -166,6 +166,18 @@ The public code uses these terms consistently (the private predecessor used Germ
 | low wall | parapet, window or curtain wall, printed lower than walls |
 | dots / diagonal / longitudinal grooves / smooth | the four textures |
 
+## Single-file build
+
+`tools/build.mjs` (`npm run build`) writes `dist/tactile-floor-plan.html` and its SHA-256 checksum:
+
+- `app/js/bundle-entry.js` (PDF.js worker module + `main.js`) and `app/js/worker.js` are bundled with esbuild as classic scripts (IIFE); language files, profiles and braille tables are part of the bundles.
+- The two bundles and `web-ifc.wasm` are gzip-compressed and Base64-embedded in a small start script, together with version, license and notices (`TFP_VERSION`, `TFP_LICENSES`).
+- The start script checks WebAssembly, Web Workers, `DecompressionStream` and blob URLs, and whether the browser lets a file opened from disk start a worker; otherwise it shows a message (English or German) with the hosted address. Then it unpacks the bundles, starts the worker from a blob URL (`TFP_WORKER_URL`, `TFP_WASM_BYTES`) and runs the interface.
+- A `Content-Security-Policy` meta tag allows only this start script (by hash), `blob:` and `data:` URLs and WebAssembly; nothing can be loaded from another origin. PDF.js runs on the main thread without eval.
+- The build is reproducible: no timestamps except `SOURCE_DATE_EPOCH` (default: time of the last commit). CI builds twice and compares the files byte by byte.
+
+The hosted version on GitHub Pages is the same file as `index.html` (see CONTRIBUTING.md, "Releasing").
+
 ## Testing
 
 ```bash
@@ -175,6 +187,7 @@ npm run test:golden         # golden test on all public models (about 5 minutes)
 npm run check:repo          # repository rules
 npm run check:language      # English-only code and docs
 npm run check:links         # relative links in documentation
+npm run build && npm run test:e2e:build   # single-file build: whole wizard from disk and hosted, network, storage, CSP
 node tools/export-samples.mjs && python tools/validate_exports.py   # IFC schema validation and DXF audit
 ```
 

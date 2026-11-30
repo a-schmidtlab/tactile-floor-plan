@@ -37,7 +37,9 @@
     "fixtures": "node tools/fetch-fixtures.mjs",
     "test:golden": "node tools/run-golden.mjs",
     "i18n:check": "node tools/i18n-check.mjs --require de",
+    "build": "node tools/build.mjs",
     "test:e2e": "node tests/e2e/workflow.mjs",
+    "test:e2e:build": "node tests/e2e/workflow.mjs --target file && node tests/e2e/workflow.mjs --target hosted",
     "browser": "npx @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/tfp-browser"
   },
   "devDependencies": {

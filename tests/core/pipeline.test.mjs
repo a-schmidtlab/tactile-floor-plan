@@ -282,6 +282,7 @@ describe("exports", () => {
     const text = new TextDecoder().decode(bytes);
     assert.match(text, new RegExp(`IFCPROPERTYSET\\('[^']+',#\\d+,'${IFC_PSET}'`));
     assert.match(text, /IFCPRESENTATIONLAYERASSIGNMENT\('TFP Plate and walls'/);
+    assert.match(text, /IFCAPPLICATION\(#\d+,'0\.1\.0','Tactile Floor Plan','TactileFloorPlan'\)/, "version in IfcApplication");
     const { readIfc } = await import("../../app/js/core/ifc-reader.js");
     const W = await loadWebIfc();
     const log = console.log; console.log = () => {};

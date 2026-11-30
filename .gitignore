@@ -18,6 +18,7 @@ test-output/
 
 # Build output (published as release assets, not committed)
 dist/
+dist-check/
 
 # Dependencies and caches
 node_modules/

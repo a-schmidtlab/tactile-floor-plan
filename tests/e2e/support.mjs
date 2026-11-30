@@ -23,6 +23,18 @@ export async function startServer(root = ROOT) {
   return { server, url: `http://127.0.0.1:${server.address().port}` };
 }
 
+/** Serves one file as "/" and "/index.html", like the hosted version on GitHub Pages. */
+export async function startFileServer(file) {
+  const server = http.createServer((req, res) => {
+    const p = new URL(req.url, "http://x").pathname;
+    if (p !== "/" && p !== "/index.html") { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    res.end(readFileSync(file));
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  return { server, url: `http://127.0.0.1:${server.address().port}/` };
+}
+
 /** Path of a headless Chrome: TFP_CHROME, or the newest chrome-headless-shell installed by
  *  "npx @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/tfp-browser". */
 export function chromePath() {

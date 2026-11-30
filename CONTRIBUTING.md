@@ -36,6 +36,8 @@ npm run check:links                     # relative links in Markdown files
 npm run i18n:check                      # language files complete and consistent
 npm run browser                         # install a headless Chrome for the browser test (once)
 npm run test:e2e                        # whole wizard in the browser, all languages, accessibility audit
+npm run build                           # single-file build: dist/tactile-floor-plan.html (+ .sha256)
+npm run test:e2e:build                  # whole wizard with the built file, from disk and hosted (offline)
 ```
 
 To try the app from source, serve the repository root with any static web server, e.g. `python3 -m http.server`, and open <http://localhost:8000/app/>.
@@ -56,6 +58,24 @@ Maintainers who work with client projects can keep a list of private terms (clie
 - **Libraries:** only pinned versions that have been published for at least two weeks, vendored under `app/vendor/`. No runtime downloads, CDNs or external resources: the app must work offline.
 - **Commits:** imperative subject line (`Add DXF layer for plates`), body explaining why.
 - **Accessibility:** the app itself must stay fully usable by keyboard and screen reader.
+
+## Releasing (maintainers)
+
+1. Update `CHANGELOG.md`: move the entries of "Unreleased" to a section `## [x.y.z] – YYYY-MM-DD` (SemVer: a change of the project-file format or of export identifiers that old versions cannot read is a major version).
+2. Set the version in `package.json` (and `package-lock.json`, e.g. `npm version x.y.z --no-git-tag-version`), commit, push.
+3. Tag and push the tag: `git tag vx.y.z && git push origin vx.y.z`. Pre-releases use `vx.y.z-rc.n`.
+4. The workflow `release.yml` runs all checks and tests, builds twice and compares, runs the browser test against the built file from disk and hosted, uploads the release files (`tactile-floor-plan.html`, `.sha256`, `release-notes.md`) as artifact "release", and deploys the file to GitHub Pages.
+5. Create the release from the artifact with the project's account:
+
+   ```bash
+   gh run download <run id> --name release --dir release
+   gh release create vx.y.z release/tactile-floor-plan.html release/tactile-floor-plan.html.sha256 \
+     --title "Tactile Floor Plan x.y.z" --notes-file release/release-notes.md [--prerelease]
+   ```
+
+6. Check the hosted version: `node tests/e2e/workflow.mjs --target live`.
+
+Rollback: delete the release and push the previous tag's build to Pages by re-running its release workflow.
 
 ## Pull requests and authorship
 

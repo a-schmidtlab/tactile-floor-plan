@@ -72,6 +72,33 @@ jobs:
           path: test-output/e2e/**/*.png
           if-no-files-found: ignore
 
+  build:
+    name: Single-file build (reproducible, browser test from disk and hosted)
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # build date = time of the last commit
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build twice, compare
+        run: |
+          node tools/build.mjs
+          node tools/build.mjs --out dist-check
+          cmp dist/tactile-floor-plan.html dist-check/tactile-floor-plan.html
+      - name: Install headless Chrome
+        run: npm run browser
+      - name: Whole wizard with the built file
+        run: npm run test:e2e:build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: single-file-build
+          path: dist/tactile-floor-plan.html*
+
   golden:
     name: Golden test on all public models
     runs-on: ubuntu-latest
