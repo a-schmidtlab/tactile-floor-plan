@@ -1,0 +1,29 @@
+name: Printer, room types or layer rules
+description: Request a printer preset, room-type keywords for your language, or layer/classification rules used in your country or office.
+labels: ["profiles"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is missing?
+      options:
+        - Printer preset
+        - Room-type keywords
+        - Layer or classification rules (e.g. a national standard)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: |
+        Printer: vendor, model, bed size and a link to the manufacturer's data sheet.
+        Room types: room names as they appear in your models and which type they should be (wet room, kitchen, circulation, living, service, no tile).
+        Layer rules: name of the standard or convention, codes and their meaning, a link to its definition.
+    validations:
+      required: true
+  - type: input
+    id: exporter
+    attributes:
+      label: BIM program used (for room types and layer rules)
+      placeholder: "Revit 2026"

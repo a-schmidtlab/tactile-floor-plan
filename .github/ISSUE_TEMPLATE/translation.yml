@@ -1,0 +1,30 @@
+name: Translation or braille review
+description: Offer a translation of the interface, or review a braille table.
+labels: ["translation"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to contribute?
+      options:
+        - Translation of the interface
+        - Review of an existing braille table
+        - New braille table
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language and region
+      placeholder: "Dutch (Netherlands)"
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: Your background
+      description: For braille, please say whether you read braille yourself or work as a braille transcriber or teacher, and which standard you follow.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Git pre-push hook: runs the repository check before anything leaves this machine.
+# Install once per clone:   git config core.hooksPath tools/hooks
+#
+# Maintainers can keep a private denylist (client names, project codes, people) OUTSIDE
+# the repository. It is used when TFP_PRIVATE_DENYLIST is set, or when the default file
+# ~/.config/tactile-floor-plan/private-denylist.txt exists.
+
+DEFAULT_LIST="$HOME/.config/tactile-floor-plan/private-denylist.txt"
+if [ -z "$TFP_PRIVATE_DENYLIST" ] && [ -f "$DEFAULT_LIST" ]; then
+  TFP_PRIVATE_DENYLIST="$DEFAULT_LIST"
+  export TFP_PRIVATE_DENYLIST
+fi
+
+node tools/check-repo.mjs || {
+  echo "pre-push: repository check failed, push aborted." >&2
+  exit 1
+}

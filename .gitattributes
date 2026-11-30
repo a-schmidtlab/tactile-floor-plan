@@ -1,0 +1,11 @@
+# Normalise text files to LF in the repository and in working copies.
+* text=auto eol=lf
+
+# Binary files
+*.wasm binary
+*.png binary
+*.jpg binary
+*.webp binary
+
+# Vendored libraries are byte-exact copies (checked by SHA-256): never touch line endings.
+app/vendor/** -text

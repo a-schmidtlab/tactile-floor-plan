@@ -1,0 +1,47 @@
+{
+  "name": "tactile-floor-plan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn IFC building models into 3D-printable tactile floor plans for blind and partially sighted people. Runs offline in the browser.",
+  "keywords": [
+    "tactile",
+    "floor plan",
+    "braille",
+    "accessibility",
+    "blind",
+    "IFC",
+    "BIM",
+    "3D printing",
+    "3MF"
+  ],
+  "homepage": "https://github.com/a-schmidtlab/tactile-floor-plan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a-schmidtlab/tactile-floor-plan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/a-schmidtlab/tactile-floor-plan/issues"
+  },
+  "license": "MIT",
+  "author": "schmidtlab",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "vendor": "node tools/vendor.mjs",
+    "check:repo": "node tools/check-repo.mjs",
+    "check:links": "node tools/check-links.mjs"
+  },
+  "devDependencies": {
+    "@puppeteer/browsers": "3.2.6",
+    "earcut": "3.2.4",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2",
+    "jsts": "2.12.1",
+    "pdfjs-dist": "6.4.299",
+    "puppeteer-core": "25.13.0",
+    "web-ifc": "0.0.78"
+  }
+}
