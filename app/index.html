@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title data-i18n="app.title">Tactile Floor Plan</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip-link" href="#panelTitle" data-i18n="skip.workspace">Skip to workspace</a>
+<a class="skip-link" href="#canvas" data-i18n="skip.preview">Skip to preview</a>
+
+<header class="header">
+  <div class="app-brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><g fill="var(--on-accent)"><circle cx="11" cy="9.5" r="2.4"/><circle cx="11" cy="16" r="2.4"/><circle cx="21" cy="16" r="2.4"/><circle cx="21" cy="22.5" r="2.4"/></g></svg>
+    <div class="brand-text"><span class="brand-name" data-i18n="app.name">Tactile Floor Plan</span><span class="brand-sub" data-i18n="app.tagline">tactile floor plans from IFC</span></div>
+  </div>
+  <div class="file-chip" id="fileChip" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span id="fileChipText"></span>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="button quiet" data-choose-project data-i18n-attr="title:header.openProject.title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="wide-only" data-i18n="header.openProject">Open project</span></button>
+    <button type="button" class="button quiet" id="saveProject" data-save-project disabled data-i18n-attr="title:header.saveProject.title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="wide-only" data-i18n="header.saveProject">Save project</span></button>
+    <label class="language-switch">
+      <span class="sr-only" data-i18n="header.language">Language</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <select id="language"></select>
+    </label>
+    <button type="button" class="button quiet" id="themeButton">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span id="themeText" class="wide-only">Auto</span></button>
+    <button type="button" class="button quiet" id="helpButton" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></svg><span class="wide-only" data-i18n="header.help">Help</span></button>
+    <button type="button" class="button quiet" id="aboutButton" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg><span class="wide-only" data-i18n="header.about">About</span></button>
+  </div>
+  <input type="file" id="ifcFile" accept=".ifc,.IFC" hidden>
+  <input type="file" id="projectFile" accept=".json,application/json" hidden>
+</header>
+
+<nav class="stepper" data-i18n-attr="aria-label:nav.steps">
+  <ol id="stepList"></ol>
+</nav>
+
+<main class="workspace">
+  <section class="panel" aria-labelledby="panelTitle">
+    <div class="panel-header">
+      <p class="step-nr" id="stepNr"></p>
+      <h1 id="panelTitle" tabindex="-1"></h1>
+    </div>
+
+    <div class="panel-content" id="panelContent">
+      <div class="banner error" id="errorBanner" role="alert" hidden>
+        <span class="message-icon" aria-hidden="true">×</span><span class="banner-text"></span>
+        <button type="button" class="icon-button" id="errorClose" data-i18n-attr="aria-label:error.close">✕</button>
+      </div>
+      <div class="step-messages" id="stepMessages" aria-live="polite" hidden></div>
+
+      <!-- Step 1: load model -->
+      <section class="step" data-step="1" data-i18n-attr="aria-label:step.load.name">
+        <p class="intro" data-i18n-html="step.load.intro">Open the architectural model as an <b>IFC file</b> (for example exported from Archicad, Revit or Vectorworks).</p>
+        <p class="privacy-note" data-i18n="step.load.privacy">Your files are processed on this computer and never uploaded.</p>
+        <div class="dropzone" id="dropzone">
+          <svg class="dropzone-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30v8h28v-8 M24 8v22 M16 16l8-8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="dropzone-text" data-i18n="step.load.drop">Drag an IFC file here</p>
+          <p class="small" data-i18n="step.load.or">or</p>
+          <button type="button" class="button primary large" data-choose-ifc data-i18n="step.load.choose">Choose IFC file …</button>
+        </div>
+        <div class="card" id="modelInfo" hidden></div>
+        <div class="card quiet-card">
+          <h3 data-i18n="step.load.continue.title">Continue working</h3>
+          <p class="small" data-i18n-html="step.load.continue.text">Settings are remembered automatically per IFC file in this browser. A saved project file (<code>.tfp.json</code>) can be opened after the IFC file has been loaded.</p>
+          <button type="button" class="button" data-choose-project data-i18n="step.load.openProject">Open project …</button>
+        </div>
+        <details class="tips">
+          <summary data-i18n="tips.summary">What to look out for</summary>
+          <ul>
+            <li data-i18n="step.load.tip1">IFC2x3 and IFC4 are supported; the length unit of the file is detected.</li>
+            <li data-i18n="step.load.tip2">Spaces (IfcSpace) with names become the room tiles. Without spaces, rooms are derived from the walls.</li>
+            <li data-i18n="step.load.tip3">Large files (100 MB) take about 10 seconds.</li>
+            <li data-i18n="step.load.tip4">Notes about the file (for example unusual storey elevations) appear at the top of this step.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Step 2: storey -->
+      <section class="step" data-step="2" data-i18n-attr="aria-label:step.storey.name" hidden>
+        <p class="intro" data-i18n="step.storey.intro">Each storey becomes its own tactile model. Choose the storey and check the braille title on the strip at the bottom of the model.</p>
+        <fieldset class="group">
+          <legend data-i18n="step.storey.legend">Storey</legend>
+          <div class="storey-list" id="storeyList"></div>
+        </fieldset>
+        <div class="field">
+          <label for="title"><span data-i18n="step.storey.title">Title in braille</span> <span class="quiet" data-i18n="step.storey.titleWhere">(strip at the bottom)</span></label>
+          <input id="title" type="text" data-i18n-attr="placeholder:step.storey.titlePlaceholder" placeholder="e.g. og 2" autocomplete="off" spellcheck="false" aria-describedby="titleHelp">
+          <p class="small" id="titleHelp"><span data-i18n="braille.check">Check:</span> <span class="braille-text large" id="titleBraille">–</span></p>
+        </div>
+        <details class="tips">
+          <summary data-i18n="tips.summary">What to look out for</summary>
+          <ul>
+            <li data-i18n="step.storey.tip1">Storeys without spaces in the IFC: the tiles are derived from the walls and numbered – give them names in step 4.</li>
+            <li data-i18n="step.storey.tip2">Keep the title short (for example "og 2"). Uncontracted braille, lower case.</li>
+            <li data-i18n="step.storey.tip3">The check shows the dots as Unicode braille.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Step 3: align and crop -->
+      <section class="step" data-step="3" data-i18n-attr="aria-label:step.align.name" hidden>
+        <p class="intro" data-i18n="step.align.intro">Decide how the model lies in front of the person exploring it, and choose scale, section height and, if needed, a crop. The chamfered corner marks the top left.</p>
+        <fieldset class="group" id="rotationGroup">
+          <legend data-i18n="step.align.rotation">Rotation</legend>
+          <div class="segments">
+            <label><input type="radio" name="rotation" value="0" checked><span>0°</span></label>
+            <label><input type="radio" name="rotation" value="90"><span>90°</span></label>
+            <label><input type="radio" name="rotation" value="180"><span>180°</span></label>
+            <label><input type="radio" name="rotation" value="270"><span>270°</span></label>
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <label for="scale" data-i18n="field.scale">Scale</label>
+            <span class="unit-field prefix"><span>1:</span><input id="scale" class="scale-field" type="number" min="20" max="500" step="10" value="100" inputmode="numeric"></span>
+          </div>
+          <div class="field">
+            <label for="sectionHeight" data-i18n="step.align.sectionHeight">Section height above floor</label>
+            <span class="unit-field"><input id="sectionHeight" type="number" min="0.3" max="2.5" step="0.05" value="1.1" inputmode="decimal"><span>m</span></span>
+          </div>
+        </div>
+        <div id="variantBox"></div>
+
+        <h2 class="section-title" data-i18n="step.align.cropTitle">Crop in the preview</h2>
+        <p class="small" data-i18n="step.align.cropHelp">Choose a tool, then mark two corners of a rectangle in the preview – with the mouse or with the arrow keys and Enter. Esc cancels.</p>
+        <div class="tool-list">
+          <div class="tool-card">
+            <button type="button" class="button" data-tool="crop" aria-pressed="false" data-i18n="tool.crop">Crop</button>
+            <p class="small" data-i18n="tool.crop.help">Only this area goes on the model (for example one flat).</p>
+          </div>
+          <div class="tool-card">
+            <button type="button" class="button" data-tool="area" aria-pressed="false" data-i18n="tool.area">Add area</button>
+            <p class="small" data-i18n="tool.area.help">Include elements outside the rooms (balconies, canopies).</p>
+          </div>
+          <div class="tool-card">
+            <button type="button" class="button" data-tool="floor" aria-pressed="false" data-i18n="tool.floor">Floor level</button>
+            <div class="field compact">
+              <label for="floorLevel" data-i18n="tool.floor.field">Floor above storey</label>
+              <span class="unit-field"><input id="floorLevel" type="number" value="0" step="0.05" inputmode="decimal"><span>m</span></span>
+            </div>
+            <p class="small" data-i18n="tool.floor.help">Only needed when part of the building is cut wrongly: there the section is taken at this floor level plus the section height.</p>
+          </div>
+        </div>
+        <div id="cropBox" hidden>
+          <h3 class="small-title" data-i18n="step.align.added">Added</h3>
+          <ul class="list" id="cropList"></ul>
+        </div>
+
+        <details class="settings-box">
+          <summary data-i18n="step.align.dimensions">Heights and dimensions</summary>
+          <div class="dims-grid" id="dimensionFields"></div>
+          <button type="button" class="button quiet" id="dimensionsReset" data-i18n="step.align.reset">Reset to defaults</button>
+        </details>
+        <details class="tips">
+          <summary data-i18n="tips.summary">What to look out for</summary>
+          <ul>
+            <li data-i18n="step.align.tip1">A scale of 1:100 ("1 cm = 1 m") is easy to explain. A smaller scale saves print plates but makes rooms, doors and braille areas tighter.</li>
+            <li data-i18n="step.align.tip2">Section height 1.10 m: windows and parapets become low walls, doors become gaps.</li>
+            <li data-i18n="step.align.tip3">"Areas" in the preview toolbar shows the detected storey area and building parts with their own floor level.</li>
+            <li data-i18n="step.align.tip4">Walls must be clearly higher than tile plus texture (default 4 mm compared with 1.4 mm).</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Step 4: rooms -->
+      <section class="step" data-step="4" data-i18n-attr="aria-label:step.rooms.name" hidden>
+        <p class="intro" data-i18n="step.rooms.intro">Every room becomes its own tile with a texture and a braille label. Check names, room types and braille texts.</p>
+        <div class="row-between">
+          <p class="summary-line" id="roomCount"></p>
+          <div class="field compact search-field">
+            <label for="roomFilter" class="sr-only" data-i18n="step.rooms.filter">Filter rooms</label>
+            <input id="roomFilter" type="search" data-i18n-attr="placeholder:step.rooms.filterPlaceholder" placeholder="Search room …" autocomplete="off">
+            <span class="small" id="roomFilterInfo" aria-live="polite"></span>
+          </div>
+        </div>
+        <ul class="texture-legend" id="textureLegend" data-i18n-attr="aria-label:step.rooms.texturesUsed"></ul>
+        <div class="table-wrap">
+          <table id="roomTable">
+            <caption class="sr-only" data-i18n="step.rooms.caption">Rooms of the storey: tile, name, type with texture, braille text</caption>
+            <thead><tr><th scope="col"><span class="sr-only" data-i18n="step.rooms.colTile">Tile</span><span aria-hidden="true">✓</span></th><th scope="col" data-i18n="step.rooms.colName">Name</th><th scope="col" data-i18n="step.rooms.colType">Type · texture</th><th scope="col" data-i18n="step.rooms.colBraille">Braille</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <h2 class="section-title" data-i18n="step.rooms.derivedTitle">Rooms from walls</h2>
+        <p class="small" data-i18n="step.rooms.derivedHelp">For areas without spaces in the IFC: mark a rectangle in the preview – tiles with this name are created between the walls.</p>
+        <div class="tool-row">
+          <div class="field compact">
+            <label for="roomName" data-i18n="step.rooms.derivedName">Name</label>
+            <input id="roomName" type="text" value="Living">
+          </div>
+          <button type="button" class="button" data-tool="room" aria-pressed="false" data-i18n="tool.room">Rooms from walls</button>
+        </div>
+        <ul class="list" id="derivedList" hidden></ul>
+        <details class="tips">
+          <summary data-i18n="tips.summary">What to look out for</summary>
+          <ul>
+            <li data-i18n="step.rooms.tip1">The type determines texture and colour. Use at most 4–5 different textures so that they remain clearly distinguishable.</li>
+            <li data-i18n="step.rooms.tip2">Leave braille empty for automatic text (whole word, otherwise an abbreviation). "Too small": no text fits into the room.</li>
+            <li data-i18n-html="step.rooms.tip3"><b>Have braille texts proof-read by a braille reader before use.</b></li>
+            <li data-i18n="step.rooms.tip4">Untick = no tile (for example shafts). Type "no tile" has the same effect.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Step 5: guide paths -->
+      <section class="step" data-step="5" data-i18n-attr="aria-label:step.guide.name" hidden>
+        <p class="intro" data-i18n="step.guide.intro">Guide paths show the way through the building – as grooves in walking direction. This step is optional.</p>
+        <h2 class="section-title" data-i18n="step.guide.pdfTitle">Import from a PDF</h2>
+        <p class="small" data-i18n="step.guide.pdfHelp">A floor plan PDF of the same storey with its own layer for the guide paths. The position is aligned to the walls automatically.</p>
+        <div class="tool-row">
+          <div class="field compact">
+            <label for="pdfScale" data-i18n="step.guide.pdfScale">Scale of the PDF</label>
+            <span class="unit-field prefix"><span>1:</span><input id="pdfScale" type="number" value="100" min="10" max="1000" step="10" inputmode="numeric"></span>
+          </div>
+          <button type="button" class="button" id="pdfChoose" data-i18n="step.guide.pdfChoose">Choose PDF …</button>
+          <input type="file" id="pdfFile" accept=".pdf,application/pdf" hidden>
+        </div>
+        <div class="card" id="pdfSelection" hidden>
+          <h3><span data-i18n="step.guide.pdfLayersIn">Layers in</span> <span id="pdfName"></span></h3>
+          <fieldset class="group">
+            <legend class="small" data-i18n="step.guide.pdfLayersLegend">Tick the layers with the guide paths (suggestions are marked)</legend>
+            <div id="pdfLayerList" class="layer-list"></div>
+          </fieldset>
+          <div class="tool-row">
+            <div class="field compact">
+              <label for="pdfPage" data-i18n="step.guide.pdfPage">Page</label>
+              <span class="unit-field"><input id="pdfPage" type="number" value="1" min="1" step="1" inputmode="numeric"><span id="pdfPageInfo"></span></span>
+            </div>
+            <button type="button" class="button primary" id="pdfApply" data-i18n="step.guide.pdfApply">Import guide paths</button>
+            <button type="button" class="button quiet" id="pdfCancel" data-i18n="common.cancel">Cancel</button>
+          </div>
+        </div>
+        <h2 class="section-title" data-i18n="step.guide.drawTitle">Draw yourself</h2>
+        <p class="small" data-i18n="step.guide.drawHelp">Click points in the preview (or move the crosshair with the arrow keys and press Enter); double-click or Enter on the last point finishes, Esc cancels. Every segment gets grooves in its direction.</p>
+        <div class="tool-row">
+          <div class="field compact">
+            <label for="guideWidth" data-i18n="step.guide.width">Width</label>
+            <span class="unit-field"><input id="guideWidth" type="number" value="1.2" min="0.4" max="3" step="0.1" inputmode="decimal"><span>m</span></span>
+          </div>
+          <button type="button" class="button" data-tool="guide" aria-pressed="false" data-i18n="tool.guide">Draw guide path</button>
+        </div>
+        <h2 class="section-title" data-i18n="step.guide.listTitle">Guide paths of this storey</h2>
+        <p class="small" id="guideEmpty" data-i18n="step.guide.none">No guide paths yet.</p>
+        <ul class="list" id="guideList"></ul>
+        <details class="tips">
+          <summary data-i18n="tips.summary">What to look out for</summary>
+          <ul>
+            <li data-i18n="step.guide.tip1">Guide paths take precedence over the rooms they cross.</li>
+            <li data-i18n="step.guide.tip2">A new PDF replaces the guide paths imported from a PDF before; drawn ones stay.</li>
+            <li data-i18n="step.guide.tip3">If the PDF does not match (wall overlap below 30 %), check the storey and the scale of the PDF.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Step 6: print plates -->
+      <section class="step" data-step="6" data-i18n-attr="aria-label:step.plates.name" hidden>
+        <p class="intro" data-i18n="step.plates.intro">If the model is larger than the print bed, it is split into plates that are joined with puzzle joints.</p>
+        <div class="field">
+          <label for="bedPreset" data-i18n="step.plates.printer">Printer</label>
+          <select id="bedPreset"></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bedW" data-i18n="step.plates.bedWidth">Print bed width</label>
+            <span class="unit-field"><input id="bedW" type="number" value="325" step="5" min="50" inputmode="numeric"><span>mm</span></span>
+          </div>
+          <div class="field">
+            <label for="bedH" data-i18n="step.plates.bedDepth">Depth</label>
+            <span class="unit-field"><input id="bedH" type="number" value="320" step="5" min="50" inputmode="numeric"><span>mm</span></span>
+          </div>
+          <div class="field">
+            <label for="scale6" data-i18n="field.scale">Scale</label>
+            <span class="unit-field prefix"><span>1:</span><input id="scale6" class="scale-field" type="number" min="20" max="500" step="10" value="100" inputmode="numeric"></span>
+          </div>
+        </div>
+        <div class="card plate-info" id="plateInfo" aria-live="polite"></div>
+        <div class="button-grid">
+          <button type="button" class="button primary wide" id="tilingPropose" data-i18n="step.plates.propose">Split automatically</button>
+          <button type="button" class="button" id="tilingAddX" data-i18n-attr="aria-label:step.plates.addX.label"><span class="cut-icon vertical" aria-hidden="true"></span><span data-i18n="step.plates.addX">+ Vertical</span></button>
+          <button type="button" class="button" id="tilingAddY" data-i18n-attr="aria-label:step.plates.addY.label"><span class="cut-icon horizontal" aria-hidden="true"></span><span data-i18n="step.plates.addY">+ Horizontal</span></button>
+          <button type="button" class="button quiet wide" id="tilingNone" data-i18n="step.plates.none">No split</button>
+        </div>
+        <h2 class="section-title" data-i18n="step.plates.cuts">Cuts</h2>
+        <p class="small" id="cutsEmpty" data-i18n="step.plates.cutsEmpty">No cuts – the model is printed as one plate.</p>
+        <div class="cut-groups" id="cutList" role="group" data-i18n-attr="aria-label:step.plates.cuts"></div>
+        <p class="small" data-i18n="step.plates.cutsHelp">Drag cuts in the preview with the mouse or enter their position.</p>
+        <h2 class="section-title"><span data-i18n="step.plates.plates">Print plates</span> <span class="quiet" id="plateSummary"></span></h2>
+        <ul class="plate-list" id="plateList" data-i18n-attr="aria-label:step.plates.plates"></ul>
+        <details class="tips">
+          <summary data-i18n="tips.summary">What to look out for</summary>
+          <ul>
+            <li data-i18n="step.plates.tip1">"Split automatically" places the cuts so that they avoid rooms, braille and stairs; puzzle joints sit at free places.</li>
+            <li data-i18n="step.plates.tip2">Status: ✓ fits, ! fits with notes (split tile, cut braille, thin remainders), ✗ larger than the print bed.</li>
+            <li data-i18n="step.plates.tip3">Very many plates: choose a smaller scale or a crop instead of the whole storey.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Step 7: export -->
+      <section class="step" data-step="7" data-i18n-attr="aria-label:step.export.name" hidden>
+        <p class="intro" data-i18n="step.export.intro">Download the files for printing, for CAD and the companion sheet.</p>
+        <div class="card" id="exportInfo"></div>
+        <h2 class="section-title" data-i18n="step.export.print">For 3D printing</h2>
+        <div class="export-grid">
+          <button type="button" class="export-button primary" data-export="3mf" data-plate="all"><b data-i18n="export.3mfPlates">3MF per print plate</b><span data-i18n="export.3mfPlates.sub">one file per plate, parts with colours (multi-material)</span></button>
+          <button type="button" class="export-button" data-export="3mf" data-plate=""><b data-i18n="export.3mfWhole">3MF whole model</b><span data-i18n="export.3mfWhole.sub">not split, e.g. for checking</span></button>
+          <button type="button" class="export-button" data-export="stl" data-plate="all"><b data-i18n="export.stlPlates">STL per print plate</b><span data-i18n="export.stl.sub">ZIP with one STL per part</span></button>
+          <button type="button" class="export-button" data-export="stl" data-plate=""><b data-i18n="export.stlWhole">STL whole model</b><span data-i18n="export.stl.sub">ZIP with one STL per part</span></button>
+        </div>
+        <h2 class="section-title" data-i18n="step.export.cad">For CAD (Archicad, Revit, …)</h2>
+        <div class="export-grid">
+          <button type="button" class="export-button" data-export="ifc" data-plate=""><b data-i18n="export.ifc">IFC model size</b><span data-i18n="export.ifc.sub">every part as an object with colour, layer, room and braille</span></button>
+          <button type="button" class="export-button" data-export="ifc-original" data-plate=""><b data-i18n="export.ifcOriginal">IFC original position</b><span data-i18n="export.ifcOriginal.sub">at building scale, overlaying the source model</span></button>
+          <button type="button" class="export-button" data-export="dxf" data-plate=""><b data-i18n="export.dxf">DXF</b><span data-i18n="export.dxf.sub">2D top view with layers</span></button>
+        </div>
+        <h2 class="section-title" data-i18n="step.export.companion">Companion material and project</h2>
+        <div class="export-grid">
+          <button type="button" class="export-button" data-export="legend" data-plate=""><b data-i18n="export.legend">Legend</b><span data-i18n="export.legend.sub">companion sheet: braille texts, rooms, textures</span></button>
+          <button type="button" class="export-button" data-save-project><b data-i18n="export.project">Save project</b><span data-i18n="export.project.sub">all settings as .tfp.json</span></button>
+        </div>
+        <div class="card" id="exportLogBox" hidden>
+          <h3 data-i18n="step.export.downloaded">Downloaded</h3>
+          <ul class="log" id="exportLog"></ul>
+        </div>
+        <details class="tips" open>
+          <summary data-i18n="step.export.printTips">Printing notes</summary>
+          <ul>
+            <li data-i18n-html="step.export.tip1">Open the 3MF in Bambu Studio, OrcaSlicer or PrusaSlicer, answer "load as a single object with multiple parts" with <b>Yes</b> and assign filaments to the tiles – or print everything in one colour.</li>
+            <li data-i18n="step.export.tip2">Matte PLA, 0.2 mm layer height (textures possibly 0.12 mm), 15 % infill, no supports.</li>
+            <li data-i18n="step.export.tip3">Print one plate first and let it be explored by touch.</li>
+            <li data-i18n-html="step.export.tip4"><b>Have braille proof-read by a braille reader before use.</b></li>
+          </ul>
+        </details>
+      </section>
+    </div>
+
+    <nav class="panel-footer" data-i18n-attr="aria-label:nav.footer">
+      <button type="button" class="button" id="back"><span aria-hidden="true">←</span><span><span data-i18n="nav.back">Back</span><span class="footer-target"></span></span></button>
+      <button type="button" class="button primary" id="next"><span><span data-i18n="nav.next">Next</span><span class="footer-target"></span></span><span aria-hidden="true">→</span></button>
+    </nav>
+  </section>
+
+  <section class="preview" id="preview" data-i18n-attr="aria-label:preview.label">
+    <div class="toolbar" id="toolbar" role="toolbar" data-i18n-attr="aria-label:preview.tools">
+      <div class="button-group">
+        <button type="button" class="icon-button large" id="zoomIn" data-i18n-attr="aria-label:preview.zoomIn;title:preview.zoomIn.title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button type="button" class="icon-button large" id="zoomOut" data-i18n-attr="aria-label:preview.zoomOut;title:preview.zoomOut.title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button type="button" class="icon-button large" id="zoomFit" data-i18n-attr="aria-label:preview.fit;title:preview.fit.title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="toggle-group" role="group" data-i18n-attr="aria-label:preview.layers">
+        <label class="toggle"><input type="checkbox" id="layerTextures" checked><span data-i18n="preview.textures">Textures</span></label>
+        <label class="toggle"><input type="checkbox" id="layerBraille" checked><span data-i18n="preview.braille">Braille</span></label>
+        <label class="toggle"><input type="checkbox" id="layerNumbers"><span data-i18n="preview.numbers">Numbers</span></label>
+        <label class="toggle"><input type="checkbox" id="layerAids"><span data-i18n="preview.areas">Areas</span></label>
+      </div>
+    </div>
+    <div class="canvas-frame">
+    <div class="canvas" id="canvas" tabindex="0" data-i18n-attr="aria-label:preview.canvas" aria-describedby="previewLegend">
+      <div class="empty">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="6" width="108" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><path d="M30 56V26h26v30M56 40h34v16H30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><g fill="currentColor"><circle cx="40" cy="36" r="2"/><circle cx="40" cy="42" r="2"/><circle cx="46" cy="42" r="2"/></g></svg>
+        <p class="empty-title" data-i18n="preview.empty">No model yet</p>
+        <p data-i18n="preview.emptyDrop">Drag an IFC file here or</p>
+        <button type="button" class="button primary" data-choose-ifc data-i18n="step.load.choose">Choose IFC file …</button>
+      </div>
+    </div>
+    <div class="tool-hint" id="toolHint" hidden>
+      <span id="toolText" role="status"></span>
+      <form class="point-form" id="pointForm">
+        <label for="pointInput" class="sr-only" data-i18n="tool.pointInput">Point in metres (x, y)</label>
+        <input id="pointInput" type="text" inputmode="decimal" placeholder="x, y" autocomplete="off" spellcheck="false">
+        <button type="submit" class="small-button" data-i18n="tool.addPoint">Add point</button>
+      </form>
+      <button type="button" class="small-button" id="toolDone" hidden data-i18n="common.done">Done</button>
+      <button type="button" class="small-button" id="toolCancel" data-i18n="common.cancel">Cancel</button>
+    </div>
+    <div class="progress" id="progress" role="status" hidden>
+      <div class="box"><div id="progressText">…</div><progress id="progressBar" max="1" value="0"></progress></div>
+    </div>
+    </div>
+    <div class="statusbar">
+      <p class="preview-legend" id="previewLegend">
+        <span><i class="key wall" aria-hidden="true"></i><span data-i18n="legend.wall">Wall</span></span>
+        <span><i class="key window" aria-hidden="true"></i><span data-i18n="legend.window">Window/parapet</span></span>
+        <span><i class="key stair" aria-hidden="true"></i><span data-i18n="legend.stair">Stair</span></span>
+        <span><i class="key braille" aria-hidden="true"></i><span data-i18n="legend.braille">Braille</span></span>
+      </p>
+      <span class="status-text" id="status" data-i18n="status.noModel">No model loaded yet</span>
+      <button type="button" class="button quiet small-button" id="messagesButton" aria-expanded="false" aria-controls="messages"><span data-i18n="messages.button">Messages</span> <span class="counter" id="messagesCount" hidden></span><span class="sr-only" id="messagesHint"></span></button>
+    </div>
+    <div class="messages-window" id="messages" hidden>
+      <div class="messages-header"><h2 data-i18n="messages.all">All messages</h2><button type="button" class="icon-button" id="messagesClose" data-i18n-attr="aria-label:messages.close">✕</button></div>
+      <ul class="message-list" id="messageList"></ul>
+    </div>
+  </section>
+</main>
+
+<div class="drop-hint" aria-hidden="true"><div><span data-i18n="drop.title">Drop the file here</span><br><span class="drop-sub" data-i18n="drop.sub">IFC, project file (.json) or PDF for guide paths</span></div></div>
+<div class="sr-only" id="announce" aria-live="polite"></div>
+
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="dialog-header"><h2 id="helpTitle" data-i18n="help.title">How it works</h2><form method="dialog"><button class="icon-button" data-i18n-attr="aria-label:help.close">✕</button></form></div>
+  <ol class="help-steps">
+    <li data-i18n-html="help.step1"><b>Load model</b>: open the IFC file (architectural model, e.g. from Archicad). The file stays on this computer.</li>
+    <li data-i18n-html="help.step2"><b>Choose storey</b> and check the braille title.</li>
+    <li data-i18n-html="help.step3"><b>Align and crop</b>: rotation (top of the plan = top of the model), scale, section height, variants; crop, add area, floor level.</li>
+    <li data-i18n-html="help.step4"><b>Check rooms</b>: name, type (texture) and braille per room; rooms from walls for areas without spaces.</li>
+    <li data-i18n-html="help.step5"><b>Guide paths</b> (optional): import from a PDF or draw.</li>
+    <li data-i18n-html="help.step6"><b>Print plates</b>: choose the print bed, split automatically, adjust the cuts.</li>
+    <li data-i18n-html="help.step7"><b>Export</b> as 3MF (multi-colour), STL, IFC, DXF; legend; save the project.</li>
+  </ol>
+  <h3 data-i18n="help.previewTitle">Preview</h3>
+  <p data-i18n="help.preview">Black: walls (4 mm high), blue: windows, curtain walls and parapets (low wall), brown: stair ribs, coloured room tiles with texture, red dots: braille. Chamfered corner = top left.</p>
+  <p data-i18n="help.textures">Textures: dots = bathroom/WC, diagonal grooves = kitchen, longitudinal grooves = guide paths/corridors, smooth = other rooms.</p>
+  <h3 data-i18n="help.keyboardTitle">Keyboard</h3>
+  <ul class="keys">
+    <li data-i18n-html="help.key1"><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd>: through steps, fields and buttons</li>
+    <li data-i18n-html="help.key2">In the preview: <kbd>+</kbd> / <kbd>−</kbd> zoom, <kbd>0</kbd> show all, arrow keys pan (with <kbd>Shift</kbd> further)</li>
+    <li data-i18n-html="help.key3">Drawing tools: arrow keys move the crosshair, <kbd>Enter</kbd> sets a point, <kbd>Backspace</kbd> removes the last one, <kbd>Enter</kbd> on the last point finishes a guide path, <kbd>Esc</kbd> cancels</li>
+    <li data-i18n-html="help.key4"><kbd>Ctrl</kbd>+<kbd>S</kbd>: save the project</li>
+  </ul>
+  <p class="small" data-i18n="help.review">Have braille texts proof-read by a braille reader before use.</p>
+  <form method="dialog" class="dialog-footer"><button class="button primary" data-i18n="common.close">Close</button></form>
+</dialog>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div class="dialog-header"><h2 id="aboutTitle" data-i18n="about.title">About Tactile Floor Plan</h2><form method="dialog"><button class="icon-button" data-i18n-attr="aria-label:about.close">✕</button></form></div>
+  <p><span data-i18n="about.version">Version</span> <span id="appVersion"></span> · <a href="https://github.com/a-schmidtlab/tactile-floor-plan" rel="noopener" target="_blank">github.com/a-schmidtlab/tactile-floor-plan</a></p>
+  <p data-i18n="about.privacy">The app runs entirely in your browser. Your files are processed on this computer and never uploaded.</p>
+  <h3 id="licenseHeading" data-i18n="about.license">License</h3>
+  <pre class="license-text" id="licenseText" tabindex="0" role="region" aria-labelledby="licenseHeading"></pre>
+  <h3 id="noticesHeading" data-i18n="about.notices">Third-party notices</h3>
+  <pre class="license-text" id="noticesText" tabindex="0" role="region" aria-labelledby="noticesHeading"></pre>
+  <form method="dialog" class="dialog-footer"><button class="button primary" data-i18n="common.close">Close</button></form>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

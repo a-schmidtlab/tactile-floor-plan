@@ -10,6 +10,7 @@
 //   din276-parts.ifc          walls as proxies on DIN 276 layers and as aggregated parts, an ignored beam
 //   curtain-wall.ifc          curtain wall made of IfcMember and IfcPlate parts
 //   elevation-from-walls.ifc  both storeys placed at z = 0, upper walls at 3 m
+//   apartment-guide-paths.pdf vector PDF of the apartment with a wall layer and a guide-path layer
 //
 //   node tools/make-fixtures.mjs
 
@@ -236,6 +237,47 @@ const FIXTURES = {
     apartment(c, upper, { spaces: false });
   }),
 };
+
+// ------------------------------------------------------------------------------------ PDF with layers
+
+/**
+ * Vector PDF of the apartment's ground floor at 1:100 with two layers (optional content groups):
+ * "Walls" (black) and "Tactile guide paths" (a 1 m wide strip through the living room).
+ * Used to test the PDF import of guide paths.
+ */
+function guidePathPdf() {
+  const walls = [
+    [0, 0, 8, T_EXT], [0, 6 - T_EXT, 8, T_EXT], [0, T_EXT, T_EXT, 6 - 2 * T_EXT], [8 - T_EXT, T_EXT, T_EXT, 6 - 2 * T_EXT],
+    [5 - T_INT / 2, T_EXT, T_INT, 6 - 2 * T_EXT], [5 + T_INT / 2, 3 - T_INT / 2, 3 - T_INT / 2 - T_EXT, T_INT],
+  ];
+  const guide = [0.6, 2.0, 4.0, 1.0];
+  const pt = 72 / 25.4 * 10; // 1 m at 1:100 = 10 mm on paper
+  const margin = 20;
+  const W = (8 * pt + 2 * margin).toFixed(2), H = (6 * pt + 2 * margin).toFixed(2);
+  const rect = ([x, y, w, h]) => `${x} ${y} ${w} ${h} re f`;
+  const content = [
+    `q ${pt.toFixed(5)} 0 0 ${pt.toFixed(5)} ${margin} ${margin} cm`,
+    "/OC /oc1 BDC 0 0 0 rg", ...walls.map(rect), "EMC",
+    "/OC /oc2 BDC 0.9 0.45 0.35 rg", rect(guide), "EMC",
+    "Q",
+  ].join("\n");
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R /OCProperties << /OCGs [5 0 R 6 0 R] /D << /Order [5 0 R 6 0 R] /ON [5 0 R 6 0 R] >> >> >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Contents 4 0 R /Resources << /Properties << /oc1 5 0 R /oc2 6 0 R >> >> >>`,
+    `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
+    "<< /Type /OCG /Name (Walls) >>",
+    "<< /Type /OCG /Name (Tactile guide paths) >>",
+  ];
+  let pdf = "%PDF-1.5\n";
+  const offsets = [];
+  objects.forEach((o, i) => { offsets.push(pdf.length); pdf += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}`;
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return pdf;
+}
+FIXTURES["apartment-guide-paths.pdf"] = guidePathPdf;
 
 mkdirSync(OUT, { recursive: true });
 for (const [name, make] of Object.entries(FIXTURES)) {

@@ -35,10 +35,14 @@
     "check:links": "node tools/check-links.mjs",
     "check:language": "node tools/check-language.mjs",
     "fixtures": "node tools/fetch-fixtures.mjs",
-    "test:golden": "node tools/run-golden.mjs"
+    "test:golden": "node tools/run-golden.mjs",
+    "i18n:check": "node tools/i18n-check.mjs --require de",
+    "test:e2e": "node tests/e2e/workflow.mjs",
+    "browser": "npx @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/tfp-browser"
   },
   "devDependencies": {
     "@puppeteer/browsers": "3.2.6",
+    "axe-core": "4.14.0",
     "earcut": "3.2.4",
     "esbuild": "0.28.2",
     "fflate": "0.8.2",

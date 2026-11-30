@@ -42,4 +42,4 @@ Copyright Mozilla Foundation and contributors. The `pdfjs-dist` package contains
 
 ## Development tools (not distributed)
 
-The following packages are used only for testing and building and are not part of the app or the single-file build: `esbuild` (MIT), `puppeteer-core` (Apache-2.0), `@puppeteer/browsers` (Apache-2.0).
+The following packages are used only for testing and building and are not part of the app or the single-file build: `esbuild` (MIT), `puppeteer-core` (Apache-2.0), `@puppeteer/browsers` (Apache-2.0), `axe-core` (MPL-2.0, accessibility checks in the browser tests).
