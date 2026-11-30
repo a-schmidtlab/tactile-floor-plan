@@ -33,7 +33,12 @@ npm run test:golden                     # golden test on all public models (abou
 npm run check:repo                      # repository check (also runs in CI)
 npm run check:language                  # code and documentation in English
 npm run check:links                     # relative links in Markdown files
+npm run i18n:check                      # language files complete and consistent
+npm run browser                         # install a headless Chrome for the browser test (once)
+npm run test:e2e                        # whole wizard in the browser, all languages, accessibility audit
 ```
+
+To try the app from source, serve the repository root with any static web server, e.g. `python3 -m http.server`, and open <http://localhost:8000/app/>.
 
 Without the public models, the golden tests are skipped with a message; all other tests use the synthetic models in `fixtures/synthetic/` (regenerate them with `node tools/make-fixtures.mjs`). The export validation needs Python: `pip install ifcopenshell ezdxf`, then `node tools/export-samples.mjs && python tools/validate_exports.py`. See [docs/architecture.md](docs/architecture.md#testing) for what each test covers.
 

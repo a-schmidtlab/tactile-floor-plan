@@ -14,7 +14,8 @@ This document is for developers. It explains how the code is organised, how data
 
 ```
 app/
-├── index.html, css/, js/main.js, js/ui/      interface (ported in the change port-guided-interface)
+├── index.html, css/, js/main.js, js/ui/      interface: wizard, preview, room table, plates (see "Interface")
+├── js/i18n.js, i18n/*.json                   interface languages
 ├── js/worker.js                              Web Worker: connects core/session.js to postMessage
 ├── js/core/                                  calculation core (no DOM access)
 │   ├── ifc-reader.js       read IFC: storeys, spaces, elements, units, categories, variants, meshes
@@ -73,6 +74,25 @@ files (Uint8Array)
 ```
 
 Geometry objects are JSTS geometries. Between worker and interface, areas travel as plain JSON (`toJSON` / `fromJSON` in `geometry.js`: a list of `{a: outer ring, l: holes}`).
+
+## Interface
+
+The interface is plain HTML, CSS and ES modules without a framework.
+
+| File | Content |
+|---|---|
+| `app/index.html` | all seven step panels, preview, dialogs; every text has a `data-i18n*` key and English inline text |
+| `app/js/main.js` | wiring: worker messages, loading, storeys, settings form, results, tools, export, project files, PDF import, navigation, language, theme |
+| `app/js/ui/state.js` | interface state and the storey settings of the project |
+| `app/js/ui/steps.js` | step status, stepper, switching steps |
+| `app/js/ui/messages.js` | messages per step (language key + parameters, rendered on demand) |
+| `app/js/ui/preview.js` | SVG preview: zoom, pan, overlay, drawing tools with mouse and keyboard crosshair, draggable cuts |
+| `app/js/ui/rooms.js`, `app/js/ui/plates.js` | room table (step 4), cuts and plate list (step 6) |
+| `app/js/i18n.js` | language detection and switching, `t()` with placeholders and plurals, translation of static HTML |
+
+**Languages.** `app/i18n/en.json` is the source of truth; `tools/i18n-check.mjs` checks that every key used exists, that dynamic key families (warning codes, progress keys, error codes, steps, types) are complete, that the inline English text of `index.html` equals `en.json`, and that placeholders agree in every language. On a language switch the interface re-renders its dynamic parts and sends the worker new name templates (`labels` message), so part names, plate names and the legend follow the language. Technical identifiers in exports do not change.
+
+**State and storage.** The settings of each storey (format: [file-formats.md](file-formats.md#project-file)) are kept per IFC file in `localStorage` under `tfp:<file name>:<size>`; the language under `tfp:lang`, the colour scheme under `tfp:theme`. Settings of the private predecessor (`tastmodell:*`) are converted and copied on first use.
 
 ## Worker protocol
 
