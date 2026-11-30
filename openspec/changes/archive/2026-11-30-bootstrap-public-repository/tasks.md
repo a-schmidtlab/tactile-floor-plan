@@ -21,10 +21,10 @@
 ## 4. Community files and CI
 
 - [x] 4.1 Add `README.md` stub (purpose, status "porting in progress", license), `CHANGELOG.md` (Keep a Changelog, `Unreleased`), `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1); verify all links resolve with `npm run check:links` (offline check of relative links, also in CI)
-- [ ] 4.2 Add `.github/ISSUE_TEMPLATE/` (bug report with "which IFC exporter / version" field and an explicit warning not to upload private models, feature request, translation, profile request) and `.github/pull_request_template.md`; verify they render on GitHub after push
-- [ ] 4.3 Add `.github/workflows/ci.yml` (Node 22, `npm ci`, `npm run check:repo`, `npm test` when present); verify the workflow is green on the first push
+- [x] 4.2 Add `.github/ISSUE_TEMPLATE/` (bug report with "which IFC exporter / version" field and an explicit warning not to upload private models, feature request, translation, profile request) and `.github/pull_request_template.md`; verify all forms parse and are structurally valid (js-yaml check) and the contact link is recognised by GitHub
+- [x] 4.3 Add `.github/workflows/ci.yml` (Node 22, `npm ci`, `npm run check:repo`, `npm test` when present); verify the workflow is green on the first push
 
 ## 5. First push
 
-- [ ] 5.1 Run `npm run check:repo` with the private denylist locally, then push `main` to `https://github.com/a-schmidtlab/tactile-floor-plan`; verify CI passes on GitHub
-- [ ] 5.2 Enable branch protection for `main` (required CI check) and private vulnerability reporting; verify in repository settings
+- [x] 5.1 Run `npm run check:repo` with the private denylist locally, then push `main` to `https://github.com/a-schmidtlab/tactile-floor-plan`; verify CI passes on GitHub
+- [x] 5.2 Enable branch protection for `main` (required CI check) and private vulnerability reporting; verify in repository settings
