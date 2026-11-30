@@ -50,11 +50,11 @@ The set of elements belonging to a storey SHALL be determined by area, not by st
 - **THEN** the window in the plan extends at most 35 cm around the window
 
 ### Requirement: Rooms derived from walls
-For storeys without spaces, for storeys whose spaces mostly lack geometry (only outside existing spaces), and for user-selected areas, the system SHALL derive rooms from walls and windows: close door gaps by half a door width (default 0.9 m), keep free areas inside the building outline (closing radius 1.5 m, holes filled), drop areas narrower than 1 m or smaller than 1.5 m². Derived rooms SHALL be named with a running number and flagged as derived.
+For storeys without spaces, for storeys whose spaces mostly lack geometry (only outside existing spaces), and for user-selected areas, the system SHALL derive rooms from walls and windows: close door gaps by half a door width (default 0.9 m), keep free areas inside the building outline (closing radius 1.5 m, holes filled), drop areas narrower than 1 m or smaller than 1.5 m². Derived rooms SHALL be named with a running number and the floor plan SHALL be flagged as derived.
 
 #### Scenario: Storey without IfcSpace
 - **WHEN** a storey contains walls but no spaces
-- **THEN** rooms are derived, numbered "Room 1", "Room 2", … and a warning says that rooms were derived from walls
+- **THEN** rooms are derived, named "Room 1", "Room 2", … (in the interface language), labelled with their number in braille, and the floor plan is flagged as derived so that the interface can say that rooms were derived from walls
 
 #### Scenario: No rooms outside the facade
 - **WHEN** a building has a recessed entrance

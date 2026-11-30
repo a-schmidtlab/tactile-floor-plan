@@ -32,7 +32,10 @@
     "test": "node --test \"tests/**/*.test.mjs\"",
     "vendor": "node tools/vendor.mjs",
     "check:repo": "node tools/check-repo.mjs",
-    "check:links": "node tools/check-links.mjs"
+    "check:links": "node tools/check-links.mjs",
+    "check:language": "node tools/check-language.mjs",
+    "fixtures": "node tools/fetch-fixtures.mjs",
+    "test:golden": "node tools/run-golden.mjs"
   },
   "devDependencies": {
     "@puppeteer/browsers": "3.2.6",

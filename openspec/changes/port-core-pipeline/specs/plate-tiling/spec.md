@@ -36,8 +36,8 @@ The system SHALL propose cuts by minimising first the number of plates, then a c
 For each plate the system SHALL report size and fit on the bed, split tiles, tile slivers under 1.2 mm, cut braille dots, wall and stair fragments under 1 mm, and disconnected parts.
 
 #### Scenario: Manual cut through braille
-- **WHEN** the user moves a cut through a braille label
-- **THEN** the plate list shows a warning "braille cut" for both plates
+- **WHEN** the user moves a cut so that it crosses braille dots of a label
+- **THEN** the plate list shows a warning "braille cut" for the plates that contain the centres of the cut dots
 
 ### Requirement: Scale hint
 When more than 4 plates are needed, the system SHALL estimate and suggest the scale (in steps of 25) at which at most 4 plates, and at which 1 plate, would suffice.

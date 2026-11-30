@@ -27,9 +27,15 @@ git clone https://github.com/a-schmidtlab/tactile-floor-plan.git
 cd tactile-floor-plan
 npm ci                                  # development tools and pinned libraries
 git config core.hooksPath tools/hooks   # run the repository check before every push
-npm test                                # all tests
+npm run fixtures                        # download the public test models (once, about 170 MB)
+npm test                                # unit and scenario tests, golden test on the fast models
+npm run test:golden                     # golden test on all public models (about 5 minutes)
 npm run check:repo                      # repository check (also runs in CI)
+npm run check:language                  # code and documentation in English
+npm run check:links                     # relative links in Markdown files
 ```
+
+Without the public models, the golden tests are skipped with a message; all other tests use the synthetic models in `fixtures/synthetic/` (regenerate them with `node tools/make-fixtures.mjs`). The export validation needs Python: `pip install ifcopenshell ezdxf`, then `node tools/export-samples.mjs && python tools/validate_exports.py`. See [docs/architecture.md](docs/architecture.md#testing) for what each test covers.
 
 `npm run vendor` copies the pinned libraries from `node_modules/` into `app/vendor/` and records their checksums. Only run it when you change a library version in `package.json`, and update [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) in the same change; the repository check fails otherwise. Files in `app/vendor/` must never be edited by hand.
 

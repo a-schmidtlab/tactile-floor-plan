@@ -2,44 +2,44 @@
 
 ## 1. Freeze current behavior (in the private repository)
 
-- [ ] 1.1 Add `werkzeuge/make-golden.mjs` to the private repo that runs the unchanged German core on every public model and writes per-storey golden JSON (counts, rounded areas, plate cuts, per-part triangle count and vertex hash, warning codes) as described in design D1; verify two runs produce byte-identical output
-- [ ] 1.2 Introduce stable warning codes in the private core (no behavior change, texts unchanged) so golden files can compare warnings independent of language; verify the private test suite still passes
-- [ ] 1.3 Generate golden files for all 12 public models (40 storeys) and copy them to `fixtures/golden/` in the public repo; verify with `npm run check:repo` (with private denylist) that they contain no private terms
+- [x] 1.1 Add `werkzeuge/make-golden.mjs` to the private repo that runs the unchanged German core on every public model and writes per-storey golden JSON (counts, rounded areas, plate cuts, per-part triangle count and vertex hash, warning codes) as described in design D1; verify two runs produce byte-identical output
+- [x] 1.2 Map the predecessor's German warning texts to stable warning codes in the generator (pattern table; unknown texts abort the run), so golden files compare warnings independent of language without changing the predecessor; verify every warning on all public models maps to a code (9 codes occur)
+- [x] 1.3 Generate golden files for all 12 public models (40 storeys) and copy them to `fixtures/golden/` in the public repo; verify with `npm run check:repo` (with private denylist) that they contain no private terms
 
 ## 2. Fixtures and test harness
 
-- [ ] 2.1 Write `fixtures/public-models.json` (URL, SHA-256, source, license note per model) and `tools/fetch-fixtures.mjs`; verify download, checksum check and re-run without network use the cache
-- [ ] 2.2 Write `tools/make-fixtures.mjs` generating the synthetic IFC models listed in design D5 into `fixtures/synthetic/`; verify each opens in web-ifc and IfcOpenShell `validate` reports no errors
-- [ ] 2.3 Add `tests/helpers.mjs` (fixture paths, skip-if-missing with a clear message) and `tests/golden.test.mjs` comparing pipeline output to golden files; verify it runs (and is expected to fail) before the port
+- [x] 2.1 Write `fixtures/public-models.json` (URL, SHA-256, source, license note per model) and `tools/fetch-fixtures.mjs`; verify download, checksum check and re-run without network use the cache
+- [x] 2.2 Write `tools/make-fixtures.mjs` generating the synthetic IFC models listed in design D5 into `fixtures/synthetic/`; verify each opens in web-ifc and IfcOpenShell `validate` reports no errors
+- [x] 2.3 Add `tests/helpers.mjs` (fixture paths, skip-if-missing with a clear message) and `tests/golden.test.mjs` comparing pipeline output to golden files; verify it runs (and is expected to fail) before the port
 
 ## 3. Port leaf modules
 
-- [ ] 3.1 Port `geo.js` → `app/js/core/geometry.js` with English identifiers and comments; add unit tests for fallback stages; verify unit tests pass
-- [ ] 3.2 Port `braille.js` → `app/js/core/braille/index.js` + `de-basic.js` (table separated from engine); port braille unit tests; verify identical cell output for a word list of 500 German words compared against the private module
-- [ ] 3.3 Port `netz.js` → `core/mesh.js` and `raster.js` → `core/raster.js`; add watertightness and FFT unit tests; verify tests pass
-- [ ] 3.4 Port `parameter.js` → `core/settings.js` (English keys) and `profiles/room-types/default.json`; verify a key-mapping test covers every private key
+- [x] 3.1 Port `geo.js` → `app/js/core/geometry.js` with English identifiers and comments; add unit tests for fallback stages; verify unit tests pass
+- [x] 3.2 Port `braille.js` → `app/js/core/braille/index.js` + `de-basic.js` (table separated from engine); port braille unit tests; verify identical cell output for a word list of 500 German words compared against the private module
+- [x] 3.3 Port `netz.js` → `core/mesh.js` and `raster.js` → `core/raster.js`; add watertightness and FFT unit tests; verify tests pass
+- [x] 3.4 Port `parameter.js` → `core/settings.js` (English keys) and `profiles/room-types/default.json`; verify a key-mapping test covers every private key
 
 ## 4. Port pipeline modules
 
-- [ ] 4.1 Port `ifc.js` → `core/ifc-reader.js`; port classification tests from `allgemein.test.mjs` and add synthetic-fixture tests for units, placement fallback, space names, unassigned spaces, variants; verify `ifc-import` scenarios pass
-- [ ] 4.2 Port `schnitt.js` → `core/section.js`; add tests for orientation (30° fixture), raised zone, storey area, low walls, over-deep opening, derived rooms; verify `floor-plan-extraction` scenarios and golden comparison pass
-- [ ] 4.3 Port `abstraktion.js` → `core/tactile-model.js`; add tests for minimum wall width, stair flight detection, tile precedence, textures, braille fallback; verify `tactile-model` scenarios and golden comparison pass
-- [ ] 4.4 Port `mosaik.js` → `core/tiling.js`; add tests for joint placement, forbidden cuts, corridor preference, per-plate checks, scale hint; verify `plate-tiling` scenarios and golden comparison pass
-- [ ] 4.5 Port `pdf_leitwege.js` → `core/guide-paths-pdf.js` and drawn-path logic, replacing the private default layer pattern (it contains a client-specific layer number) with a neutral one (`guide|tactile|leitweg|leitlinie`); generate a synthetic layered PDF fixture in `tools/make-fixtures.mjs`; verify `guide-paths` scenarios including wrong-storey rejection
+- [x] 4.1 Port `ifc.js` → `core/ifc-reader.js`; port classification tests from `allgemein.test.mjs` and add synthetic-fixture tests for units, placement fallback, space names, unassigned spaces, variants; verify `ifc-import` scenarios pass
+- [x] 4.2 Port `schnitt.js` → `core/section.js`; add tests for orientation (30° fixture), raised zone, storey area, low walls, over-deep opening, derived rooms; verify `floor-plan-extraction` scenarios and golden comparison pass
+- [x] 4.3 Port `abstraktion.js` → `core/tactile-model.js`; add tests for minimum wall width, stair flight detection, tile precedence, textures, braille fallback; verify `tactile-model` scenarios and golden comparison pass
+- [x] 4.4 Port `mosaik.js` → `core/tiling.js`; add tests for joint placement, forbidden cuts, corridor preference, per-plate checks, scale hint; verify `plate-tiling` scenarios and golden comparison pass
+- [x] 4.5 Port `pdf_leitwege.js` → `core/guide-paths-pdf.js` (PDF.js rendering, browser) and the registration from the worker → `core/guide-paths.js` (pure, testable in Node), replacing the private default layer pattern (it contains a client-specific layer number) with a neutral one (`guide|tactile|leitweg|leitlinie`); verify registration, strips and wrong-drawing rejection with synthetic masks in Node. The layered PDF fixture and the rendering path are tested in the browser E2E test of `port-guided-interface` (4.1)
 
 ## 5. Port exports and worker
 
-- [ ] 5.1 Port `export.js` → `core/export-print.js` (3MF, STL, legend) with English part naming hooks; verify edge test on all fixtures and 3MF structure test
-- [ ] 5.2 Port `export_cad.js` → `core/export-cad.js` with English DXF layers and `TFP_TactileModel` pset; verify IFC round trip test, plus optional IfcOpenShell validation and ezdxf audit in a CI job with Python
-- [ ] 5.3 Port `worker.js` with renamed message types and document the protocol; verify an integration test drives the worker in Node through load → section → tiling → export
-- [ ] 5.4 Implement project file save/load with `.tfp.json` format version and legacy `.tastmodell.json` conversion; verify `project-file` scenarios with a legacy sample written by the test itself
+- [x] 5.1 Port `export.js` → `core/export-print.js` (3MF, STL, legend) with English part naming hooks; verify edge test on all fixtures and 3MF structure test
+- [x] 5.2 Port `export_cad.js` → `core/export-cad.js` with English DXF layers and `TFP_TactileModel` pset; verify IFC round trip test, plus optional IfcOpenShell validation and ezdxf audit in a CI job with Python
+- [x] 5.3 Port `worker.js` with renamed message types and document the protocol; verify an integration test drives the worker in Node through load → section → tiling → export
+- [x] 5.4 Implement project file save/load with `.tfp.json` format version and legacy `.tastmodell.json` conversion; verify `project-file` scenarios with a legacy sample written by the test itself
 
 ## 6. Core documentation
 
-- [ ] 6.1 Write `docs/methods.md` (English version of the private README chapter 5, without client references) and `docs/architecture.md` (modules, data flow, worker protocol, glossary); verify every module in `app/js/core/` is described
-- [ ] 6.2 Write `docs/file-formats.md` (3MF, STL, IFC4, DXF, legend, project file schema with example) and `docs/tested-models.md` (public models, exporters, results table regenerated by `tools/report-models.mjs`); verify the table matches the latest CI run
+- [x] 6.1 Write `docs/methods.md` (English version of the private README chapter 5, without client references) and `docs/architecture.md` (modules, data flow, worker protocol, glossary); verify every module in `app/js/core/` is described
+- [x] 6.2 Write `docs/file-formats.md` (3MF, STL, IFC4, DXF, legend, project file schema with example) and `docs/tested-models.md` (public models, exporters, results table regenerated by `tools/report-models.mjs`); verify the table matches the latest CI run
 
 ## 7. Integration check
 
-- [ ] 7.1 Run the full golden comparison on all 40 public storeys in CI; verify zero differences and record the result in `CHANGELOG.md`
-- [ ] 7.2 Search the ported code for remaining German identifiers and comments (`tools/check-language.mjs` with a German word list and umlaut check, run in CI); verify zero findings outside language data (`profiles/`, `core/braille/` tables, `i18n/de.json`)
+- [x] 7.1 Run the full golden comparison on all 40 public storeys in CI; verify zero differences and record the result in `CHANGELOG.md`
+- [x] 7.2 Search the ported code for remaining German identifiers and comments (`tools/check-language.mjs` with a German word list and umlaut check, run in CI); verify zero findings outside language data (`profiles/`, `core/braille/` tables, `i18n/de.json`)

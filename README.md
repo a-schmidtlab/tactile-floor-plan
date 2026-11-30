@@ -18,6 +18,16 @@ The app runs entirely in your web browser, offline, without installation. **Your
 
 Braille must be proof-read by a braille reader before a model is used, and every tactile model should be tried out by the people it is made for before it is printed in quantity.
 
+## Documentation
+
+| Document | Content |
+|---|---|
+| [docs/tactile-design.md](docs/tactile-design.md) | design rules of the tactile model: heights, textures, braille, scale |
+| [docs/methods.md](docs/methods.md) | how the app computes the model, step by step, with all rules and known limitations |
+| [docs/file-formats.md](docs/file-formats.md) | 3MF, STL, IFC4, DXF, legend and project file |
+| [docs/tested-models.md](docs/tested-models.md) | public test models and results |
+| [docs/architecture.md](docs/architecture.md) | code structure, data flow, worker protocol, testing (for developers) |
+
 ## Planning
 
 Development follows the specifications and change plans in [`openspec/`](openspec/). Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
