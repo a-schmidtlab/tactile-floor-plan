@@ -4,6 +4,8 @@
 
 The app runs entirely in your web browser, offline, without installation. **Your files are processed on your computer and never uploaded.**
 
+> **Beta (version 0.9).** The app works and is tested automatically, but not yet on every platform and printer, and the braille tables have not yet been reviewed by braille readers. Feedback is very welcome – please [open an issue](https://github.com/a-schmidtlab/tactile-floor-plan/issues).
+
 ![The app in step 4: room table with name, type and braille per room, preview of the tactile model of a small flat](docs/images/step-rooms.png)
 
 ## Get it

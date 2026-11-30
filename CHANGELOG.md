@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.9.0] – 2026-11-30
+
+> **Beta.** First public version. The app is tested automatically on 12 public building models and in the browser, but not yet on every platform and printer, and **its braille tables have not yet been reviewed by braille readers**: have every label proof-read before a model is used. Please report what works and what does not – issues are welcome. Project and profile files of this version will be readable by later versions.
+
 ### Added
 
 - Public repository with MIT license, third-party notices and pinned, checksum-verified libraries in `app/vendor/` (web-ifc, JSTS, earcut, fflate, PDF.js).
@@ -48,3 +52,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Plan orientation can be biased by up to about 0.1° by triangle diagonals of very thin wall layers.
 - A plate cut exactly through the centre of a braille dot is not reported.
 - German Basisschrift: the letter sign before a letter a–j directly after a number is not written yet ("2a" is ambiguous). <!-- lang-ok -->
+
+[Unreleased]: https://github.com/a-schmidtlab/tactile-floor-plan/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/a-schmidtlab/tactile-floor-plan/releases/tag/v0.9.0

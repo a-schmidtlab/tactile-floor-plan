@@ -1,6 +1,6 @@
 {
   "name": "tactile-floor-plan",
-  "version": "1.0.0-rc.2",
+  "version": "0.9.0",
   "private": true,
   "description": "Turn IFC building models into 3D-printable tactile floor plans for blind and partially sighted people. Runs offline in the browser.",
   "keywords": [
