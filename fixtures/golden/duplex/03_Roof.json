@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "index": 3,
+ "name": "Roof",
+ "z_m": 6,
+ "spaces_ifc": 1,
+ "walls_ifc": 4,
+ "section": {
+  "rotation_deg": 90.002,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 0,
+  "low_walls": 4,
+  "windows": 0,
+  "doors": 0,
+  "treads": 8,
+  "spaces": 1,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   186.003,
+   108.006
+  ],
+  "walls_mm2": 0,
+  "wall_parts": 0,
+  "windows_mm2": 2151,
+  "stair_ribs": 6,
+  "stair_ribs_mm2": 91.2,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "Roof",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 12915.08,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "roof",
+    "braille_dots": 13
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1224,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5f65af3901dcd22732194d4e94524973"
+  },
+  {
+   "part": 1,
+   "triangles": 1044,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6c56104bb53aac9319fc83e6f423df9b"
+  }
+ ]
+}

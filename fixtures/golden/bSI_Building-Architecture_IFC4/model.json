@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "file": "bSI_Building-Architecture_IFC4.ifc",
+ "sha256": "8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC4",
+ "unit_m": 0.001,
+ "elements": 14,
+ "categories": {
+  "ignored": 4,
+  "other": 4,
+  "space": 2,
+  "wall": 4
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "00 groundfloor",
+   "z_m": 0,
+   "spaces_ifc": 2,
+   "walls_ifc": 4,
+   "file": "00_00_groundfloor.json",
+   "empty": false
+  }
+ ]
+}

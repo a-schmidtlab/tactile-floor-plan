@@ -1,0 +1,255 @@
+{
+ "format": 1,
+ "index": 0,
+ "name": "BT-A_0990_UG01_RDOK_0,000",
+ "z_m": 500,
+ "spaces_ifc": 0,
+ "walls_ifc": 73,
+ "section": {
+  "rotation_deg": 0.093,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 38.536,
+  "low_walls": 8,
+  "windows": 16,
+  "doors": 15,
+  "treads": 5,
+  "spaces": 0,
+  "zones": 0,
+  "derived_rooms": true,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   220.057,
+   174.874
+  ],
+  "walls_mm2": 4270.54,
+  "wall_parts": 18,
+  "windows_mm2": 948.52,
+  "stair_ribs": 5,
+  "stair_ribs_mm2": 176.86,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 614.48,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "1",
+    "braille_dots": 5
+   },
+   {
+    "nr": 2,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1173.16,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "2",
+    "braille_dots": 6
+   },
+   {
+    "nr": 3,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 12488.27,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "3",
+    "braille_dots": 6
+   },
+   {
+    "nr": 4,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 550.76,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "4",
+    "braille_dots": 7
+   },
+   {
+    "nr": 5,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 550.76,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "5",
+    "braille_dots": 6
+   },
+   {
+    "nr": 6,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2148.16,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "6",
+    "braille_dots": 7
+   },
+   {
+    "nr": 7,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2148.16,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "7",
+    "braille_dots": 8
+   },
+   {
+    "nr": 8,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1024.42,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "8",
+    "braille_dots": 7
+   },
+   {
+    "nr": 9,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 968.15,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "9",
+    "braille_dots": 6
+   },
+   {
+    "nr": 10,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 968.15,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "10",
+    "braille_dots": 8
+   },
+   {
+    "nr": 11,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1024.42,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "11",
+    "braille_dots": 6
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 2972,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "a1a36efbe4f53d47bb229dc33208caae"
+  },
+  {
+   "part": 1,
+   "triangles": 372,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e050d324ba35a42686feec2a174c90ea"
+  },
+  {
+   "part": 2,
+   "triangles": 424,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e78ffac2049f0568d1ddb73dd93f2620"
+  },
+  {
+   "part": 3,
+   "triangles": 968,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "9b276f82f357119826680b379bd5c2c4"
+  },
+  {
+   "part": 4,
+   "triangles": 476,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d21416bd6b7fc9b6f7e78fd6af1e87ba"
+  },
+  {
+   "part": 5,
+   "triangles": 412,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "a61889cbeda5d2979e2e6e8ad39b15bc"
+  },
+  {
+   "part": 6,
+   "triangles": 552,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "219b0ae0957b863cc8c71ab30cb0a4fa"
+  },
+  {
+   "part": 7,
+   "triangles": 616,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "43b6573d2f649b14a7f7d8147e3d7f4b"
+  },
+  {
+   "part": 8,
+   "triangles": 492,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f247ae4c89bee7a24526b8a72acf375b"
+  },
+  {
+   "part": 9,
+   "triangles": 432,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "3adc3fd4c67ee956c0bbd3363156ff39"
+  },
+  {
+   "part": 10,
+   "triangles": 556,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "b7fbd547f92a8822ddbd2c40a1e4ab03"
+  },
+  {
+   "part": 11,
+   "triangles": 436,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7d5f5e81835a6ded4810bde4fda8c379"
+  }
+ ]
+}

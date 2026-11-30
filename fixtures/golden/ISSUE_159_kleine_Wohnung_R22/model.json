@@ -1,0 +1,58 @@
+{
+ "format": 1,
+ "file": "ISSUE_159_kleine_Wohnung_R22.ifc",
+ "sha256": "6e4160d669c4873a1b1765ad121e2b192ca7cb050549b4930177de19bbbe5222",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC4",
+ "unit_m": 1,
+ "elements": 503,
+ "categories": {
+  "door": 47,
+  "ignored": 118,
+  "other": 45,
+  "space": 28,
+  "stair": 2,
+  "wall": 211,
+  "window": 52
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "BT-A_0990_UG01_RDOK_0,000",
+   "z_m": 500,
+   "spaces_ifc": 0,
+   "walls_ifc": 73,
+   "file": "00_BT-A_0990_UG01_RDOK_0_000.json",
+   "empty": false
+  },
+  {
+   "index": 1,
+   "name": "BT-A_1010_OG01_RDOK_3,000",
+   "z_m": 503,
+   "spaces_ifc": 28,
+   "walls_ifc": 69,
+   "file": "01_BT-A_1010_OG01_RDOK_3_000.json",
+   "empty": false
+  },
+  {
+   "index": 2,
+   "name": "BT-A_1020_OG02_RDOK_6,000",
+   "z_m": 506,
+   "spaces_ifc": 0,
+   "walls_ifc": 69,
+   "file": "02_BT-A_1020_OG02_RDOK_6_000.json",
+   "empty": false
+  },
+  {
+   "index": 3,
+   "name": "BT-A_1030_DG03_RDOK_9,000",
+   "z_m": 509,
+   "spaces_ifc": 0,
+   "walls_ifc": 0,
+   "empty": true
+  }
+ ]
+}

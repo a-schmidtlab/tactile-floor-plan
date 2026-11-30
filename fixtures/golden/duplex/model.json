@@ -1,0 +1,58 @@
+{
+ "format": 1,
+ "file": "duplex.ifc",
+ "sha256": "b347a2c8aa8fff6db896a4417a9c50c22ac0ccd7c5cfc22b99b8d29336c606ed",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC2X3",
+ "unit_m": 1,
+ "elements": 260,
+ "categories": {
+  "door": 14,
+  "ignored": 138,
+  "space": 21,
+  "stair": 6,
+  "wall": 57,
+  "window": 24
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "T/FDN",
+   "z_m": -1.25,
+   "spaces_ifc": 0,
+   "walls_ifc": 7,
+   "file": "00_T_FDN.json",
+   "empty": false
+  },
+  {
+   "index": 1,
+   "name": "Level 1",
+   "z_m": 0,
+   "spaces_ifc": 10,
+   "walls_ifc": 21,
+   "file": "01_Level_1.json",
+   "empty": false
+  },
+  {
+   "index": 2,
+   "name": "Level 2",
+   "z_m": 3.1,
+   "spaces_ifc": 10,
+   "walls_ifc": 25,
+   "file": "02_Level_2.json",
+   "empty": false
+  },
+  {
+   "index": 3,
+   "name": "Roof",
+   "z_m": 6,
+   "spaces_ifc": 1,
+   "walls_ifc": 4,
+   "file": "03_Roof.json",
+   "empty": false
+  }
+ ]
+}

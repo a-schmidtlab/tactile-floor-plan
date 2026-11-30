@@ -1,0 +1,410 @@
+{
+ "format": 1,
+ "index": 0,
+ "name": "Keller",
+ "z_m": -3,
+ "spaces_ifc": 17,
+ "walls_ifc": 24,
+ "section": {
+  "rotation_deg": 0.104,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 45.76,
+  "low_walls": 0,
+  "windows": 44,
+  "doors": 16,
+  "treads": 8,
+  "spaces": 17,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   428.218,
+   160.481
+  ],
+  "walls_mm2": 4579.14,
+  "wall_parts": 47,
+  "windows_mm2": 1360.38,
+  "stair_ribs": 5,
+  "stair_ribs_mm2": 199.01,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "Labor K5",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1040.18,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 2,
+    "name": "Labor K4",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1124.94,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "labo",
+    "braille_dots": 9
+   },
+   {
+    "nr": 3,
+    "name": "Labor K3",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1124.94,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "labo",
+    "braille_dots": 9
+   },
+   {
+    "nr": 4,
+    "name": "Labor K2",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1124.94,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "labo",
+    "braille_dots": 9
+   },
+   {
+    "nr": 5,
+    "name": "Labor K1",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1124.94,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "labo",
+    "braille_dots": 9
+   },
+   {
+    "nr": 6,
+    "name": "WC Damen",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 1167.29,
+    "dots": 39,
+    "grooves": 0,
+    "braille_text": "wc",
+    "braille_dots": 6
+   },
+   {
+    "nr": 7,
+    "name": "WC Herren",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 1167.29,
+    "dots": 39,
+    "grooves": 0,
+    "braille_text": "wc",
+    "braille_dots": 6
+   },
+   {
+    "nr": 8,
+    "name": "Technikraum IV",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 1124.3,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "tech",
+    "braille_dots": 10
+   },
+   {
+    "nr": 9,
+    "name": "Flur Keller West",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 3300.33,
+    "dots": 0,
+    "grooves": 8,
+    "braille_text": "flur",
+    "braille_dots": 13
+   },
+   {
+    "nr": 10,
+    "name": "Flur Keller Ost",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1101.93,
+    "dots": 0,
+    "grooves": 8,
+    "braille_text": "flur",
+    "braille_dots": 13
+   },
+   {
+    "nr": 11,
+    "name": "Seminarraum",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 12857.81,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "seminarraum",
+    "braille_dots": 28
+   },
+   {
+    "nr": 12,
+    "name": "Besprechungsraum I",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2306.46,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "bespre",
+    "braille_dots": 17
+   },
+   {
+    "nr": 13,
+    "name": "Besprechungsraum II",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2395.79,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "bespre",
+    "braille_dots": 17
+   },
+   {
+    "nr": 14,
+    "name": "Technikraum I",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 2396.93,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "technikraum",
+    "braille_dots": 27
+   },
+   {
+    "nr": 15,
+    "name": "Technikraum II",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 2398.08,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "technikraum",
+    "braille_dots": 27
+   },
+   {
+    "nr": 16,
+    "name": "Technikraum III",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 2396.93,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "technikraum",
+    "braille_dots": 27
+   }
+  ],
+  "warnings": [
+   {
+    "code": "braille.too_small",
+    "params": {
+     "count": 1
+    }
+   }
+  ],
+  "scale_hint": {
+   "plates_estimate": 2,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [
+   {
+    "axis": "x",
+    "pos": 123,
+    "cost": 12092,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "right"
+     },
+     {
+      "pos": 152.5,
+      "dir": "right"
+     }
+    ]
+   }
+  ],
+  "plates": [
+   {
+    "size_mm": [
+     134.3,
+     160.5
+    ],
+    "fits": true,
+    "tiles": 7,
+    "chamfer": true,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 9
+      }
+     },
+     {
+      "code": "plate.thin_fragment",
+      "params": {
+       "x": 122,
+       "y": 88
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     305.1,
+     160.5
+    ],
+    "fits": true,
+    "tiles": 10,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 3024,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6347bf57666d69f70eaed04165e2e3ec"
+  },
+  {
+   "part": 1,
+   "triangles": 44,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "a0c29783181d19254490cf27f8a71bf9"
+  },
+  {
+   "part": 2,
+   "triangles": 620,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "9c658d45ce30c5cf837bb1167999e87c"
+  },
+  {
+   "part": 3,
+   "triangles": 620,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "18922542e61f56d7e99e1bb7ef9b72a7"
+  },
+  {
+   "part": 4,
+   "triangles": 620,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "75ea8f470376b7d55d5ee4dce4054693"
+  },
+  {
+   "part": 5,
+   "triangles": 620,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "a73476944cf6998f2f0930c1e044ab06"
+  },
+  {
+   "part": 6,
+   "triangles": 3552,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "72c5ff26f6d4ac9332323484fa026ed8"
+  },
+  {
+   "part": 7,
+   "triangles": 3548,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "bf78148886c8ad60e6471ca7154b57d5"
+  },
+  {
+   "part": 8,
+   "triangles": 684,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "1e1dc67bdaeae8af44e1b7df53215910"
+  },
+  {
+   "part": 9,
+   "triangles": 1116,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "aa59c8464f4a2357fa9785199931695a"
+  },
+  {
+   "part": 10,
+   "triangles": 1056,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "ea60ac644e3b3061c84eefd4ff1faad3"
+  },
+  {
+   "part": 11,
+   "triangles": 2040,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "396e5a4a73adad8761b476b99619ded3"
+  },
+  {
+   "part": 12,
+   "triangles": 1160,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f8280cd960ec5ebfffa08e81902b834f"
+  },
+  {
+   "part": 13,
+   "triangles": 1164,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "b043ebef721f5b584dd12fdc9623288a"
+  },
+  {
+   "part": 14,
+   "triangles": 1780,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "9c20af6745e44522ccbcff1afb99f022"
+  },
+  {
+   "part": 15,
+   "triangles": 1756,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "30a317c9111c336fa1444f4f5692337d"
+  },
+  {
+   "part": 16,
+   "triangles": 1780,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "568e0ab73c67264fe18ac087a1070fe0"
+  }
+ ]
+}

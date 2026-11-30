@@ -1,0 +1,84 @@
+{
+ "format": 1,
+ "file": "schependomlaan.ifc",
+ "sha256": "2c3565ca1904f2aa61adab92024cf3755b2c5b21a498144d3094d7cb58cebec7",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC2X3",
+ "unit_m": 0.001,
+ "elements": 3550,
+ "categories": {
+  "door": 205,
+  "ignored": 1870,
+  "other": 266,
+  "space": 6,
+  "stair": 9,
+  "wall": 935,
+  "window": 259
+ },
+ "warnings": [
+  {
+   "code": "model.spaces_without_geometry",
+   "params": {
+    "count": 94
+   }
+  }
+ ],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "-1 fundering",
+   "z_m": -1,
+   "spaces_ifc": 0,
+   "walls_ifc": 50,
+   "file": "00_-1_fundering.json",
+   "empty": false
+  },
+  {
+   "index": 1,
+   "name": "00 begane grond",
+   "z_m": 0,
+   "spaces_ifc": 32,
+   "walls_ifc": 308,
+   "file": "01_00_begane_grond.json",
+   "empty": false
+  },
+  {
+   "index": 2,
+   "name": "01 eerste verdieping",
+   "z_m": 3,
+   "spaces_ifc": 29,
+   "walls_ifc": 269,
+   "file": "02_01_eerste_verdieping.json",
+   "empty": false
+  },
+  {
+   "index": 3,
+   "name": "02 tweede verdieping",
+   "z_m": 6,
+   "spaces_ifc": 20,
+   "walls_ifc": 166,
+   "file": "03_02_tweede_verdieping.json",
+   "empty": false
+  },
+  {
+   "index": 4,
+   "name": "03 derde verdieping",
+   "z_m": 9,
+   "spaces_ifc": 19,
+   "walls_ifc": 104,
+   "file": "04_03_derde_verdieping.json",
+   "empty": false
+  },
+  {
+   "index": 5,
+   "name": "04 dak",
+   "z_m": 12,
+   "spaces_ifc": 0,
+   "walls_ifc": 38,
+   "file": "05_04_dak.json",
+   "empty": false
+  }
+ ]
+}

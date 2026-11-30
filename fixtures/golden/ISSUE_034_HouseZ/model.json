@@ -1,0 +1,49 @@
+{
+ "format": 1,
+ "file": "ISSUE_034_HouseZ.ifc",
+ "sha256": "ff3a65d75e80aeab67f7659d5eaf0b2d6a16d009c314839845288298cee5fb12",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC2X3",
+ "unit_m": 0.001,
+ "elements": 233,
+ "categories": {
+  "door": 15,
+  "ignored": 33,
+  "space": 5,
+  "stair": 10,
+  "wall": 148,
+  "window": 22
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "Ground Floor",
+   "z_m": 0,
+   "spaces_ifc": 4,
+   "walls_ifc": 29,
+   "file": "00_Ground_Floor.json",
+   "empty": false
+  },
+  {
+   "index": 1,
+   "name": "First Floor",
+   "z_m": 3.4,
+   "spaces_ifc": 1,
+   "walls_ifc": 58,
+   "file": "01_First_Floor.json",
+   "empty": false
+  },
+  {
+   "index": 2,
+   "name": "Roof",
+   "z_m": 6.3,
+   "spaces_ifc": 0,
+   "walls_ifc": 13,
+   "file": "02_Roof.json",
+   "empty": false
+  }
+ ]
+}

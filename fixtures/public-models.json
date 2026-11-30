@@ -1,0 +1,31 @@
+{
+  "description": "Public IFC models used for regression tests. They are not redistributed by this repository: tools/fetch-fixtures.mjs downloads them from their original source at a pinned commit and verifies the SHA-256 checksum. See docs/tested-models.md.",
+  "sources": {
+    "web-ifc": {
+      "repository": "https://github.com/ThatOpen/engine_web-ifc",
+      "commit": "88c83d0ca5feb93fdaa571c606b910e58a2bbf76",
+      "folder": "tests/ifcfiles/public",
+      "license_note": "Test files of the web-ifc repository (repository license MPL-2.0); individual model licenses are not stated. Used for testing only, not redistributed."
+    },
+    "bsi-certification": {
+      "repository": "https://github.com/buildingSMART/Certification-datasets",
+      "commit": "5030f652e85d3e679b392fcb38bfa3328d6d9f79",
+      "folder": "",
+      "license_note": "buildingSMART certification datasets; no license stated in the repository. Used for testing only, not redistributed."
+    }
+  },
+  "models": [
+    { "file": "AC20-FZK-Haus.ifc", "source": "web-ifc", "path": "AC20-FZK-Haus.ifc", "sha256": "70cc8ff245fc0894201d96496c031005a5cbd7a96b22d8a1b87c5a883fb77994", "bytes": 2570803, "exporter": "Archicad 20", "schema": "IFC4", "unit": "m" },
+    { "file": "C20-Institute-Var-2.ifc", "source": "web-ifc", "path": "C20-Institute-Var-2.ifc", "sha256": "cfb2124497b25d9a72101075e84be0feb44ff669cb1bd3251be11efebeea945c", "bytes": 10934237, "exporter": "Archicad 20", "schema": "IFC4", "unit": "m" },
+    { "file": "duplex.ifc", "source": "web-ifc", "path": "duplex.ifc", "sha256": "b347a2c8aa8fff6db896a4417a9c50c22ac0ccd7c5cfc22b99b8d29336c606ed", "bytes": 2380763, "exporter": "Revit Architecture 2011", "schema": "IFC2X3", "unit": "m" },
+    { "file": "Office_A_20110811.ifc", "source": "web-ifc", "path": "Office_A_20110811.ifc", "sha256": "3ccc7df480d7ae9d1af148d13634fe1af8f1a75949fdf3cb1f87c60464df4700", "bytes": 4099307, "exporter": "Revit 2011 (Solibri IFC Optimizer)", "schema": "IFC2X3", "unit": "m" },
+    { "file": "dental_clinic.ifc", "source": "web-ifc", "path": "dental_clinic.ifc", "sha256": "2ac970ce065ecac4e0c9e5f453a257169e90d0067f419b7e33533a64ef837880", "bytes": 13003205, "exporter": "Revit 2011 (Solibri IFC Optimizer)", "schema": "IFC2X3", "unit": "m" },
+    { "file": "FM_ARC_DigitalHub.ifc", "source": "web-ifc", "path": "FM_ARC_DigitalHub.ifc", "sha256": "eff9b18a0a2fce6180d8f25c8cfe0e986d4d2e4a7a3ee69f375a105b20ca593c", "bytes": 14322717, "exporter": "Revit IFC exporter 19.3", "schema": "IFC4", "unit": "m" },
+    { "file": "ISSUE_068_ARK_NUS_skolebygg.ifc", "source": "web-ifc", "path": "ISSUE_068_ARK_NUS_skolebygg.ifc", "sha256": "362f0f5e5ad35557014100a6c4de75ec166f6dbd9197933170dc1423f4af2a76", "bytes": 57304675, "exporter": "Revit IFC exporter 19.2", "schema": "IFC2X3", "unit": "mm" },
+    { "file": "ISSUE_159_kleine_Wohnung_R22.ifc", "source": "web-ifc", "path": "ISSUE_159_kleine_Wohnung_R22.ifc", "sha256": "6e4160d669c4873a1b1765ad121e2b192ca7cb050549b4930177de19bbbe5222", "bytes": 10199477, "exporter": "IfcOpenShell 0.7 / BlenderBIM", "schema": "IFC4", "unit": "m" },
+    { "file": "ISSUE_034_HouseZ.ifc", "source": "web-ifc", "path": "ISSUE_034_HouseZ.ifc", "sha256": "ff3a65d75e80aeab67f7659d5eaf0b2d6a16d009c314839845288298cee5fb12", "bytes": 5154603, "exporter": "unknown", "schema": "IFC2X3", "unit": "mm" },
+    { "file": "schependomlaan.ifc", "source": "web-ifc", "path": "schependomlaan.ifc", "sha256": "2c3565ca1904f2aa61adab92024cf3755b2c5b21a498144d3094d7cb58cebec7", "bytes": 49286967, "exporter": "unknown", "schema": "IFC2X3", "unit": "mm" },
+    { "file": "bSI_Building-Architecture_IFC2x3.ifc", "source": "bsi-certification", "path": "IFC 2.3.0.1 (IFC 2x3 TC1)/Simple-Scene/Building-Architecture.ifc", "sha256": "c4db65ba847f6b369a95d6c54fa11f4750cbe6d59f021934e8923d8d578e5885", "bytes": 92542, "exporter": "SketchUp 2026, IFC Manager 5.6", "schema": "IFC2X3", "unit": "mm" },
+    { "file": "bSI_Building-Architecture_IFC4.ifc", "source": "bsi-certification", "path": "IFC 4.0.2.1 (IFC 4 ADD2 TC1)/Simple-Scene/Building-Architecture.ifc", "sha256": "8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80", "bytes": 142325, "exporter": "SketchUp 2026, IFC Manager 5.6", "schema": "IFC4", "unit": "mm" }
+  ]
+}

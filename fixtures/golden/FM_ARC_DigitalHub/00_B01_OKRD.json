@@ -1,0 +1,316 @@
+{
+ "format": 1,
+ "index": 0,
+ "name": "B01_OKRD",
+ "z_m": -3.37,
+ "spaces_ifc": 12,
+ "walls_ifc": 38,
+ "section": {
+  "rotation_deg": 0.055,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 89.962,
+  "low_walls": 0,
+  "windows": 0,
+  "doors": 13,
+  "treads": 12,
+  "spaces": 12,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   505.627,
+   153.475
+  ],
+  "walls_mm2": 8997.59,
+  "wall_parts": 16,
+  "windows_mm2": 0,
+  "stair_ribs": 10,
+  "stair_ribs_mm2": 254.88,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "Hausanschluss",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2488.58,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "hausanschluss",
+    "braille_dots": 28
+   },
+   {
+    "nr": 2,
+    "name": "Wasser-/Gasverteilung",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2488.58,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "wasser",
+    "braille_dots": 17
+   },
+   {
+    "nr": 3,
+    "name": "Heizzentrale",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 5124.08,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "heizzentrale",
+    "braille_dots": 34
+   },
+   {
+    "nr": 4,
+    "name": "NSHV",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2488.57,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "nshv",
+    "braille_dots": 14
+   },
+   {
+    "nr": 5,
+    "name": "Lager 1",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 2488.57,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "lager",
+    "braille_dots": 14
+   },
+   {
+    "nr": 6,
+    "name": "Lager2",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 2488.57,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "lager",
+    "braille_dots": 14
+   },
+   {
+    "nr": 7,
+    "name": "Putzmittel",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 937.68,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "putzmi",
+    "braille_dots": 20
+   },
+   {
+    "nr": 8,
+    "name": "Flur - UG",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 9914.66,
+    "dots": 0,
+    "grooves": 10,
+    "braille_text": "flur",
+    "braille_dots": 13
+   },
+   {
+    "nr": 9,
+    "name": "BMZ",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 938.3,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "bmz",
+    "braille_dots": 9
+   },
+   {
+    "nr": 10,
+    "name": "RLT-Raum",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 19892.01,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "rltraum",
+    "braille_dots": 20
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 2,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [
+   {
+    "axis": "x",
+    "pos": 285.75,
+    "cost": 62276,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "right"
+     }
+    ]
+   }
+  ],
+  "plates": [
+   {
+    "size_mm": [
+     297.1,
+     153.5
+    ],
+    "fits": true,
+    "tiles": 6,
+    "chamfer": true,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 3
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 8
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 10
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 285.8
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     219.7,
+     153.5
+    ],
+    "fits": true,
+    "tiles": 6,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 8
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 10
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 285.8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1760,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "37eaf2b0d6c0d9d1f774728ae9bbd709"
+  },
+  {
+   "part": 1,
+   "triangles": 1820,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6829e0d3ef15a7c528b7823864db2ec6"
+  },
+  {
+   "part": 2,
+   "triangles": 1116,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "0b76c66a6185a0e3521bcb4c50da61c6"
+  },
+  {
+   "part": 3,
+   "triangles": 2216,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "490d0c0650761094e647959e5d4e07fc"
+  },
+  {
+   "part": 4,
+   "triangles": 928,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e5e8a9531381baa6a9def15d8b3ac48b"
+  },
+  {
+   "part": 5,
+   "triangles": 928,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "82681da556701bd3a6ae9bcdee553b8a"
+  },
+  {
+   "part": 6,
+   "triangles": 924,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "b49014f8703aad449e50fa3f14bf36d1"
+  },
+  {
+   "part": 7,
+   "triangles": 1312,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "b506b8fb16f30ffb32d0bbbd958c9e08"
+  },
+  {
+   "part": 8,
+   "triangles": 1196,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f8abfb76afa616553e39d1a3ca658b4e"
+  },
+  {
+   "part": 9,
+   "triangles": 604,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "efb93b300a31060822700aee3edda90f"
+  },
+  {
+   "part": 10,
+   "triangles": 1416,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d01f7b92716db8abe8e1221ad8d402fe"
+  }
+ ]
+}

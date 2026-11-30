@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "index": 1,
+ "name": "First Floor",
+ "z_m": 3.4,
+ "spaces_ifc": 1,
+ "walls_ifc": 58,
+ "section": {
+  "rotation_deg": 31.34,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 16.53,
+  "low_walls": 8,
+  "windows": 9,
+  "doors": 8,
+  "treads": 22,
+  "spaces": 1,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   204.206,
+   137.072
+  ],
+  "walls_mm2": 2046.73,
+  "wall_parts": 11,
+  "windows_mm2": 444.33,
+  "stair_ribs": 15,
+  "stair_ribs_mm2": 341.45,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "Bedroom 01",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1364.79,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "bed",
+    "braille_dots": 7
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 2360,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "aa1e0d485b9bf91ea2f27cfa1e20a570"
+  },
+  {
+   "part": 1,
+   "triangles": 572,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "86bfc99831732d1925aaf33da57bd658"
+  }
+ ]
+}

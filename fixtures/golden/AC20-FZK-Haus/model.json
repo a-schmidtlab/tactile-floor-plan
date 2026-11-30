@@ -1,0 +1,41 @@
+{
+ "format": 1,
+ "file": "AC20-FZK-Haus.ifc",
+ "sha256": "70cc8ff245fc0894201d96496c031005a5cbd7a96b22d8a1b87c5a883fb77994",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC4",
+ "unit_m": 1,
+ "elements": 101,
+ "categories": {
+  "door": 5,
+  "ignored": 22,
+  "other": 42,
+  "space": 7,
+  "stair": 1,
+  "wall": 13,
+  "window": 11
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "Erdgeschoss",
+   "z_m": 0,
+   "spaces_ifc": 6,
+   "walls_ifc": 9,
+   "file": "00_Erdgeschoss.json",
+   "empty": false
+  },
+  {
+   "index": 1,
+   "name": "Dachgeschoss",
+   "z_m": 2.7,
+   "spaces_ifc": 1,
+   "walls_ifc": 4,
+   "file": "01_Dachgeschoss.json",
+   "empty": false
+  }
+ ]
+}

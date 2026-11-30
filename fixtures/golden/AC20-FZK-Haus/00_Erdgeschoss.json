@@ -1,0 +1,165 @@
+{
+ "format": 1,
+ "index": 0,
+ "name": "Erdgeschoss",
+ "z_m": 0,
+ "spaces_ifc": 6,
+ "walls_ifc": 9,
+ "section": {
+  "rotation_deg": 0,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 11.671,
+  "low_walls": 0,
+  "windows": 9,
+  "doors": 5,
+  "treads": 6,
+  "spaces": 6,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   128.1,
+   120.1
+  ],
+  "walls_mm2": 1167.12,
+  "wall_parts": 11,
+  "windows_mm2": 555.21,
+  "stair_ribs": 6,
+  "stair_ribs_mm2": 27.08,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "Buero",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1189.35,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "büro",
+    "braille_dots": 13
+   },
+   {
+    "nr": 2,
+    "name": "Bad",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 1144.27,
+    "dots": 34,
+    "grooves": 0,
+    "braille_text": "bad",
+    "braille_dots": 6
+   },
+   {
+    "nr": 3,
+    "name": "Schlafzimmer",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2061.46,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "schlafen",
+    "braille_dots": 16
+   },
+   {
+    "nr": 4,
+    "name": "Flur",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1065.9,
+    "dots": 0,
+    "grooves": 7,
+    "braille_text": "flur",
+    "braille_dots": 13
+   },
+   {
+    "nr": 5,
+    "name": "Küche",
+    "type": "kitchen",
+    "texture": "diagonal",
+    "area_mm2": 1529.68,
+    "dots": 0,
+    "grooves": 22,
+    "braille_text": "küche",
+    "braille_dots": 12
+   },
+   {
+    "nr": 6,
+    "name": "Wohnen",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2336.75,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "wohnen",
+    "braille_dots": 20
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1508,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "a7a1e95f269f5dbd856391fae82930b0"
+  },
+  {
+   "part": 1,
+   "triangles": 892,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "736429532227e1624280165cd10010f1"
+  },
+  {
+   "part": 2,
+   "triangles": 3148,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "31522c77bebb905c60bb89f12db8d1f5"
+  },
+  {
+   "part": 3,
+   "triangles": 1084,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6ec2f0ab5b46a4c5718160b9080be1d8"
+  },
+  {
+   "part": 4,
+   "triangles": 1056,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "cac97bf9005444d24efefe0b386d9599"
+  },
+  {
+   "part": 5,
+   "triangles": 1084,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d365821998e988c93c1607a25003b7fd"
+  },
+  {
+   "part": 6,
+   "triangles": 1648,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5a836158f88064064968c14367f4c348"
+  }
+ ]
+}

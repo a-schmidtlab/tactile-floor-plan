@@ -1,0 +1,50 @@
+{
+ "format": 1,
+ "file": "FM_ARC_DigitalHub.ifc",
+ "sha256": "eff9b18a0a2fce6180d8f25c8cfe0e986d4d2e4a7a3ee69f375a105b20ca593c",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC4",
+ "unit_m": 1,
+ "elements": 816,
+ "categories": {
+  "door": 64,
+  "ignored": 136,
+  "other": 224,
+  "space": 64,
+  "stair": 18,
+  "wall": 240,
+  "window": 70
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "B01_OKRD",
+   "z_m": -3.37,
+   "spaces_ifc": 12,
+   "walls_ifc": 38,
+   "file": "00_B01_OKRD.json",
+   "empty": false
+  },
+  {
+   "index": 1,
+   "name": "E00_OKRD",
+   "z_m": -0.15,
+   "spaces_ifc": 26,
+   "walls_ifc": 95,
+   "file": "01_E00_OKRD.json",
+   "empty": false
+  },
+  {
+   "index": 2,
+   "name": "E01_OKRD",
+   "z_m": 3.75,
+   "spaces_ifc": 26,
+   "walls_ifc": 107,
+   "file": "02_E01_OKRD.json",
+   "empty": false
+  }
+ ]
+}

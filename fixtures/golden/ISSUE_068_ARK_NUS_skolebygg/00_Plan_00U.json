@@ -1,0 +1,262 @@
+{
+ "format": 1,
+ "index": 0,
+ "name": "Plan 00U",
+ "z_m": 127.2,
+ "spaces_ifc": 15,
+ "walls_ifc": 13,
+ "section": {
+  "rotation_deg": 2.278,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 2.69,
+  "low_walls": 0,
+  "windows": 0,
+  "doors": 10,
+  "treads": 6,
+  "spaces": 13,
+  "zones": 2,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   231.77,
+   241.491
+  ],
+  "walls_mm2": 434.02,
+  "wall_parts": 9,
+  "windows_mm2": 0,
+  "stair_ribs": 6,
+  "stair_ribs_mm2": 173.49,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "Syrerom",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 230.93,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 2,
+    "name": "Klorrom",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 377.15,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 3,
+    "name": "sjakt",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 6232.7,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "sjakt",
+    "braille_dots": 13
+   },
+   {
+    "nr": 4,
+    "name": "tekn basseng/ventilasjon",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 7456.24,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "tekn",
+    "braille_dots": 12
+   },
+   {
+    "nr": 5,
+    "name": "krypkjeller",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 15803.64,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "krypkjeller",
+    "braille_dots": 34
+   },
+   {
+    "nr": 6,
+    "name": "sluse",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 280.44,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 7,
+    "name": "ventilasjon/varme",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 3484.09,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "ventilasjonvarme",
+    "braille_dots": 47
+   },
+   {
+    "nr": 8,
+    "name": "korridor",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1924.5,
+    "dots": 0,
+    "grooves": 11,
+    "braille_text": "korridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 9,
+    "name": "varmesentral",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 3110.04,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "varmesentral",
+    "braille_dots": 35
+   },
+   {
+    "nr": 10,
+    "name": "el-tavle",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1949.27,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "eltavle",
+    "braille_dots": 19
+   },
+   {
+    "nr": 11,
+    "name": "rengj. sentral",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1719.47,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "rengj",
+    "braille_dots": 17
+   }
+  ],
+  "warnings": [
+   {
+    "code": "braille.too_small",
+    "params": {
+     "count": 3
+    }
+   }
+  ],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1284,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d764e32b2c115bef2d8ddac4bb342a93"
+  },
+  {
+   "part": 1,
+   "triangles": 32,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "8a4b428a1dfd910ec22e8b3eef7b0b2d"
+  },
+  {
+   "part": 2,
+   "triangles": 48,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5e4438638fb10127b03380928ab7dfec"
+  },
+  {
+   "part": 3,
+   "triangles": 1028,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "15174c4b80ef7bf1a0e9e45af50f9cf5"
+  },
+  {
+   "part": 4,
+   "triangles": 852,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "1a94deb7796d57c6a1bdd0fade500687"
+  },
+  {
+   "part": 5,
+   "triangles": 2236,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "27827fb2ddf2ab7ce15388672ab87bf8"
+  },
+  {
+   "part": 6,
+   "triangles": 36,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f39eff22480d52043383abe96386bdf6"
+  },
+  {
+   "part": 7,
+   "triangles": 3084,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "863b4a6a432028db9215e9cf47a1e90e"
+  },
+  {
+   "part": 8,
+   "triangles": 1824,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "bf9c2577c97f1a8f6e73c88d4ee16f4a"
+  },
+  {
+   "part": 9,
+   "triangles": 2296,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "3d79119a605c8cf809cfebbdc5cdf5c6"
+  },
+  {
+   "part": 10,
+   "triangles": 1244,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e7d6034f4faa34c2e32d2db27b19464c"
+  },
+  {
+   "part": 11,
+   "triangles": 1116,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "807e3bcd8d5549e4a3c25314703c934b"
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "format": 1,
+ "index": 2,
+ "name": "Roof",
+ "z_m": 7.925,
+ "spaces_ifc": 0,
+ "walls_ifc": 10,
+ "section": {
+  "rotation_deg": 0.123,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 19.224,
+  "low_walls": 8,
+  "windows": 0,
+  "doors": 0,
+  "treads": 0,
+  "spaces": 0,
+  "zones": 0,
+  "derived_rooms": true,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   514.122,
+   389.257
+  ],
+  "walls_mm2": 1922.42,
+  "wall_parts": 2,
+  "windows_mm2": 5964.02,
+  "stair_ribs": 0,
+  "stair_ribs_mm2": 0,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 7818.76,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "1",
+    "braille_dots": 5
+   },
+   {
+    "nr": 2,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 159546.94,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "2",
+    "braille_dots": 6
+   },
+   {
+    "nr": 3,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 7818.76,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "3",
+    "braille_dots": 6
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 4,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [
+   {
+    "axis": "x",
+    "pos": 202,
+    "cost": 358037.8,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "right"
+     }
+    ]
+   },
+   {
+    "axis": "y",
+    "pos": 87,
+    "cost": 503734.2,
+    "joints": [
+     {
+      "pos": 13.5,
+      "dir": "up"
+     },
+     {
+      "pos": 501,
+      "dir": "up"
+     },
+     {
+      "pos": 264.5,
+      "dir": "up"
+     }
+    ]
+   }
+  ],
+  "plates": [
+   {
+    "size_mm": [
+     213.3,
+     98.3
+    ],
+    "fits": true,
+    "tiles": 2,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 2
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 3
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 202
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 14
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 501
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 265
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     312,
+     98.3
+    ],
+    "fits": true,
+    "tiles": 2,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 2
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 3
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 202
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 14
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 501
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 265
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     201.8,
+     302.1
+    ],
+    "fits": true,
+    "tiles": 2,
+    "chamfer": true,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 1
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 2
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 202
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 14
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 501
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 265
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     312,
+     302.1
+    ],
+    "fits": true,
+    "tiles": 2,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 1
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 2
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 202
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 14
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 501
+      }
+     },
+     {
+      "code": "plate.joint_through_tile",
+      "params": {
+       "axis": "y",
+       "pos": 87,
+       "joint": 265
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1272,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "45020d17650bef9a9a0824c6156e8c78"
+  },
+  {
+   "part": 1,
+   "triangles": 332,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "075347b9eb685f9c6aed7d226ad273e0"
+  },
+  {
+   "part": 2,
+   "triangles": 396,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "36870a797448162d2cf4e66bf8ec18d9"
+  },
+  {
+   "part": 3,
+   "triangles": 396,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "1b407eaee685e951e2125bb81a6cc2ce"
+  }
+ ]
+}

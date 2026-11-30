@@ -1,0 +1,244 @@
+{
+ "format": 1,
+ "index": 4,
+ "name": "Plan 04",
+ "z_m": 143.23,
+ "spaces_ifc": 0,
+ "walls_ifc": 64,
+ "section": {
+  "rotation_deg": 2.278,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 0,
+  "low_walls": 64,
+  "windows": 0,
+  "doors": 0,
+  "treads": 0,
+  "spaces": 0,
+  "zones": 0,
+  "derived_rooms": true,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   540.303,
+   554.577
+  ],
+  "walls_mm2": 0,
+  "wall_parts": 0,
+  "windows_mm2": 8105.7,
+  "stair_ribs": 0,
+  "stair_ribs_mm2": 0,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 117021.66,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "1",
+    "braille_dots": 5
+   },
+   {
+    "nr": 2,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 21774.78,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "2",
+    "braille_dots": 6
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 4,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [
+   {
+    "axis": "x",
+    "pos": 240,
+    "cost": 0,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "right"
+     }
+    ]
+   },
+   {
+    "axis": "y",
+    "pos": 315,
+    "cost": 208914.7,
+    "joints": [
+     {
+      "pos": 247.5,
+      "dir": "down"
+     },
+     {
+      "pos": 297,
+      "dir": "down"
+     }
+    ]
+   }
+  ],
+  "plates": [
+   {
+    "size_mm": [
+     251.3,
+     314.9
+    ],
+    "fits": true,
+    "tiles": 1,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 1
+      }
+     },
+     {
+      "code": "plate.thin_fragment",
+      "params": {
+       "x": 217,
+       "y": 315
+      }
+     },
+     {
+      "code": "plate.thin_fragment",
+      "params": {
+       "x": 209,
+       "y": 315
+      }
+     },
+     {
+      "code": "plate.thin_fragment",
+      "params": {
+       "x": 225,
+       "y": 315
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 240
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     300.2,
+     314.9
+    ],
+    "fits": true,
+    "tiles": 1,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 240
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     239.8,
+     239.4
+    ],
+    "fits": true,
+    "tiles": 1,
+    "chamfer": true,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 1
+      }
+     },
+     {
+      "code": "plate.thin_fragment",
+      "params": {
+       "x": 226,
+       "y": 316
+      }
+     },
+     {
+      "code": "plate.thin_fragment",
+      "params": {
+       "x": 208,
+       "y": 316
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 240
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     300.2,
+     250.9
+    ],
+    "fits": true,
+    "tiles": 0,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.empty",
+      "params": {}
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 240
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 2700,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "dd3bd9c280ad394f1dcb1ac425535144"
+  },
+  {
+   "part": 1,
+   "triangles": 676,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e5b4eedb2efa422091851250f928252f"
+  },
+  {
+   "part": 2,
+   "triangles": 848,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7611c18a7f625ed55d898caebfbc4b12"
+  }
+ ]
+}

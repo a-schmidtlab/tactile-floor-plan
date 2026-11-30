@@ -1,0 +1,67 @@
+{
+ "format": 1,
+ "file": "C20-Institute-Var-2.ifc",
+ "sha256": "cfb2124497b25d9a72101075e84be0feb44ff669cb1bd3251be11efebeea945c",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC4",
+ "unit_m": 1,
+ "elements": 990,
+ "categories": {
+  "door": 77,
+  "ignored": 498,
+  "space": 82,
+  "stair": 4,
+  "wall": 123,
+  "window": 206
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "Keller",
+   "z_m": -3,
+   "spaces_ifc": 17,
+   "walls_ifc": 24,
+   "file": "00_Keller.json",
+   "empty": false
+  },
+  {
+   "index": 1,
+   "name": "Erdgeschoss",
+   "z_m": 0,
+   "spaces_ifc": 18,
+   "walls_ifc": 31,
+   "file": "01_Erdgeschoss.json",
+   "empty": false
+  },
+  {
+   "index": 2,
+   "name": "1. Obergeschoss",
+   "z_m": 3,
+   "spaces_ifc": 22,
+   "walls_ifc": 29,
+   "file": "02_1._Obergeschoss.json",
+   "empty": false
+  },
+  {
+   "index": 3,
+   "name": "2. Obergeschoss",
+   "z_m": 6,
+   "spaces_ifc": 22,
+   "walls_ifc": 29,
+   "file": "03_2._Obergeschoss.json",
+   "empty": false
+  },
+  {
+   "index": 4,
+   "name": "Dachgeschoss",
+   "z_m": 9,
+   "spaces_ifc": 3,
+   "walls_ifc": 10,
+   "file": "04_Dachgeschoss.json",
+   "empty": false
+  }
+ ]
+}

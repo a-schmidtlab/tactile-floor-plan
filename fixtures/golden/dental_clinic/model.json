@@ -1,0 +1,57 @@
+{
+ "format": 1,
+ "file": "dental_clinic.ifc",
+ "sha256": "2ac970ce065ecac4e0c9e5f453a257169e90d0067f419b7e33533a64ef837880",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC2X3",
+ "unit_m": 1,
+ "elements": 2913,
+ "categories": {
+  "door": 254,
+  "ignored": 540,
+  "space": 269,
+  "stair": 18,
+  "wall": 1080,
+  "window": 752
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "TOF Footing",
+   "z_m": -1,
+   "spaces_ifc": 0,
+   "walls_ifc": 0,
+   "empty": true
+  },
+  {
+   "index": 1,
+   "name": "First Floor",
+   "z_m": 0,
+   "spaces_ifc": 154,
+   "walls_ifc": 656,
+   "file": "01_First_Floor.json",
+   "empty": false
+  },
+  {
+   "index": 2,
+   "name": "Second Floor",
+   "z_m": 4.57,
+   "spaces_ifc": 109,
+   "walls_ifc": 404,
+   "file": "02_Second_Floor.json",
+   "empty": false
+  },
+  {
+   "index": 3,
+   "name": "Roof - Main",
+   "z_m": 9.25,
+   "spaces_ifc": 6,
+   "walls_ifc": 20,
+   "file": "03_Roof_-_Main.json",
+   "empty": false
+  }
+ ]
+}

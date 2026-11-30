@@ -1,0 +1,226 @@
+{
+ "format": 1,
+ "index": 1,
+ "name": "Level 1",
+ "z_m": 0,
+ "spaces_ifc": 10,
+ "walls_ifc": 21,
+ "section": {
+  "rotation_deg": 90.002,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 23.732,
+  "low_walls": 0,
+  "windows": 4,
+  "doors": 6,
+  "treads": 10,
+  "spaces": 10,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   186.599,
+   108.006
+  ],
+  "walls_mm2": 2471.14,
+  "wall_parts": 8,
+  "windows_mm2": 445.54,
+  "stair_ribs": 10,
+  "stair_ribs_mm2": 151.99,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "Foyer",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1395.14,
+    "dots": 0,
+    "grooves": 11,
+    "braille_text": "foyer",
+    "braille_dots": 17
+   },
+   {
+    "nr": 2,
+    "name": "Living Room",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2600.68,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "living",
+    "braille_dots": 19
+   },
+   {
+    "nr": 3,
+    "name": "Kitchen",
+    "type": "kitchen",
+    "texture": "diagonal",
+    "area_mm2": 1219.71,
+    "dots": 0,
+    "grooves": 19,
+    "braille_text": "ki",
+    "braille_dots": 4
+   },
+   {
+    "nr": 4,
+    "name": "Bathroom 1",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 256.76,
+    "dots": 2,
+    "grooves": 0,
+    "braille_text": "b",
+    "braille_dots": 2
+   },
+   {
+    "nr": 5,
+    "name": "Bathroom 1",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 256.02,
+    "dots": 2,
+    "grooves": 0,
+    "braille_text": "b",
+    "braille_dots": 2
+   },
+   {
+    "nr": 6,
+    "name": "Kitchen",
+    "type": "kitchen",
+    "texture": "diagonal",
+    "area_mm2": 1220.16,
+    "dots": 0,
+    "grooves": 19,
+    "braille_text": "ki",
+    "braille_dots": 4
+   },
+   {
+    "nr": 7,
+    "name": "Living Room",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2600.7,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "living",
+    "braille_dots": 19
+   },
+   {
+    "nr": 8,
+    "name": "Foyer",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1376.56,
+    "dots": 0,
+    "grooves": 11,
+    "braille_text": "foyer",
+    "braille_dots": 17
+   },
+   {
+    "nr": 9,
+    "name": "Room",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 213.04,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   }
+  ],
+  "warnings": [
+   {
+    "code": "braille.too_small",
+    "params": {
+     "count": 1
+    }
+   }
+  ],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1568,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7c16e95a8624735222216ef0d8994f1c"
+  },
+  {
+   "part": 1,
+   "triangles": 1456,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "989c4bf73b95e0ea21960c60c9543489"
+  },
+  {
+   "part": 2,
+   "triangles": 1292,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "bf26e6de9c3b5cca7d230e98dbbf6a66"
+  },
+  {
+   "part": 3,
+   "triangles": 564,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "1514f514f036d4f83ac022e01bfdbed1"
+  },
+  {
+   "part": 4,
+   "triangles": 316,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "4f92838e54e94fe5a907271577095249"
+  },
+  {
+   "part": 5,
+   "triangles": 324,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "23a93bc2fa3725f6c5d6a77916b3f4c9"
+  },
+  {
+   "part": 6,
+   "triangles": 552,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "121459416ef3e11d510b81ee9691cee7"
+  },
+  {
+   "part": 7,
+   "triangles": 1296,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "8b3bb7a04720f3da920fed00647b838f"
+  },
+  {
+   "part": 8,
+   "triangles": 1392,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "a5782103baf085b087bf9ae70d5c3799"
+  },
+  {
+   "part": 9,
+   "triangles": 24,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "c0c9c5c6791408e3f72300f87507f1d5"
+  }
+ ]
+}

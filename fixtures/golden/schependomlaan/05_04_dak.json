@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "index": 5,
+ "name": "04 dak",
+ "z_m": 12,
+ "spaces_ifc": 0,
+ "walls_ifc": 38,
+ "section": {
+  "rotation_deg": 0.019,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 0,
+  "low_walls": 12,
+  "windows": 0,
+  "doors": 0,
+  "treads": 5,
+  "spaces": 0,
+  "zones": 0,
+  "derived_rooms": true,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   61.322,
+   43.651
+  ],
+  "walls_mm2": 0,
+  "wall_parts": 0,
+  "windows_mm2": 376.34,
+  "stair_ribs": 3,
+  "stair_ribs_mm2": 46.1,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 348.66,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "1",
+    "braille_dots": 5
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1252,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "1e961e009d93cb4a796424cae5c89994"
+  },
+  {
+   "part": 1,
+   "triangles": 336,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "647738f0150a965143166ea15816cf1f"
+  }
+ ]
+}

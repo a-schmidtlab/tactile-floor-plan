@@ -1,0 +1,49 @@
+{
+ "format": 1,
+ "file": "Office_A_20110811.ifc",
+ "sha256": "3ccc7df480d7ae9d1af148d13634fe1af8f1a75949fdf3cb1f87c60464df4700",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC2X3",
+ "unit_m": 1,
+ "elements": 971,
+ "categories": {
+  "door": 102,
+  "ignored": 202,
+  "space": 99,
+  "stair": 12,
+  "wall": 487,
+  "window": 69
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "Level 1",
+   "z_m": 0,
+   "spaces_ifc": 60,
+   "walls_ifc": 262,
+   "file": "00_Level_1.json",
+   "empty": false
+  },
+  {
+   "index": 1,
+   "name": "Level 2",
+   "z_m": 4.267,
+   "spaces_ifc": 39,
+   "walls_ifc": 215,
+   "file": "01_Level_2.json",
+   "empty": false
+  },
+  {
+   "index": 2,
+   "name": "Roof",
+   "z_m": 7.925,
+   "spaces_ifc": 0,
+   "walls_ifc": 10,
+   "file": "02_Roof.json",
+   "empty": false
+  }
+ ]
+}

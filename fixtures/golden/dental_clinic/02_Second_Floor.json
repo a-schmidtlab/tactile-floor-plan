@@ -1,0 +1,2302 @@
+{
+ "format": 1,
+ "index": 2,
+ "name": "Second Floor",
+ "z_m": 4.57,
+ "spaces_ifc": 109,
+ "walls_ifc": 404,
+ "section": {
+  "rotation_deg": 90.123,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 134.541,
+  "low_walls": 17,
+  "windows": 104,
+  "doors": 96,
+  "treads": 61,
+  "spaces": 109,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   577.562,
+   549.461
+  ],
+  "walls_mm2": 19888.23,
+  "wall_parts": 57,
+  "windows_mm2": 4426.22,
+  "stair_ribs": 54,
+  "stair_ribs_mm2": 1149.12,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "DENTAL SURGEON OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1330.46,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "dent",
+    "braille_dots": 13
+   },
+   {
+    "nr": 2,
+    "name": "SEC. OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1340.64,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "sec",
+    "braille_dots": 7
+   },
+   {
+    "nr": 3,
+    "name": "SUPER OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 851.25,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 4,
+    "name": "LIBRARY / CONF. ROOM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2249.31,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "library",
+    "braille_dots": 21
+   },
+   {
+    "nr": 5,
+    "name": "CONF. / GROUP THERAPY",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1572.03,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "conf",
+    "braille_dots": 12
+   },
+   {
+    "nr": 6,
+    "name": "JAN. CL.",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 137.89,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 7,
+    "name": "OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 732.85,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "off",
+    "braille_dots": 9
+   },
+   {
+    "nr": 8,
+    "name": "BEE TECH",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 769.54,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "bee",
+    "braille_dots": 6
+   },
+   {
+    "nr": 9,
+    "name": "BEE TECH",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 862.4,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "bee",
+    "braille_dots": 6
+   },
+   {
+    "nr": 10,
+    "name": "M. TOILET",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 366.75,
+    "dots": 6,
+    "grooves": 0,
+    "braille_text": "m",
+    "braille_dots": 3
+   },
+   {
+    "nr": 11,
+    "name": "PH SUPER",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 702.81,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "ph",
+    "braille_dots": 7
+   },
+   {
+    "nr": 12,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1034.13,
+    "dots": 0,
+    "grooves": 6,
+    "braille_text": "corridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 13,
+    "name": "JAN. CL.",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 212.06,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 14,
+    "name": "OH DTR #1",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 909.06,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "oh",
+    "braille_dots": 6
+   },
+   {
+    "nr": 15,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1180.97,
+    "dots": 0,
+    "grooves": 7,
+    "braille_text": "corridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 16,
+    "name": "CONF. / GROUP THERAPY",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 338.72,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 17,
+    "name": "PSYCH TEST",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 778.52,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "psych",
+    "braille_dots": 16
+   },
+   {
+    "nr": 18,
+    "name": "W. TOILET",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 324.8,
+    "dots": 5,
+    "grooves": 0,
+    "braille_text": "w",
+    "braille_dots": 4
+   },
+   {
+    "nr": 19,
+    "name": "OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 698.87,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "off",
+    "braille_dots": 9
+   },
+   {
+    "nr": 20,
+    "name": "PH TECH",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 720.53,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "ph",
+    "braille_dots": 7
+   },
+   {
+    "nr": 21,
+    "name": "DEVELOPING",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 569.63,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "deve",
+    "braille_dots": 11
+   },
+   {
+    "nr": 22,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 721.5,
+    "dots": 0,
+    "grooves": 5,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 23,
+    "name": "ADMIN",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2905.99,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "admin",
+    "braille_dots": 13
+   },
+   {
+    "nr": 24,
+    "name": "TECH OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 784.77,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "tech",
+    "braille_dots": 10
+   },
+   {
+    "nr": 25,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1866.86,
+    "dots": 0,
+    "grooves": 13,
+    "braille_text": "cor",
+    "braille_dots": 9
+   },
+   {
+    "nr": 26,
+    "name": "STAFF TOILET",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 415.52,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "staff",
+    "braille_dots": 12
+   },
+   {
+    "nr": 27,
+    "name": "SOIL. UTL. / TRASH",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 531.18,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 28,
+    "name": "OH DTR #2",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 976.64,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "oh",
+    "braille_dots": 6
+   },
+   {
+    "nr": 29,
+    "name": "X-RAY",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 902.33,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "xray",
+    "braille_dots": 14
+   },
+   {
+    "nr": 30,
+    "name": "OPEN TO BELOW",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 6251.43,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "open",
+    "braille_dots": 13
+   },
+   {
+    "nr": 31,
+    "name": "TECH OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 795.38,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "tech",
+    "braille_dots": 10
+   },
+   {
+    "nr": 32,
+    "name": "OFFICE / EXAM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1028.28,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "office",
+    "braille_dots": 15
+   },
+   {
+    "nr": 33,
+    "name": "CL. UTL. / KITCHENET",
+    "type": "kitchen",
+    "texture": "diagonal",
+    "area_mm2": 709.79,
+    "dots": 0,
+    "grooves": 14,
+    "braille_text": "cl",
+    "braille_dots": 5
+   },
+   {
+    "nr": 34,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 2206.69,
+    "dots": 0,
+    "grooves": 8,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 35,
+    "name": "PH TECH",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 742.61,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "ph",
+    "braille_dots": 7
+   },
+   {
+    "nr": 36,
+    "name": "OH DTR #3",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 972.77,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "oh",
+    "braille_dots": 6
+   },
+   {
+    "nr": 37,
+    "name": "X-RAY ALCOVE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 156.73,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 38,
+    "name": "WAIT / ERGOM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 720.71,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "wait",
+    "braille_dots": 11
+   },
+   {
+    "nr": 39,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 2210.87,
+    "dots": 0,
+    "grooves": 13,
+    "braille_text": "cor",
+    "braille_dots": 9
+   },
+   {
+    "nr": 40,
+    "name": "DENTAL WAITING",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2903.61,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "dental",
+    "braille_dots": 17
+   },
+   {
+    "nr": 41,
+    "name": "WAITING",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 827.84,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "wait",
+    "braille_dots": 11
+   },
+   {
+    "nr": 42,
+    "name": "RECEPTION",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1239.32,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "recept",
+    "braille_dots": 18
+   },
+   {
+    "nr": 43,
+    "name": "RECS / FORMS STORAGE",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 831.11,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "recs",
+    "braille_dots": 11
+   },
+   {
+    "nr": 44,
+    "name": "GEN. DENT. DTR #4",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 941.21,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "gen",
+    "braille_dots": 10
+   },
+   {
+    "nr": 45,
+    "name": "DENTAL WAITING",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 631.36,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "dent",
+    "braille_dots": 13
+   },
+   {
+    "nr": 46,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 710.18,
+    "dots": 0,
+    "grooves": 11,
+    "braille_text": "cor",
+    "braille_dots": 9
+   },
+   {
+    "nr": 47,
+    "name": "COMM. ROOM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 775.48,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "comm",
+    "braille_dots": 11
+   },
+   {
+    "nr": 48,
+    "name": "ELECTRICAL",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 764.16,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "electr",
+    "braille_dots": 17
+   },
+   {
+    "nr": 49,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 3716.99,
+    "dots": 0,
+    "grooves": 23,
+    "braille_text": "corridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 50,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1066.28,
+    "dots": 0,
+    "grooves": 10,
+    "braille_text": "cor",
+    "braille_dots": 9
+   },
+   {
+    "nr": 51,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 2439.72,
+    "dots": 0,
+    "grooves": 14,
+    "braille_text": "corridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 52,
+    "name": "GEN. DENT. DTR #5",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 910.89,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "gen",
+    "braille_dots": 10
+   },
+   {
+    "nr": 53,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1175.09,
+    "dots": 0,
+    "grooves": 10,
+    "braille_text": "corridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 54,
+    "name": "GEN. DENT. DTR #6",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 973.02,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "gen",
+    "braille_dots": 10
+   },
+   {
+    "nr": 55,
+    "name": "DTR SUPPORT",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 681.29,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "dtr",
+    "braille_dots": 11
+   },
+   {
+    "nr": 56,
+    "name": "W. TOILET",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 619.62,
+    "dots": 12,
+    "grooves": 0,
+    "braille_text": "w",
+    "braille_dots": 4
+   },
+   {
+    "nr": 57,
+    "name": "M. TOILET",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 609,
+    "dots": 9,
+    "grooves": 0,
+    "braille_text": "m",
+    "braille_dots": 3
+   },
+   {
+    "nr": 58,
+    "name": "DIR. INFO MGR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 751.75,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "dir",
+    "braille_dots": 9
+   },
+   {
+    "nr": 59,
+    "name": "DATA / ARCHIVE STORAGE",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 780.93,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 60,
+    "name": "PARTS STORAGE",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 689.83,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 61,
+    "name": "LIBRARY / CLASSROOM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2470.63,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "library",
+    "braille_dots": 21
+   },
+   {
+    "nr": 62,
+    "name": "CONF. ROOM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2733.13,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "conf",
+    "braille_dots": 12
+   },
+   {
+    "nr": 63,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1105.5,
+    "dots": 0,
+    "grooves": 5,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 64,
+    "name": "GEN. DENT. DTR #7",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 894.9,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "gen",
+    "braille_dots": 10
+   },
+   {
+    "nr": 65,
+    "name": "JAN. CL.",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 244.66,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 66,
+    "name": "CONSULT.",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2867.46,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "consult",
+    "braille_dots": 22
+   },
+   {
+    "nr": 67,
+    "name": "OPEN TO BELOW",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 7279.83,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "open",
+    "braille_dots": 13
+   },
+   {
+    "nr": 68,
+    "name": "SYS. ANALYST",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1774.23,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "sys",
+    "braille_dots": 11
+   },
+   {
+    "nr": 69,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1755.32,
+    "dots": 0,
+    "grooves": 7,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 70,
+    "name": "M. STAFF TOILET",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 1332.37,
+    "dots": 43,
+    "grooves": 0,
+    "braille_text": "m",
+    "braille_dots": 3
+   },
+   {
+    "nr": 71,
+    "name": "READINESS NCOIC OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 865.81,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "read",
+    "braille_dots": 10
+   },
+   {
+    "nr": 72,
+    "name": "ROOF",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 4859.96,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "roof",
+    "braille_dots": 13
+   },
+   {
+    "nr": 73,
+    "name": "GEN. DENT. DTR #8",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 965.75,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "gen",
+    "braille_dots": 10
+   },
+   {
+    "nr": 74,
+    "name": "W. STAFF TOILET",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 1174.83,
+    "dots": 30,
+    "grooves": 0,
+    "braille_text": "w",
+    "braille_dots": 4
+   },
+   {
+    "nr": 75,
+    "name": "LOUNGE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 937.77,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 76,
+    "name": "COMPUTER ROOM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2987.02,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "computer",
+    "braille_dots": 25
+   },
+   {
+    "nr": 77,
+    "name": "CREDENTIALS MGR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 751.28,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "cred",
+    "braille_dots": 11
+   },
+   {
+    "nr": 78,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1435.44,
+    "dots": 0,
+    "grooves": 5,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 79,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1515.29,
+    "dots": 0,
+    "grooves": 8,
+    "braille_text": "corridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 80,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 2533.56,
+    "dots": 0,
+    "grooves": 12,
+    "braille_text": "corridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 81,
+    "name": "1ST SGT",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 857.49,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "st",
+    "braille_dots": 5
+   },
+   {
+    "nr": 82,
+    "name": "GEN. DENT. DTR #9",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 909.83,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "gen",
+    "braille_dots": 10
+   },
+   {
+    "nr": 83,
+    "name": "TECH. OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 7775.47,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "tech",
+    "braille_dots": 10
+   },
+   {
+    "nr": 84,
+    "name": "HK",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 357.87,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "hk",
+    "braille_dots": 5
+   },
+   {
+    "nr": 85,
+    "name": "DIPC DECON",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 891.09,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "dipc",
+    "braille_dots": 11
+   },
+   {
+    "nr": 86,
+    "name": "CENTRAL ISSUE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1776.04,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "cent",
+    "braille_dots": 12
+   },
+   {
+    "nr": 87,
+    "name": "COPY / FILE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 976.02,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "copy",
+    "braille_dots": 14
+   },
+   {
+    "nr": 88,
+    "name": "OPS SQUAD CMDR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1100.48,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "ops",
+    "braille_dots": 10
+   },
+   {
+    "nr": 89,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 885.09,
+    "dots": 0,
+    "grooves": 9,
+    "braille_text": "cor",
+    "braille_dots": 9
+   },
+   {
+    "nr": 90,
+    "name": "DIPC CLEAN",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1142.14,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "dipc",
+    "braille_dots": 11
+   },
+   {
+    "nr": 91,
+    "name": "SUPER",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 739.37,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "supe",
+    "braille_dots": 12
+   },
+   {
+    "nr": 92,
+    "name": "TRASH",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 392.39,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 93,
+    "name": "MAIN MECHANICAL ROOM",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 21928.23,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "main",
+    "braille_dots": 10
+   },
+   {
+    "nr": 94,
+    "name": "RMO DIR.",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 747.84,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "rmo",
+    "braille_dots": 10
+   },
+   {
+    "nr": 95,
+    "name": "GEN. DENT. DTR #10",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 966.1,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "gen",
+    "braille_dots": 10
+   },
+   {
+    "nr": 96,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 649.64,
+    "dots": 0,
+    "grooves": 7,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 97,
+    "name": "COMM. ROOM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 750.3,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "comm",
+    "braille_dots": 11
+   },
+   {
+    "nr": 98,
+    "name": "ELECTRICAL",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 787.45,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "elec",
+    "braille_dots": 9
+   },
+   {
+    "nr": 99,
+    "name": "QA / HRD DIRECTOR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 710.06,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "qa",
+    "braille_dots": 6
+   },
+   {
+    "nr": 100,
+    "name": "ROOF",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 56306.16,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "roof",
+    "braille_dots": 13
+   },
+   {
+    "nr": 101,
+    "name": "TOILET",
+    "type": "wet",
+    "texture": "dots",
+    "area_mm2": 333.41,
+    "dots": 10,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 102,
+    "name": "VEST.",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 181.31,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 103,
+    "name": "SEC. WAIT",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1422.24,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "sec",
+    "braille_dots": 7
+   },
+   {
+    "nr": 104,
+    "name": "CERAMIC LAB",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 878.32,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "cera",
+    "braille_dots": 9
+   },
+   {
+    "nr": 105,
+    "name": "PROSTH. LAB",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2598.15,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "prosth",
+    "braille_dots": 19
+   },
+   {
+    "nr": 106,
+    "name": "ADMIN OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1203.15,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "admin",
+    "braille_dots": 13
+   },
+   {
+    "nr": 107,
+    "name": "CMDR OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1286.33,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "cmdr",
+    "braille_dots": 12
+   }
+  ],
+  "warnings": [
+   {
+    "code": "walls.thin",
+    "params": {
+     "count": 2,
+     "min_mm": 1.6
+    }
+   },
+   {
+    "code": "braille.too_small",
+    "params": {
+     "count": 19
+    }
+   }
+  ],
+  "scale_hint": {
+   "plates_estimate": 4,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [
+   {
+    "axis": "x",
+    "pos": 270.25,
+    "cost": 401753,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "right"
+     }
+    ]
+   },
+   {
+    "axis": "y",
+    "pos": 303.75,
+    "cost": 369963.9,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "down"
+     },
+     {
+      "pos": 58.5,
+      "dir": "down"
+     }
+    ]
+   }
+  ],
+  "plates": [
+   {
+    "size_mm": [
+     281.6,
+     303.6
+    ],
+    "fits": true,
+    "tiles": 29,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 54
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 63
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 66
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 67
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 80
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 93
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 100
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 270.3
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     307.2,
+     303.6
+    ],
+    "fits": true,
+    "tiles": 26,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 58
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 59
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 60
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 61
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 62
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 67
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 69
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 80
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 93
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 100
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 270.3
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     270.1,
+     257.1
+    ],
+    "fits": true,
+    "tiles": 28,
+    "chamfer": true,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 30
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 49
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 54
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 63
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 66
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 67
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 270.3
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     307.2,
+     245.6
+    ],
+    "fits": true,
+    "tiles": 42,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 30
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 49
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 58
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 59
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 60
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 61
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 62
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 67
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 69
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 100
+      }
+     },
+     {
+      "code": "plate.thin_fragment",
+      "params": {
+       "x": 271,
+       "y": 515
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 270.3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 11832,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "989c4e94cc662494e9411246c23c0e09"
+  },
+  {
+   "part": 1,
+   "triangles": 880,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "61f23d7d70e215530f29d125ef8e8697"
+  },
+  {
+   "part": 2,
+   "triangles": 528,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e7abe75b80527d84e6350fa841645b71"
+  },
+  {
+   "part": 3,
+   "triangles": 44,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "0bac5a068e8f00dd774759705fe94dd8"
+  },
+  {
+   "part": 4,
+   "triangles": 1416,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "fe6608cde5c12dc54fadab94bde49956"
+  },
+  {
+   "part": 5,
+   "triangles": 868,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e74f11ad63802ef90bb1207da11e2912"
+  },
+  {
+   "part": 6,
+   "triangles": 28,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "798b15f8506fb182c135d7602e970dc4"
+  },
+  {
+   "part": 7,
+   "triangles": 624,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "be5ba55caa74a0b9a4c8dd75cfe61480"
+  },
+  {
+   "part": 8,
+   "triangles": 424,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "bc79898dd79c02d199962e2b64c75d56"
+  },
+  {
+   "part": 9,
+   "triangles": 424,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e1c88b2fb709307ed18aab127b66efbd"
+  },
+  {
+   "part": 10,
+   "triangles": 716,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f76b2bec23c1f97cd76d52f2c869a06a"
+  },
+  {
+   "part": 11,
+   "triangles": 492,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "2b296de865ab2e836a9c91e437e8a568"
+  },
+  {
+   "part": 12,
+   "triangles": 1816,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "64c1513e3dc05bcdadb9f382c677ff1e"
+  },
+  {
+   "part": 13,
+   "triangles": 36,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "34e551679ce11e6c20b17800e9a69db5"
+  },
+  {
+   "part": 14,
+   "triangles": 444,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5c64adcba6d629257f9e058eb63f5e56"
+  },
+  {
+   "part": 15,
+   "triangles": 1804,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e10898ad1c26fbf948aa633790b9463f"
+  },
+  {
+   "part": 16,
+   "triangles": 12,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "9e8757f4713cf61fa819968ed4bfa157"
+  },
+  {
+   "part": 17,
+   "triangles": 1052,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "8eae9bc8c2eda1cefb0968817ecb5269"
+  },
+  {
+   "part": 18,
+   "triangles": 712,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5ec813a736767362934bb41691ac6af4"
+  },
+  {
+   "part": 19,
+   "triangles": 604,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "95383ab180225bf5b06155d819a471d7"
+  },
+  {
+   "part": 20,
+   "triangles": 500,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "110246464ac5a85f12f88a16151b30bf"
+  },
+  {
+   "part": 21,
+   "triangles": 756,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "49c04d1a4ad27cc4c5394211cb335f06"
+  },
+  {
+   "part": 22,
+   "triangles": 96,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "45a67b4270dec9e9ec4a4f0224ed1516"
+  },
+  {
+   "part": 23,
+   "triangles": 912,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "743b5096a9d28569b5aa7a46080310c5"
+  },
+  {
+   "part": 24,
+   "triangles": 668,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "82134893591116c2187d0ff574602b43"
+  },
+  {
+   "part": 25,
+   "triangles": 1000,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "53c688868047e6cbd43a28382a360e86"
+  },
+  {
+   "part": 26,
+   "triangles": 812,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "66e4717635fc11adaa1ae0f082ad95dc"
+  },
+  {
+   "part": 27,
+   "triangles": 44,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e3ab63007e0956679c27dfbfc3fbdff6"
+  },
+  {
+   "part": 28,
+   "triangles": 424,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "ffb3a35460813da7b55a183962dec167"
+  },
+  {
+   "part": 29,
+   "triangles": 952,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "30d9f7aa5e5d7f3b779e7ec670b4d2f9"
+  },
+  {
+   "part": 30,
+   "triangles": 1080,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "2565ef0a89c77eebf7fc3e121868be5f"
+  },
+  {
+   "part": 31,
+   "triangles": 668,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "42b658440ff94bec457936acedb15d87"
+  },
+  {
+   "part": 32,
+   "triangles": 988,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "89a3e5a663be0e84fd6bf5f666011ce3"
+  },
+  {
+   "part": 33,
+   "triangles": 540,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d9c867844b5236f57564c2a1296fb7b0"
+  },
+  {
+   "part": 34,
+   "triangles": 380,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "c9dbb5106e55ec2e9a66e6e2c27d7489"
+  },
+  {
+   "part": 35,
+   "triangles": 500,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "14b3c31ec360d3ddaaf91f1832c3362d"
+  },
+  {
+   "part": 36,
+   "triangles": 424,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5c7d170eb5fa60cdd841e46b69f91727"
+  },
+  {
+   "part": 37,
+   "triangles": 48,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "3397012d6045a9c19bc5761d042c5480"
+  },
+  {
+   "part": 38,
+   "triangles": 732,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "9f79176cd3ec6bb64f8a8f6d394c2348"
+  },
+  {
+   "part": 39,
+   "triangles": 996,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "64aad2d40d0d90ac44993540c47795e5"
+  },
+  {
+   "part": 40,
+   "triangles": 1236,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7c1cf728915511d2ba7a756c68431154"
+  },
+  {
+   "part": 41,
+   "triangles": 744,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "b56fe4bbc9fc5b3388e5fd5c919a346a"
+  },
+  {
+   "part": 42,
+   "triangles": 1196,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d63b80479c2224bb4a2c35686a044378"
+  },
+  {
+   "part": 43,
+   "triangles": 748,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "fcaf71610ba57f40ff912f0732dec4cb"
+  },
+  {
+   "part": 44,
+   "triangles": 688,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "518f7d7d2f38cb6e803888591a2bb3f1"
+  },
+  {
+   "part": 45,
+   "triangles": 868,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "102f34788c40a83770c24017f8ddc745"
+  },
+  {
+   "part": 46,
+   "triangles": 784,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "67bd3d62d6f8274c032d39844a6a927d"
+  },
+  {
+   "part": 47,
+   "triangles": 732,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "66ae2c4f5a48fafeb116ca62abf85265"
+  },
+  {
+   "part": 48,
+   "triangles": 1132,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5b8554a5a37988e19c38e86008f181c8"
+  },
+  {
+   "part": 49,
+   "triangles": 2380,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "ef6a49a1e09c6f1c04e72e6c049f581a"
+  },
+  {
+   "part": 50,
+   "triangles": 780,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "aae7762923d35dfa729797b6fd0f38e1"
+  },
+  {
+   "part": 51,
+   "triangles": 2016,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "0242668049604e273553b846f04f9c5e"
+  },
+  {
+   "part": 52,
+   "triangles": 688,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "fd0cfef7d700c3d70a6a259ab47d15cc"
+  },
+  {
+   "part": 53,
+   "triangles": 1860,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "4d88766154166678eb44357dc9e982a7"
+  },
+  {
+   "part": 54,
+   "triangles": 680,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f7008e051907848c40fe82ee8e6c4088"
+  },
+  {
+   "part": 55,
+   "triangles": 732,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "20f9d398b6372f82970ba653b47b7eab"
+  },
+  {
+   "part": 56,
+   "triangles": 1336,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "9007d6872246831f0a7e34d4a3772c02"
+  },
+  {
+   "part": 57,
+   "triangles": 1020,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7c6d84c4386c68ed005085a5bae1504f"
+  },
+  {
+   "part": 58,
+   "triangles": 640,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "83a92dcb1b6dcd13645715fad53b1ddf"
+  },
+  {
+   "part": 59,
+   "triangles": 28,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "1039d762141e3203aca21f44852c3b37"
+  },
+  {
+   "part": 60,
+   "triangles": 28,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "bff639c08a55f9d9a8dd89cb8e6be403"
+  },
+  {
+   "part": 61,
+   "triangles": 1404,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "fcb539b33c762efec3258b43c83a4b65"
+  },
+  {
+   "part": 62,
+   "triangles": 852,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e516aa8022b76588422ba0089b499cda"
+  },
+  {
+   "part": 63,
+   "triangles": 256,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6072dc261db8851d77607276683b12f1"
+  },
+  {
+   "part": 64,
+   "triangles": 684,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "97300b064955bdbab21da84b83328891"
+  },
+  {
+   "part": 65,
+   "triangles": 36,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "85b9e84bec2ae0a59dcfe2b7eb8bd992"
+  },
+  {
+   "part": 66,
+   "triangles": 1504,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "450c8aa03385ea9e584daf79cd9f9c3f"
+  },
+  {
+   "part": 67,
+   "triangles": 1268,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "a73f5a617635807cf857754a318ef15e"
+  },
+  {
+   "part": 68,
+   "triangles": 832,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f602f744a7566c583bad2066776aa751"
+  },
+  {
+   "part": 69,
+   "triangles": 224,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "2ab4d4684be26094c9a9f850f3e16696"
+  },
+  {
+   "part": 70,
+   "triangles": 3788,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "c873f28217d99ae242f413a66f3e33ba"
+  },
+  {
+   "part": 71,
+   "triangles": 692,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "4566b63f49eaef9605460471447947ff"
+  },
+  {
+   "part": 72,
+   "triangles": 876,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e595f19675d0141a3a7be6bb364f5df3"
+  },
+  {
+   "part": 73,
+   "triangles": 688,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f7fd451a976d5bb0e03cf047e2ed4bfd"
+  },
+  {
+   "part": 74,
+   "triangles": 2808,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "c3eb6c30bf9bb45202b7d7be35d06eb3"
+  },
+  {
+   "part": 75,
+   "triangles": 52,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "c78a48c7095be51ca58215d3811a1fe9"
+  },
+  {
+   "part": 76,
+   "triangles": 1672,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d705e33813c84486098c179982ada545"
+  },
+  {
+   "part": 77,
+   "triangles": 756,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f543f77a6722241af3e2150144ace949"
+  },
+  {
+   "part": 78,
+   "triangles": 288,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "41696b54012050e51cf880bb597680ae"
+  },
+  {
+   "part": 79,
+   "triangles": 1832,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "20c4380319b8be450248678534481fae"
+  },
+  {
+   "part": 80,
+   "triangles": 2052,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "9523115e6ea63cbbe3925b8180d76f17"
+  },
+  {
+   "part": 81,
+   "triangles": 384,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f4e2f7f5c38593ac2f32ff30db00adc7"
+  },
+  {
+   "part": 82,
+   "triangles": 692,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "c8924761e34a9d4af42fea930b307f96"
+  },
+  {
+   "part": 83,
+   "triangles": 904,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "47b8c2bb9952e5c5609e26afcc6ad502"
+  },
+  {
+   "part": 84,
+   "triangles": 348,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "36b3317542a786dbbbe2012c220d081f"
+  },
+  {
+   "part": 85,
+   "triangles": 740,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "9dd170c852a7e640ff103f962873495d"
+  },
+  {
+   "part": 86,
+   "triangles": 796,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "2c62cb3f2e5791ad0e3ca11294c76487"
+  },
+  {
+   "part": 87,
+   "triangles": 956,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "4dc1f8d7f759600319c1f7b378675b36"
+  },
+  {
+   "part": 88,
+   "triangles": 684,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "3e88d570d4dec842ada57416d7554823"
+  },
+  {
+   "part": 89,
+   "triangles": 776,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "181a24c4ab292d11f0df5b1d36b3a578"
+  },
+  {
+   "part": 90,
+   "triangles": 764,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6392bc68b47cf2d84ecf5a0de911b3bc"
+  },
+  {
+   "part": 91,
+   "triangles": 804,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "ec4999f9970c522a9b0c8cf690603da0"
+  },
+  {
+   "part": 92,
+   "triangles": 52,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5234e232ea9a81d684242d131574f317"
+  },
+  {
+   "part": 93,
+   "triangles": 892,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5bf90ef4dc4f19bd80383f87b39c537c"
+  },
+  {
+   "part": 94,
+   "triangles": 684,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "86ba625738e48bef3eaa5dc3bf0e23fe"
+  },
+  {
+   "part": 95,
+   "triangles": 688,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "425e8429518d0ba8d4885461ec0ab081"
+  },
+  {
+   "part": 96,
+   "triangles": 204,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "1d5654e3ec3fcd826145eaf07774e485"
+  },
+  {
+   "part": 97,
+   "triangles": 764,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "abcefac86f09034ef8db02747bdab15d"
+  },
+  {
+   "part": 98,
+   "triangles": 608,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d8feb034b91dd6f473983b3bddc14b73"
+  },
+  {
+   "part": 99,
+   "triangles": 428,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f7dcce2f32f28761da3dc9f04cd3ce9c"
+  },
+  {
+   "part": 100,
+   "triangles": 1136,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "2517e4a9b8adb4ab4f70dee42737e5ae"
+  },
+  {
+   "part": 101,
+   "triangles": 860,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7dd265b7de88be12fa03c297b9f7bb84"
+  },
+  {
+   "part": 102,
+   "triangles": 44,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7882c9272f1b63cbabfdf44e1fec347a"
+  },
+  {
+   "part": 103,
+   "triangles": 536,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "778094928908e271e07e41ce582a73fe"
+  },
+  {
+   "part": 104,
+   "triangles": 640,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7574c71cef06705e20861b088f6abc13"
+  },
+  {
+   "part": 105,
+   "triangles": 1316,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "860f582017ddc8825777a908a4c8aef5"
+  },
+  {
+   "part": 106,
+   "triangles": 876,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "1dfbec4864ab8501d467b6dba186342f"
+  },
+  {
+   "part": 107,
+   "triangles": 884,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "ce31f984c19fb94f5db2da61ffb4245d"
+  }
+ ]
+}

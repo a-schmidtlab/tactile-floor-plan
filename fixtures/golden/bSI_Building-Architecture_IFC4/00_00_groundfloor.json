@@ -1,0 +1,100 @@
+{
+ "format": 1,
+ "index": 0,
+ "name": "00 groundfloor",
+ "z_m": 0,
+ "spaces_ifc": 2,
+ "walls_ifc": 4,
+ "section": {
+  "rotation_deg": 89.979,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 2.474,
+  "low_walls": 0,
+  "windows": 0,
+  "doors": 0,
+  "treads": 0,
+  "spaces": 2,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   68.016,
+   76.022
+  ],
+  "walls_mm2": 310.58,
+  "wall_parts": 5,
+  "windows_mm2": 0,
+  "stair_ribs": 0,
+  "stair_ribs_mm2": 0,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "living room",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1766.4,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "living",
+    "braille_dots": 19
+   },
+   {
+    "nr": 2,
+    "name": "entry hall",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 582.4,
+    "dots": 0,
+    "grooves": 5,
+    "braille_text": null,
+    "braille_dots": 0
+   }
+  ],
+  "warnings": [
+   {
+    "code": "braille.too_small",
+    "params": {
+     "count": 1
+    }
+   }
+  ],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1108,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "79a0c75445bff47973df6c7de8bc2e53"
+  },
+  {
+   "part": 1,
+   "triangles": 1264,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "fb25074b8384cd8540332a8fee496686"
+  },
+  {
+   "part": 2,
+   "triangles": 88,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f82294502f2c58332411589f78f5853a"
+  }
+ ]
+}

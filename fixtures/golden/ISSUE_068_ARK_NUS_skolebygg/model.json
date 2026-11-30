@@ -1,0 +1,68 @@
+{
+ "format": 1,
+ "file": "ISSUE_068_ARK_NUS_skolebygg.ifc",
+ "sha256": "362f0f5e5ad35557014100a6c4de75ec166f6dbd9197933170dc1423f4af2a76",
+ "settings": {
+  "title": "test 1"
+ },
+ "schema": "IFC2X3",
+ "unit_m": 0.001,
+ "elements": 5028,
+ "categories": {
+  "door": 310,
+  "ignored": 1652,
+  "other": 354,
+  "space": 307,
+  "stair": 43,
+  "wall": 1250,
+  "window": 1112
+ },
+ "warnings": [],
+ "storeys": [
+  {
+   "index": 0,
+   "name": "Plan 00U",
+   "z_m": 127.2,
+   "spaces_ifc": 15,
+   "walls_ifc": 13,
+   "file": "00_Plan_00U.json",
+   "empty": false
+  },
+  {
+   "index": 1,
+   "name": "Plan 01",
+   "z_m": 131.2,
+   "spaces_ifc": 140,
+   "walls_ifc": 652,
+   "file": "01_Plan_01.json",
+   "empty": false
+  },
+  {
+   "index": 2,
+   "name": "Plan 02",
+   "z_m": 135.2,
+   "spaces_ifc": 104,
+   "walls_ifc": 335,
+   "file": "02_Plan_02.json",
+   "empty": false
+  },
+  {
+   "index": 3,
+   "name": "Plan 03",
+   "z_m": 139.26,
+   "spaces_ifc": 48,
+   "walls_ifc": 186,
+   "file": "03_Plan_03.json",
+   "empty": false
+  },
+  {
+   "index": 4,
+   "name": "Plan 04",
+   "z_m": 143.23,
+   "spaces_ifc": 0,
+   "walls_ifc": 64,
+   "file": "04_Plan_04.json",
+   "empty": false
+  }
+ ]
+}

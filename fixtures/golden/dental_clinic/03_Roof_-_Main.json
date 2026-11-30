@@ -1,0 +1,312 @@
+{
+ "format": 1,
+ "index": 3,
+ "name": "Roof - Main",
+ "z_m": 9.25,
+ "spaces_ifc": 6,
+ "walls_ifc": 20,
+ "section": {
+  "rotation_deg": 90.123,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 10.423,
+  "low_walls": 9,
+  "windows": 93,
+  "doors": 0,
+  "treads": 0,
+  "spaces": 6,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   476.862,
+   498.476
+  ],
+  "walls_mm2": 1208.14,
+  "wall_parts": 8,
+  "windows_mm2": 5338.13,
+  "stair_ribs": 0,
+  "stair_ribs_mm2": 0,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "ROOF",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 5656.44,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "roof",
+    "braille_dots": 13
+   },
+   {
+    "nr": 2,
+    "name": "ROOF",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1464.56,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 3,
+    "name": "ROOF",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1465.08,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 4,
+    "name": "ROOF",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 153969.75,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "roof",
+    "braille_dots": 13
+   },
+   {
+    "nr": 5,
+    "name": "OPEN TO BELOW",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 9438.51,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "open",
+    "braille_dots": 13
+   },
+   {
+    "nr": 6,
+    "name": "MECH. PENTHOUSE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 5856.97,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "mech",
+    "braille_dots": 9
+   }
+  ],
+  "warnings": [
+   {
+    "code": "braille.too_small",
+    "params": {
+     "count": 2
+    }
+   }
+  ],
+  "scale_hint": {
+   "plates_estimate": 4,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [
+   {
+    "axis": "x",
+    "pos": 209,
+    "cost": 144399.6,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "right"
+     }
+    ]
+   },
+   {
+    "axis": "y",
+    "pos": 287.5,
+    "cost": 293783.7,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "up"
+     },
+     {
+      "pos": 286,
+      "dir": "up"
+     },
+     {
+      "pos": 226.5,
+      "dir": "up"
+     }
+    ]
+   }
+  ],
+  "plates": [
+   {
+    "size_mm": [
+     220.3,
+     298.8
+    ],
+    "fits": true,
+    "tiles": 2,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 4
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 6
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 209
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     267.7,
+     298.8
+    ],
+    "fits": true,
+    "tiles": 3,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 4
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 6
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 209
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     208.8,
+     210.8
+    ],
+    "fits": true,
+    "tiles": 1,
+    "chamfer": true,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 4
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 209
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     267.7,
+     210.8
+    ],
+    "fits": true,
+    "tiles": 4,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 4
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 209
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1780,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "a296687111471c0c5a26f95999a12684"
+  },
+  {
+   "part": 1,
+   "triangles": 860,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "34c1b1aff40a773983d9c57dc1cf7c3d"
+  },
+  {
+   "part": 2,
+   "triangles": 52,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "2420d738b96f4f3bdafda49139656615"
+  },
+  {
+   "part": 3,
+   "triangles": 44,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "74c134dabc813f0c9ab61d02b6bdb1b0"
+  },
+  {
+   "part": 4,
+   "triangles": 996,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e9820c2653eebeecbc8292f3643997c4"
+  },
+  {
+   "part": 5,
+   "triangles": 924,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "bbdfa7308615583ac623dec314df8f40"
+  },
+  {
+   "part": 6,
+   "triangles": 668,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f8717864556d330e277da084f085b30d"
+  }
+ ]
+}

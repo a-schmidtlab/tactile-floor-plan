@@ -1,0 +1,190 @@
+{
+ "format": 1,
+ "index": 0,
+ "name": "Ground Floor",
+ "z_m": 0,
+ "spaces_ifc": 4,
+ "walls_ifc": 29,
+ "section": {
+  "rotation_deg": 31.34,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 16.316,
+  "low_walls": 13,
+  "windows": 12,
+  "doors": 7,
+  "treads": 20,
+  "spaces": 4,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   202.02,
+   169.245
+  ],
+  "walls_mm2": 1833.05,
+  "wall_parts": 18,
+  "windows_mm2": 471.73,
+  "stair_ribs": 11,
+  "stair_ribs_mm2": 359.73,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "Parametricos Office",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1738.61,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "parame",
+    "braille_dots": 15
+   },
+   {
+    "nr": 2,
+    "name": "Parametricos Office",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1606.98,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "parame",
+    "braille_dots": 15
+   },
+   {
+    "nr": 3,
+    "name": "GF Hallway",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 71.15,
+    "dots": 0,
+    "grooves": 2,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 4,
+    "name": "GF Hallway",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 350.53,
+    "dots": 0,
+    "grooves": 8,
+    "braille_text": "gf",
+    "braille_dots": 7
+   },
+   {
+    "nr": 5,
+    "name": "GF Hallway",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 1690.57,
+    "dots": 0,
+    "grooves": 14,
+    "braille_text": "gf",
+    "braille_dots": 7
+   },
+   {
+    "nr": 6,
+    "name": "Washing Room",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 472.01,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 7,
+    "name": "Living Room",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2698.34,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "living",
+    "braille_dots": 19
+   }
+  ],
+  "warnings": [
+   {
+    "code": "braille.too_small",
+    "params": {
+     "count": 2
+    }
+   }
+  ],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 2492,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "84bd52d87be656290a239a4a5998c418"
+  },
+  {
+   "part": 1,
+   "triangles": 1052,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7a91340b60b65c85f81723cc70e2e87d"
+  },
+  {
+   "part": 2,
+   "triangles": 1080,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6a504691fadb8feda81a738006d7fdd0"
+  },
+  {
+   "part": 3,
+   "triangles": 68,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6579249cfc93ba927394680c4c0ee4bd"
+  },
+  {
+   "part": 4,
+   "triangles": 660,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "56381ff74ca749e421a1656fdf91c91c"
+  },
+  {
+   "part": 5,
+   "triangles": 904,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6bc516539663c20867a3800bbdbea9c8"
+  },
+  {
+   "part": 6,
+   "triangles": 44,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d37f52b6676a52e5e25dd5b369eaff3e"
+  },
+  {
+   "part": 7,
+   "triangles": 1384,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7ff9c2b3062a12bc29a0455fb630edac"
+  }
+ ]
+}

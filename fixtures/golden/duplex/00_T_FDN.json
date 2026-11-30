@@ -1,0 +1,93 @@
+{
+ "format": 1,
+ "index": 0,
+ "name": "T/FDN",
+ "z_m": -1.25,
+ "spaces_ifc": 0,
+ "walls_ifc": 7,
+ "section": {
+  "rotation_deg": 90.002,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 25.911,
+  "low_walls": 0,
+  "windows": 0,
+  "doors": 0,
+  "treads": 0,
+  "spaces": 0,
+  "zones": 0,
+  "derived_rooms": true,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   186.003,
+   108.006
+  ],
+  "walls_mm2": 2591.11,
+  "wall_parts": 1,
+  "windows_mm2": 0,
+  "stair_ribs": 0,
+  "stair_ribs_mm2": 0,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 6261.7,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "1",
+    "braille_dots": 5
+   },
+   {
+    "nr": 2,
+    "name": null,
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 6261.7,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "2",
+    "braille_dots": 6
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 1,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [],
+  "plates": []
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1116,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f3fcd28d50164128f5f9bd8891969ec9"
+  },
+  {
+   "part": 1,
+   "triangles": 340,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "064240507ce780fb1900b5392992b020"
+  },
+  {
+   "part": 2,
+   "triangles": 404,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "30710e2003ca537c9bfe89eab7e028d0"
+  }
+ ]
+}

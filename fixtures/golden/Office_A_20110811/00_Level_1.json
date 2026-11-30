@@ -1,0 +1,1359 @@
+{
+ "format": 1,
+ "index": 0,
+ "name": "Level 1",
+ "z_m": 0,
+ "spaces_ifc": 60,
+ "walls_ifc": 262,
+ "section": {
+  "rotation_deg": 0.123,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 111.611,
+  "low_walls": 0,
+  "windows": 22,
+  "doors": 66,
+  "treads": 12,
+  "spaces": 60,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   516.442,
+   391.461
+  ],
+  "walls_mm2": 16114.01,
+  "wall_parts": 33,
+  "windows_mm2": 757.79,
+  "stair_ribs": 12,
+  "stair_ribs_mm2": 234.36,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "SERVER RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1654.51,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "server",
+    "braille_dots": 19
+   },
+   {
+    "nr": 2,
+    "name": "STOR.",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 157.76,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 3,
+    "name": "EXTERIOR VESTIBULE TO TSVA",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 427.47,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 4,
+    "name": "GEOINT",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2096.12,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "geoint",
+    "braille_dots": 19
+   },
+   {
+    "nr": 5,
+    "name": "SIGINT",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2649.76,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "sigint",
+    "braille_dots": 19
+   },
+   {
+    "nr": 6,
+    "name": "A/V SERVER RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1296.48,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "av",
+    "braille_dots": 5
+   },
+   {
+    "nr": 7,
+    "name": "SERVER RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 5438.99,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "server",
+    "braille_dots": 19
+   },
+   {
+    "nr": 8,
+    "name": "BOC",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 9191.45,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "boc",
+    "braille_dots": 7
+   },
+   {
+    "nr": 9,
+    "name": "TEAM RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1237.85,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "team",
+    "braille_dots": 10
+   },
+   {
+    "nr": 10,
+    "name": "SCIF OPEN OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 15562.19,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "scif",
+    "braille_dots": 10
+   },
+   {
+    "nr": 11,
+    "name": "ISM OFF",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 885.21,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "ism",
+    "braille_dots": 8
+   },
+   {
+    "nr": 12,
+    "name": "VEST/ENTRY",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1154.3,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "vesten",
+    "braille_dots": 17
+   },
+   {
+    "nr": 13,
+    "name": "CONFERENCE RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2610.4,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "confer",
+    "braille_dots": 18
+   },
+   {
+    "nr": 14,
+    "name": "CONFERENCE RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2563.31,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "conference",
+    "braille_dots": 28
+   },
+   {
+    "nr": 15,
+    "name": "VEST/ENTRY",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 942.72,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "vesten",
+    "braille_dots": 17
+   },
+   {
+    "nr": 16,
+    "name": "VEST/ENTRY",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 911.98,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "vesten",
+    "braille_dots": 17
+   },
+   {
+    "nr": 17,
+    "name": "NOC",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 6893.95,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "noc",
+    "braille_dots": 9
+   },
+   {
+    "nr": 18,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 8257.46,
+    "dots": 0,
+    "grooves": 11,
+    "braille_text": "corridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 19,
+    "name": "TEAM RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1126.25,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "team",
+    "braille_dots": 10
+   },
+   {
+    "nr": 20,
+    "name": "S-1 CNTL FILES",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 992.03,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "s",
+    "braille_dots": 3
+   },
+   {
+    "nr": 21,
+    "name": "S-4 CNTL FILES",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1130.81,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "s",
+    "braille_dots": 3
+   },
+   {
+    "nr": 22,
+    "name": "RECYC",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 436.88,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 23,
+    "name": "SIPR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 267.88,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 24,
+    "name": "UPS/BATT RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1375.5,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "upsb",
+    "braille_dots": 12
+   },
+   {
+    "nr": 25,
+    "name": "S-1/S-4 STOR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 805.36,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "ss",
+    "braille_dots": 6
+   },
+   {
+    "nr": 26,
+    "name": "WOMENS RR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1394.9,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "wome",
+    "braille_dots": 12
+   },
+   {
+    "nr": 27,
+    "name": "MENS RR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1870.4,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "mens",
+    "braille_dots": 12
+   },
+   {
+    "nr": 28,
+    "name": "ELEV EQ RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 501.34,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 29,
+    "name": "TELE/COMM RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1242.22,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "tele",
+    "braille_dots": 11
+   },
+   {
+    "nr": 30,
+    "name": "ELEV",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 449.19,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": null,
+    "braille_dots": 0
+   },
+   {
+    "nr": 31,
+    "name": "MECH RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 10332.5,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "mech",
+    "braille_dots": 9
+   },
+   {
+    "nr": 32,
+    "name": "S-1/S-4 CONFERENCE RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1745.67,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "ss",
+    "braille_dots": 6
+   },
+   {
+    "nr": 33,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 3166.15,
+    "dots": 0,
+    "grooves": 13,
+    "braille_text": "cor",
+    "braille_dots": 9
+   },
+   {
+    "nr": 34,
+    "name": "OPEN OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2536.14,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "open",
+    "braille_dots": 13
+   },
+   {
+    "nr": 35,
+    "name": "BREAK RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2438.77,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "break",
+    "braille_dots": 11
+   },
+   {
+    "nr": 36,
+    "name": "OP LAW JUDGE ADV",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 959.79,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "op",
+    "braille_dots": 7
+   },
+   {
+    "nr": 37,
+    "name": "BRID JUDGE ADV",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1254.59,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "brid",
+    "braille_dots": 11
+   },
+   {
+    "nr": 38,
+    "name": "S-4",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1174.74,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "s",
+    "braille_dots": 3
+   },
+   {
+    "nr": 39,
+    "name": "CMD CONFERENCE RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 5013.74,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "cmd",
+    "braille_dots": 8
+   },
+   {
+    "nr": 40,
+    "name": "ELEC RM",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 2511.28,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "elec",
+    "braille_dots": 9
+   },
+   {
+    "nr": 41,
+    "name": "OPEN OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 20787,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "open",
+    "braille_dots": 13
+   },
+   {
+    "nr": 42,
+    "name": "S-1",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1139.56,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "s",
+    "braille_dots": 3
+   },
+   {
+    "nr": 43,
+    "name": "FIELD SURGEON",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1151.59,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "field",
+    "braille_dots": 12
+   },
+   {
+    "nr": 44,
+    "name": "REENLST OFF",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1105.08,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "reen",
+    "braille_dots": 12
+   },
+   {
+    "nr": 45,
+    "name": "CMD STORAGE",
+    "type": "service",
+    "texture": "smooth",
+    "area_mm2": 1179.41,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "cmd",
+    "braille_dots": 8
+   },
+   {
+    "nr": 46,
+    "name": "CORRIDOR",
+    "type": "circulation",
+    "texture": "longitudinal",
+    "area_mm2": 2154.62,
+    "dots": 0,
+    "grooves": 15,
+    "braille_text": "corridor",
+    "braille_dots": 25
+   },
+   {
+    "nr": 47,
+    "name": "OPEN OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 6179.96,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "open",
+    "braille_dots": 13
+   },
+   {
+    "nr": 48,
+    "name": "CMD RR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 594.49,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "cmd",
+    "braille_dots": 8
+   },
+   {
+    "nr": 49,
+    "name": "MESSAGE CENTER",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1240.35,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "mess",
+    "braille_dots": 11
+   },
+   {
+    "nr": 50,
+    "name": "SR HR SGT",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1044.06,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "sr",
+    "braille_dots": 7
+   },
+   {
+    "nr": 51,
+    "name": "CHAPLAIN",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1073.13,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "chap",
+    "braille_dots": 9
+   },
+   {
+    "nr": 52,
+    "name": "CHAPLAIN ASST NCO",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1085.21,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "chap",
+    "braille_dots": 9
+   },
+   {
+    "nr": 53,
+    "name": "ENTRY",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1546.12,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "entry",
+    "braille_dots": 19
+   },
+   {
+    "nr": 54,
+    "name": "DUTY OFCR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1247.53,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "duty",
+    "braille_dots": 15
+   },
+   {
+    "nr": 55,
+    "name": "EXEC OFCR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1277.02,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "exec",
+    "braille_dots": 10
+   },
+   {
+    "nr": 56,
+    "name": "DEPUTY CMDR",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1327.45,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "depu",
+    "braille_dots": 12
+   },
+   {
+    "nr": 57,
+    "name": "CMD SGT MAJ",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1286.73,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "cmd",
+    "braille_dots": 8
+   },
+   {
+    "nr": 58,
+    "name": "CMDR OFFICE",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 1966.77,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "cmdr",
+    "braille_dots": 12
+   }
+  ],
+  "warnings": [
+   {
+    "code": "walls.thin",
+    "params": {
+     "count": 15,
+     "min_mm": 1.6
+    }
+   },
+   {
+    "code": "braille.too_small",
+    "params": {
+     "count": 6
+    }
+   }
+  ],
+  "scale_hint": {
+   "plates_estimate": 4,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [
+   {
+    "axis": "x",
+    "pos": 240.25,
+    "cost": 305105.3,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "right"
+     }
+    ]
+   },
+   {
+    "axis": "y",
+    "pos": 238.25,
+    "cost": 72257.5,
+    "joints": [
+     {
+      "pos": 18.5,
+      "dir": "up"
+     },
+     {
+      "pos": 497,
+      "dir": "up"
+     }
+    ]
+   }
+  ],
+  "plates": [
+   {
+    "size_mm": [
+     251.6,
+     249.6
+    ],
+    "fits": true,
+    "tiles": 21,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 18
+      }
+     },
+     {
+      "code": "plate.tile_sliver",
+      "params": {
+       "tile": 18
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 22
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 28
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 30
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 35
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 44
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 46
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 52
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 240.3
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     276,
+     249.6
+    ],
+    "fits": true,
+    "tiles": 28,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 18
+      }
+     },
+     {
+      "code": "plate.tile_sliver",
+      "params": {
+       "tile": 18
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 22
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 28
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 30
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 35
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 44
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 46
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 52
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 240.3
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     240.1,
+     153.1
+    ],
+    "fits": true,
+    "tiles": 9,
+    "chamfer": true,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 5
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 13
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 18
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 240.3
+      }
+     }
+    ]
+   },
+   {
+    "size_mm": [
+     276,
+     153.1
+    ],
+    "fits": true,
+    "tiles": 12,
+    "chamfer": false,
+    "warnings": [
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 5
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 13
+      }
+     },
+     {
+      "code": "plate.tile_split",
+      "params": {
+       "tile": 18
+      }
+     },
+     {
+      "code": "plate.cut_one_joint",
+      "params": {
+       "axis": "x",
+       "pos": 240.3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 6788,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7e42bc5ae841930d4761f67e47b64dad"
+  },
+  {
+   "part": 1,
+   "triangles": 1268,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5ae5cc0615e488212afcbdc78667103b"
+  },
+  {
+   "part": 2,
+   "triangles": 28,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "02092a6b6b941f6a08df4966a14f1bef"
+  },
+  {
+   "part": 3,
+   "triangles": 60,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "818a78249cf88035501a29d0806a44ba"
+  },
+  {
+   "part": 4,
+   "triangles": 1268,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "bb3f09e832a8e94abbe51a79f5ed6bcf"
+  },
+  {
+   "part": 5,
+   "triangles": 1260,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "3dcdf123ca210a7a5705c5baeeb05ce0"
+  },
+  {
+   "part": 6,
+   "triangles": 364,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "9c15928f4ac29edd948c4d8f72fd72e3"
+  },
+  {
+   "part": 7,
+   "triangles": 1272,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "0bbde415490f18e99bd9aa7a9a5304f1"
+  },
+  {
+   "part": 8,
+   "triangles": 532,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "37e4dad643f17da2ec9fb668adb7edb1"
+  },
+  {
+   "part": 9,
+   "triangles": 668,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f67b2511c934ad51f186252d926fd044"
+  },
+  {
+   "part": 10,
+   "triangles": 908,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "009c1fee28259a867bb029b60aff7ce2"
+  },
+  {
+   "part": 11,
+   "triangles": 540,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e68855debb39b47fa06649700014d0a7"
+  },
+  {
+   "part": 12,
+   "triangles": 1136,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "57db55a393d3a61b58d6ea884f59ef79"
+  },
+  {
+   "part": 13,
+   "triangles": 1196,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5818d9ee34d90801a38068e0257d6bc0"
+  },
+  {
+   "part": 14,
+   "triangles": 1860,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "98bac84b59129be8de757ab924b56dca"
+  },
+  {
+   "part": 15,
+   "triangles": 1140,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "0c45de9fe271cb70cd4bf68f768ffba1"
+  },
+  {
+   "part": 16,
+   "triangles": 1148,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "15a6e49850e1b112ca047b02108aa564"
+  },
+  {
+   "part": 17,
+   "triangles": 700,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "34879d1c8cfadb9e000d2c33f6164ed5"
+  },
+  {
+   "part": 18,
+   "triangles": 2164,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d9c411e0b07bd96c75eb57a2d778815f"
+  },
+  {
+   "part": 19,
+   "triangles": 692,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "afdc3db9e037a7696d2ea6457b424bb9"
+  },
+  {
+   "part": 20,
+   "triangles": 220,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "cb58060582c7e21b9190bef16de9b13b"
+  },
+  {
+   "part": 21,
+   "triangles": 260,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6e4e18f49c421d899f83e6fe91f4c424"
+  },
+  {
+   "part": 22,
+   "triangles": 44,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "b61e9221800dfdf361cf88e7337d9225"
+  },
+  {
+   "part": 23,
+   "triangles": 28,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "4d4d89f27ba9eec9a4c447d2cf2c9190"
+  },
+  {
+   "part": 24,
+   "triangles": 796,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "49280d9becb35757ead6c669f44ae77a"
+  },
+  {
+   "part": 25,
+   "triangles": 436,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "bb26cd6a40ed87b76ff0e5d98ebc26eb"
+  },
+  {
+   "part": 26,
+   "triangles": 948,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "25efea4a874cd79d252b5310b9e6f376"
+  },
+  {
+   "part": 27,
+   "triangles": 1060,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7463c2e26d46791fd6528613f1b13d28"
+  },
+  {
+   "part": 28,
+   "triangles": 44,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "cad4593a275bca2107aed378fd22c641"
+  },
+  {
+   "part": 29,
+   "triangles": 764,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "b3c4342e7984d37ab620d6344210988a"
+  },
+  {
+   "part": 30,
+   "triangles": 28,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "96017e62079e46ad0366a80d3d79708a"
+  },
+  {
+   "part": 31,
+   "triangles": 660,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "ebeaf7294ded7f70f68f51bacbbb83dd"
+  },
+  {
+   "part": 32,
+   "triangles": 424,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "647461cc4847afab1b8fcd1a12d22d56"
+  },
+  {
+   "part": 33,
+   "triangles": 896,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6bb62098e01e518deff6ab8631212d5b"
+  },
+  {
+   "part": 34,
+   "triangles": 892,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "7a050c136c731b734a553064226b1c37"
+  },
+  {
+   "part": 35,
+   "triangles": 732,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f21dbfcff760fb49eb86cc2e85236733"
+  },
+  {
+   "part": 36,
+   "triangles": 480,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "05c7b8fb2b93591d3f4c3362af9af823"
+  },
+  {
+   "part": 37,
+   "triangles": 732,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5d1a04838745bee2e2e8219dbb790302"
+  },
+  {
+   "part": 38,
+   "triangles": 220,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e4660fb6026da8c47875ecfdc7536ca2"
+  },
+  {
+   "part": 39,
+   "triangles": 556,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "700e3a53a5f93d60a6ddefa07b74132e"
+  },
+  {
+   "part": 40,
+   "triangles": 648,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "4060434884cb18b5ded7233be2f084ce"
+  },
+  {
+   "part": 41,
+   "triangles": 1204,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "8d5796057a9033071fc74752133c7cdb"
+  },
+  {
+   "part": 42,
+   "triangles": 236,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "22352f0f01e32a80a1b9ef096290615f"
+  },
+  {
+   "part": 43,
+   "triangles": 796,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "a2440a049e349e530005dee02494c8f0"
+  },
+  {
+   "part": 44,
+   "triangles": 816,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "5e47c9cca0fd87679c7de4fcdfa3ad94"
+  },
+  {
+   "part": 45,
+   "triangles": 568,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "c5c967ea0e208d35f42d0a7e59f064d2"
+  },
+  {
+   "part": 46,
+   "triangles": 1936,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "bf450040f75d2d0230ad85efdaee74a3"
+  },
+  {
+   "part": 47,
+   "triangles": 1056,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "657ed2c98890f66bf0414c7f0c4cad81"
+  },
+  {
+   "part": 48,
+   "triangles": 580,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "8bd79806043abe36e4687df09479112a"
+  },
+  {
+   "part": 49,
+   "triangles": 740,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "e6d452d08f521b9844add78cf05b3c48"
+  },
+  {
+   "part": 50,
+   "triangles": 496,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "302aca391496df5ec01a647ec9e5f52f"
+  },
+  {
+   "part": 51,
+   "triangles": 636,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6cdf55e991876b9d9fe4ef6cee0d6ae3"
+  },
+  {
+   "part": 52,
+   "triangles": 636,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "1c8cf7d8e361a2666d83be9a0b4ed743"
+  },
+  {
+   "part": 53,
+   "triangles": 1284,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "c1b143b3ee407e57858e029f8bf352d7"
+  },
+  {
+   "part": 54,
+   "triangles": 1020,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "69a622439ebc6cfd57d63a4a3556da8a"
+  },
+  {
+   "part": 55,
+   "triangles": 704,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "2a6cce7ff9849fb8c50229412a6dcc02"
+  },
+  {
+   "part": 56,
+   "triangles": 812,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "4295d6a615c1e4eef219e275e1823913"
+  },
+  {
+   "part": 57,
+   "triangles": 560,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "d78a47138fc6e3b9186e4da044733023"
+  },
+  {
+   "part": 58,
+   "triangles": 856,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "8ebc9d4942ebd5c5794c41928be38a6d"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "format": 1,
+ "index": 4,
+ "name": "Dachgeschoss",
+ "z_m": 9,
+ "spaces_ifc": 3,
+ "walls_ifc": 10,
+ "section": {
+  "rotation_deg": 0.104,
+  "floor_offsets_m": [
+   0
+  ],
+  "walls_m2": 16.215,
+  "low_walls": 0,
+  "windows": 0,
+  "doors": 0,
+  "treads": 22,
+  "spaces": 3,
+  "zones": 0,
+  "derived_rooms": false,
+  "skipped_elements": 0
+ },
+ "model": {
+  "plate_mm": [
+   428.138,
+   160.109
+  ],
+  "walls_mm2": 1621.54,
+  "wall_parts": 4,
+  "windows_mm2": 0,
+  "stair_ribs": 18,
+  "stair_ribs_mm2": 716.43,
+  "title_dots": 16,
+  "chamfer_mm2": 84.5,
+  "tiles": [
+   {
+    "nr": 1,
+    "name": "Dachboden-2",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 20024.52,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "dachboden",
+    "braille_dots": 22
+   },
+   {
+    "nr": 2,
+    "name": "Dachboden-1",
+    "type": "living",
+    "texture": "smooth",
+    "area_mm2": 20024.52,
+    "dots": 0,
+    "grooves": 0,
+    "braille_text": "dachboden",
+    "braille_dots": 22
+   }
+  ],
+  "warnings": [],
+  "scale_hint": {
+   "plates_estimate": 2,
+   "scale_for_4": null,
+   "scale_for_1": null
+  }
+ },
+ "tiling": {
+  "cuts": [
+   {
+    "axis": "x",
+    "pos": 202,
+    "cost": 6000,
+    "joints": [
+     {
+      "pos": 8,
+      "dir": "right"
+     },
+     {
+      "pos": 113,
+      "dir": "right"
+     },
+     {
+      "pos": 68,
+      "dir": "right"
+     }
+    ]
+   }
+  ],
+  "plates": [
+   {
+    "size_mm": [
+     213.3,
+     160.1
+    ],
+    "fits": true,
+    "tiles": 1,
+    "chamfer": true,
+    "warnings": []
+   },
+   {
+    "size_mm": [
+     226,
+     160.1
+    ],
+    "fits": true,
+    "tiles": 1,
+    "chamfer": false,
+    "warnings": []
+   }
+  ]
+ },
+ "meshes": [
+  {
+   "part": 0,
+   "triangles": 1340,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "f598130da20f53f01716caf5e3d627e9"
+  },
+  {
+   "part": 1,
+   "triangles": 1456,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6daadb1981314c9d52e4a35e85cd92c6"
+  },
+  {
+   "part": 2,
+   "triangles": 1456,
+   "open_edges": 0,
+   "duplicate_edges": 0,
+   "hash": "6ffb68a1d16beec5a662ec9b9391a520"
+  }
+ ]
+}
