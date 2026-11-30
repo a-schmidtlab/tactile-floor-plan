@@ -1,0 +1,39 @@
+{
+  "$schema": "../schemas/classification-rules.schema.json",
+  "id": "nl-sfb-classification",
+  "name": "NL-SfB classification references (Netherlands)",
+  "source": "classification",
+  "description": "IfcClassificationReference with an NL-SfB code, e.g. system \"NL/SfB (4 cijfers)\", code \"21.12\". Validated on the public model schependomlaan.ifc.",
+  "system": "^NL.?SfB",
+  "codes": [
+    "^(\\d{2})(?:\\.(\\d{1,2}))?"
+  ],
+  "rules": [
+    {
+      "prefix": [
+        "24"
+      ],
+      "category": "stair"
+    },
+    {
+      "prefix": [
+        "21",
+        "22"
+      ],
+      "category": "wall"
+    },
+    {
+      "prefix": [
+        "313",
+        "323"
+      ],
+      "category": "door"
+    },
+    {
+      "prefix": [
+        "31"
+      ],
+      "category": "window"
+    }
+  ]
+}

@@ -206,8 +206,8 @@
     "area_mm2": 861.04,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "rdg",
-    "braille_dots": 11
+    "braille_text": "16",
+    "braille_dots": 8
    },
    {
     "nr": 17,
@@ -217,8 +217,8 @@
     "area_mm2": 1482.03,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "rdg",
-    "braille_dots": 11
+    "braille_text": "17",
+    "braille_dots": 9
    },
    {
     "nr": 18,
@@ -261,8 +261,8 @@
     "area_mm2": 771.05,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrer",
-    "braille_dots": 13
+    "braille_text": "21",
+    "braille_dots": 7
    },
    {
     "nr": 22,
@@ -316,8 +316,8 @@
     "area_mm2": 773.61,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrer",
-    "braille_dots": 13
+    "braille_text": "26",
+    "braille_dots": 9
    },
    {
     "nr": 27,
@@ -360,7 +360,7 @@
     "area_mm2": 2227.84,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "mte",
+    "braille_text": "30",
     "braille_dots": 9
    },
    {
@@ -448,7 +448,7 @@
     "area_mm2": 1320.6,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "mte",
+    "braille_text": "38",
     "braille_dots": 9
    },
    {
@@ -459,8 +459,8 @@
     "area_mm2": 1325.27,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "mte",
-    "braille_dots": 9
+    "braille_text": "39",
+    "braille_dots": 8
    },
    {
     "nr": 40,
@@ -789,7 +789,7 @@
     "area_mm2": 1864,
     "dots": 0,
     "grooves": 23,
-    "braille_text": "kjkk",
+    "braille_text": "69",
     "braille_dots": 9
    },
    {
@@ -844,8 +844,8 @@
     "area_mm2": 1378.84,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "ve",
-    "braille_dots": 6
+    "braille_text": "74",
+    "braille_dots": 11
    },
    {
     "nr": 75,
@@ -855,8 +855,8 @@
     "area_mm2": 738.13,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "ve",
-    "braille_dots": 6
+    "braille_text": "75",
+    "braille_dots": 10
    },
    {
     "nr": 76,
@@ -1251,8 +1251,8 @@
     "area_mm2": 2525.75,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "fellesomrde",
-    "braille_dots": 31
+    "braille_text": "felles",
+    "braille_dots": 16
    },
    {
     "nr": 112,
@@ -1273,8 +1273,8 @@
     "area_mm2": 2874.52,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrerarbeid",
-    "braille_dots": 26
+    "braille_text": "113",
+    "braille_dots": 8
    },
    {
     "nr": 114,
@@ -1284,8 +1284,8 @@
     "area_mm2": 5804.55,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "hjemmeomrde",
-    "braille_dots": 31
+    "braille_text": "hjemme",
+    "braille_dots": 16
    },
    {
     "nr": 115,
@@ -2196,17 +2196,17 @@
   },
   {
    "part": 16,
-   "triangles": 752,
+   "triangles": 560,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "baea0d4ee2413809ffee4d7032747364"
+   "hash": "3bb512817edf360202d651fef68e0fd1"
   },
   {
    "part": 17,
-   "triangles": 764,
+   "triangles": 636,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "5a9a2adea704ce639fe08c797de41912"
+   "hash": "6ad702dae6e202d031952cad510c6ab9"
   },
   {
    "part": 18,
@@ -2231,10 +2231,10 @@
   },
   {
    "part": 21,
-   "triangles": 892,
+   "triangles": 508,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "6c372c0c01689e3683c5246cfd10a1e9"
+   "hash": "0e567c93ea741f72a7e27077a7e5228e"
   },
   {
    "part": 22,
@@ -2266,10 +2266,10 @@
   },
   {
    "part": 26,
-   "triangles": 884,
+   "triangles": 628,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "7aeac4728fe3930d141930ee11e5bbbb"
+   "hash": "e395dbc5df67edb891423fa8f984ce43"
   },
   {
    "part": 27,
@@ -2297,7 +2297,7 @@
    "triangles": 652,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "bde191241eeb146b9edf07119d3e0dee"
+   "hash": "71e346b976304caca5cae8597f2d7f53"
   },
   {
    "part": 31,
@@ -2353,14 +2353,14 @@
    "triangles": 624,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "3d1017a1a7ec491cb9542a1b64cfef11"
+   "hash": "8e7c822b2ce6ce64ee08fb16eca4d422"
   },
   {
    "part": 39,
-   "triangles": 616,
+   "triangles": 552,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "7e24cb57e77ab30a77ef4e279f98c44f"
+   "hash": "f6a3c522c88f5de5911e452633b6dd29"
   },
   {
    "part": 40,
@@ -2567,10 +2567,10 @@
   },
   {
    "part": 69,
-   "triangles": 976,
+   "triangles": 944,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "56da1ef1dc5c6da5a440d24f327a8b87"
+   "hash": "763cf0ad972efb5a266a0630722c899b"
   },
   {
    "part": 70,
@@ -2602,17 +2602,17 @@
   },
   {
    "part": 74,
-   "triangles": 416,
+   "triangles": 736,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "3bdedfa45b25504c8048e2aba96f1066"
+   "hash": "ada8531b6d95329c1b05b903170f6b14"
   },
   {
    "part": 75,
-   "triangles": 412,
+   "triangles": 668,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "779e02274661697581d115955954a1c8"
+   "hash": "c568bf712b5b7026403de9b08d06a999"
   },
   {
    "part": 76,
@@ -2861,10 +2861,10 @@
   },
   {
    "part": 111,
-   "triangles": 2156,
+   "triangles": 1196,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "bfc97151cee8d3d53fb568ce3fe6972f"
+   "hash": "1a315dc064d7ab8f943c6610eca105ad"
   },
   {
    "part": 112,
@@ -2875,17 +2875,17 @@
   },
   {
    "part": 113,
-   "triangles": 1732,
+   "triangles": 580,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "0560a147d0129b40703fda576ab2ce32"
+   "hash": "24a0ac694689404db3c76d5006d1ebae"
   },
   {
    "part": 114,
-   "triangles": 2272,
+   "triangles": 1312,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "bc172fc73cced995fc852d0078620509"
+   "hash": "86dd203c6e66098f56395f1cee0e33c8"
   },
   {
    "part": 115,

@@ -1,0 +1,53 @@
+{
+  "$schema": "../schemas/settings-profile.schema.json",
+  "id": "germany",
+  "name": {
+    "en": "Germany",
+    "de": "Deutschland"
+  },
+  "description": "German Basisschrift, DIN 32976 dimensions, room names and layer rules as used in German offices; reproduces the behaviour of the predecessor tool.",
+  "braille_table": "de-basic",
+  "braille_dimensions": "din-32976",
+  "abbreviations": [
+    "de",
+    "en"
+  ],
+  "room_type_sets": [
+    "de",
+    "en",
+    "nl",
+    "no",
+    "sv"
+  ],
+  "classification_sets": [
+    "din-276",
+    "keywords-de",
+    "keywords-en"
+  ],
+  "printer": "bambu-lab-h2d-one-nozzle",
+  "scale": 100,
+  "dimensions": {},
+  "type_styles": {
+    "wet": {
+      "texture": "dots",
+      "colour": "#3f8ce6"
+    },
+    "kitchen": {
+      "texture": "diagonal",
+      "colour": "#f2bf33"
+    },
+    "circulation": {
+      "texture": "longitudinal",
+      "colour": "#e6735a"
+    },
+    "living": {
+      "texture": "smooth",
+      "colour": "#99d999"
+    },
+    "service": {
+      "texture": "smooth",
+      "colour": "#999999"
+    }
+  },
+  "base_colour": "#f2f2f2"
+}

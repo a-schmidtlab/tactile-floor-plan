@@ -1,7 +1,11 @@
 // Default settings of the tactile model (see docs/tactile-design.md).
 // All lengths are model millimetres unless the name says otherwise.
 
-import { ROOM_TYPES, ABBREVIATIONS } from "../profiles/room-types-default.js";
+// The values that come from a settings profile (braille, room types, colours, printer) are those of
+// the built-in "Germany" profile; profiles.js computes them for other profiles.
+import { PROFILES, DEFAULT_PROFILE, profileValues, profileById, withOverrides } from "./profiles.js";
+
+const GERMANY = profileValues(PROFILES[DEFAULT_PROFILE]);
 
 export const DEFAULTS = {
   scale: 100,                  // 1:100 ("1 cm = 1 m")
@@ -43,23 +47,25 @@ export const DEFAULTS = {
   // orientation
   chamfer_mm: 12.0,
 
-  // braille dimensions (DIN 32976)
+  // braille: table and dimensions (preset of the profile; DIN 32976 in "Germany")
+  profile: GERMANY.profile,
+  braille_table: GERMANY.braille_table,
+  braille_dimensions: GERMANY.braille_dimensions,
   braille: {
-    dot_diameter_mm: 1.5,
-    dot_spacing_mm: 2.5,
-    cell_spacing_mm: 6.0,
+    ...GERMANY.braille,        // dot_diameter_mm, dot_spacing_mm, cell_spacing_mm
     edge_mm: 1.2,              // distance of the label to the tile edge
     clearance_mm: 1.5,         // texture-free margin around braille
   },
 
-  room_types: ROOM_TYPES,
-  abbreviations: ABBREVIATIONS,
+  // room types: rules [{type, patterns, texture}] of the profile's rule sets, last = fallback
+  room_types: GERMANY.room_types,
+  // braille abbreviations: room name -> texts from long to short
+  abbreviations: GERMANY.abbreviations,
+  // element classification rule sets (used when reading the IFC file)
+  classification_sets: GERMANY.classification_sets,
 
   // tile colours (preview and 3MF); base = plate and walls
-  colours: {
-    base: "#f2f2f2", wet: "#3f8ce6", kitchen: "#f2bf33", circulation: "#e6735a",
-    living: "#99d999", service: "#999999",
-  },
+  colours: GERMANY.colours,
 
   // print plates: default bed of a large printer (one nozzle)
   tiling: {
@@ -72,9 +78,9 @@ export const DEFAULTS = {
   },
 };
 
-/** Deep copy of the defaults with values overridden (nested objects are merged one level deep). */
-export function withValues(values = {}) {
-  const s = structuredClone(DEFAULTS);
+/** Deep copy of the base (default: DEFAULTS) with values overridden (nested objects are merged one level deep). */
+export function withValues(values = {}, base = DEFAULTS) {
+  const s = structuredClone(base);
   for (const [k, v] of Object.entries(values)) {
     if (v && typeof v === "object" && !Array.isArray(v) && s[k] && typeof s[k] === "object" && !Array.isArray(s[k])) Object.assign(s[k], v);
     else s[k] = v;
@@ -82,11 +88,22 @@ export function withValues(values = {}) {
   return s;
 }
 
+/**
+ * Settings for a computation: profile (with the project's profile overrides) -> storey settings.
+ * @param profile  profile object or id
+ * @param storeySettings  the storey's settings (overrides)
+ * @param userProfiles  {id: profile} of the user
+ */
+export function settingsFor(profile, profileOverrides = {}, storeySettings = {}, userProfiles = {}) {
+  const p = withOverrides(typeof profile === "object" && profile ? profile : profileById(profile, userProfiles), profileOverrides);
+  return withValues(storeySettings, withValues(profileValues(p)));
+}
+
 /** Room type and texture for a room name. Patterns match at word starts
  *  ("Gang" matches "Gang 2" but not "Eingang"). */
 export function roomType(name, S = DEFAULTS) {
   const n = (name || "").toLowerCase();
-  const matches = (p) => new RegExp(`(^|[^a-zäöüß])${p.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(n); // lang-ok: language data
+  const matches = (p) => new RegExp(`(^|[^\\p{L}])${p.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "u").test(n);
   for (const rt of S.room_types) if (rt.patterns.some(matches)) return rt;
   return S.room_types[S.room_types.length - 1];
 }

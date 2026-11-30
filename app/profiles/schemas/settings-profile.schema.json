@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-schmidtlab/tactile-floor-plan/app/profiles/schemas/settings-profile.schema.json",
+  "title": "Settings profile",
+  "description": "A named bundle of braille table, braille dimensions, abbreviations, room-type rule sets, classification rule sets, printer, scale, model dimensions and per-type texture and colour. Rule sets are referenced by id or included inline (exported user profiles).",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "braille_table",
+    "braille_dimensions",
+    "room_type_sets",
+    "classification_sets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "tactile-floor-plan-profile"
+    },
+    "version": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "based_on": {
+      "type": "string"
+    },
+    "braille_table": {
+      "type": "string"
+    },
+    "braille_dimensions": {
+      "type": "string"
+    },
+    "braille": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dot_diameter_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dot_spacing_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cell_spacing_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "edge_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "clearance_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "abbreviations": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          {
+            "$ref": "#/$defs/abbreviations"
+          }
+        ]
+      }
+    },
+    "abbreviation_overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "room_type_sets": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          {
+            "$ref": "#/$defs/roomTypes"
+          }
+        ]
+      }
+    },
+    "classification_sets": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          {
+            "$ref": "#/$defs/classification"
+          }
+        ]
+      }
+    },
+    "printer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "bed_mm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "bed_mm": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "usable_margin_mm": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "scale": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "type_styles": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wet": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "texture": {
+              "enum": [
+                "dots",
+                "diagonal",
+                "longitudinal",
+                "smooth"
+              ]
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        },
+        "kitchen": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "texture": {
+              "enum": [
+                "dots",
+                "diagonal",
+                "longitudinal",
+                "smooth"
+              ]
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        },
+        "circulation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "texture": {
+              "enum": [
+                "dots",
+                "diagonal",
+                "longitudinal",
+                "smooth"
+              ]
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        },
+        "living": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "texture": {
+              "enum": [
+                "dots",
+                "diagonal",
+                "longitudinal",
+                "smooth"
+              ]
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        },
+        "service": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "texture": {
+              "enum": [
+                "dots",
+                "diagonal",
+                "longitudinal",
+                "smooth"
+              ]
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        },
+        "none": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "texture": {
+              "enum": [
+                "dots",
+                "diagonal",
+                "longitudinal",
+                "smooth"
+              ]
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "base_colour": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+  },
+  "$defs": {
+    "roomTypes": {
+      "$ref": "room-type-rules.schema.json"
+    },
+    "classification": {
+      "$ref": "classification-rules.schema.json"
+    },
+    "abbreviations": {
+      "$ref": "abbreviations.schema.json"
+    }
+  }
+}

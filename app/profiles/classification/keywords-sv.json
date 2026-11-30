@@ -1,0 +1,29 @@
+{
+  "$schema": "../schemas/classification-rules.schema.json",
+  "id": "keywords-sv",
+  "name": "Swedish keywords in layer names",
+  "source": "keyword",
+  "description": "Used only for building element parts and proxies that are not decided otherwise; a keyword matches anywhere in the layer name, case-insensitive.",
+  "rules": [
+    {
+      "contains": [
+        "vägg",
+        "pelare"
+      ],
+      "category": "wall"
+    },
+    {
+      "contains": [
+        "trapp"
+      ],
+      "category": "stair"
+    },
+    {
+      "contains": [
+        "fönster",
+        "fasad"
+      ],
+      "category": "window"
+    }
+  ]
+}

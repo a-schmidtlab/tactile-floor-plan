@@ -10,6 +10,9 @@
 //   din276-parts.ifc          walls as proxies on DIN 276 layers and as aggregated parts, an ignored beam
 //   curtain-wall.ifc          curtain wall made of IfcMember and IfcPlate parts
 //   elevation-from-walls.ifc  both storeys placed at z = 0, upper walls at 3 m
+//   uniclass-proxies.ifc      exterior walls as proxies with a classification reference (system
+//                             "Uniclass 2015", code EF_25_10), on a layer without any keyword
+//   unknown-layers.ifc        exterior walls as proxies on office layers that no rule set knows
 //   apartment-guide-paths.pdf vector PDF of the apartment with a wall layer and a guide-path layer
 //
 //   node tools/make-fixtures.mjs
@@ -137,6 +140,12 @@ function model(schema, unitScale, build, { siteOffset = [0, 0, 0], siteAngle = 0
     aggregate(parent, children) {
       S.add(`IFCRELAGGREGATES(${S.gid()},${oh},$,$,${parent},(${children.join(",")}))`);
     },
+    /** Classification reference (system name, code) attached to elements (IFC4). */
+    classify(elements, system, code, name) {
+      const sys = S.add(`IFCCLASSIFICATION($,$,$,${S.str(system)},$,$,$)`);
+      const ref = S.add(`IFCCLASSIFICATIONREFERENCE($,${S.str(code)},${S.str(name)},${sys},$,$)`);
+      S.add(`IFCRELASSOCIATESCLASSIFICATION(${S.gid()},${oh},$,$,(${elements.join(",")}),${ref})`);
+    },
   };
   build(ctxObj);
 
@@ -191,6 +200,18 @@ const twoStoreys = (opts = {}) => (c) => {
   apartment(c, c.storey("Upper floor", 3.0), opts);
 };
 
+/** One room 8 m × 6 m whose four walls are IfcBuildingElementProxy on the given layer. */
+function proxyWalls(c, layer, after = () => {}) {
+  const st = c.storey("Ground floor", 0);
+  const ids = [];
+  for (const [name, box] of [["South", [0, 0, 0, 8, T_EXT, H_WALL]], ["North", [0, 6 - T_EXT, 0, 8, T_EXT, H_WALL]],
+    ["West", [0, T_EXT, 0, T_EXT, 6 - 2 * T_EXT, H_WALL]], ["East", [8 - T_EXT, T_EXT, 0, T_EXT, 6 - 2 * T_EXT, H_WALL]]]) {
+    ids.push(c.element(st, "IFCBUILDINGELEMENTPROXY", `Exterior ${name}`, [box], { layer, attrs: ",.ELEMENT." }));
+  }
+  after(ids);
+  c.space(st, "1", "Lobby", [T_EXT, T_EXT, 0, 8 - 2 * T_EXT, 6 - 2 * T_EXT, 2.5]);
+}
+
 const FIXTURES = {
   "apartment.ifc": () => model("IFC4", 1, twoStoreys()),
   "apartment-ifc2x3.ifc": () => model("IFC2X3", 1, twoStoreys()),
@@ -214,6 +235,8 @@ const FIXTURES = {
     c.space(st, "1", "Office", [T_EXT, T_EXT, 0, 4 - 0.06 - T_EXT, 6 - 2 * T_EXT, 2.5]);
     c.space(st, "2", "Storage", [4 + 0.06, T_EXT, 0, 4 - 0.06 - T_EXT, 6 - 2 * T_EXT, 2.5]);
   }),
+  "uniclass-proxies.ifc": () => model("IFC4", 1, (c) => proxyWalls(c, "Elements", (ids) => c.classify(ids, "Uniclass 2015", "EF_25_10", "Walls"))),
+  "unknown-layers.ifc": () => model("IFC4", 1, (c) => proxyWalls(c, "A-PARTN-EXT")),
   "curtain-wall.ifc": () => model("IFC4", 1, (c) => {
     const st = c.storey("Ground floor", 0);
     c.wall(st, "Wall north", [0, 6 - T_EXT, 0, 8, T_EXT, H_WALL]);

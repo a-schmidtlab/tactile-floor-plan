@@ -1,0 +1,44 @@
+{
+  "$schema": "../schemas/room-type-rules.schema.json",
+  "id": "no",
+  "name": "Norwegian room names",
+  "language": "no",
+  "rules": [
+    {
+      "type": "wet",
+      "patterns": [
+        "Baderom",
+        "Dusj"
+      ]
+    },
+    {
+      "type": "kitchen",
+      "patterns": [
+        "Kjøkken"
+      ]
+    },
+    {
+      "type": "none",
+      "patterns": [
+        "Trapp",
+        "Trappe",
+        "Heis"
+      ]
+    },
+    {
+      "type": "circulation",
+      "patterns": [
+        "Gang",
+        "Korridor"
+      ]
+    },
+    {
+      "type": "service",
+      "patterns": [
+        "Bod",
+        "Lager",
+        "Teknisk"
+      ]
+    }
+  ]
+}

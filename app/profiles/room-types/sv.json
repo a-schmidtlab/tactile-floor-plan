@@ -1,0 +1,38 @@
+{
+  "$schema": "../schemas/room-type-rules.schema.json",
+  "id": "sv",
+  "name": "Swedish room names",
+  "language": "sv",
+  "rules": [
+    {
+      "type": "wet",
+      "patterns": [
+        "Badrum"
+      ]
+    },
+    {
+      "type": "kitchen",
+      "patterns": [
+        "Kök"
+      ]
+    },
+    {
+      "type": "none",
+      "patterns": [
+        "Trapp"
+      ]
+    },
+    {
+      "type": "circulation",
+      "patterns": [
+        "Korridor"
+      ]
+    },
+    {
+      "type": "service",
+      "patterns": [
+        "Lager"
+      ]
+    }
+  ]
+}

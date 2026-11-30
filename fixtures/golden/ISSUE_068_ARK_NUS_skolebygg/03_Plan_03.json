@@ -217,8 +217,8 @@
     "area_mm2": 4465.13,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrerarbeid",
-    "braille_dots": 26
+    "braille_text": "17",
+    "braille_dots": 9
    },
    {
     "nr": 18,
@@ -283,8 +283,8 @@
     "area_mm2": 4593.37,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrerarbeid",
-    "braille_dots": 26
+    "braille_text": "23",
+    "braille_dots": 8
    },
    {
     "nr": 24,
@@ -316,7 +316,7 @@
     "area_mm2": 557.27,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "mte",
+    "braille_text": "26",
     "braille_dots": 9
    },
    {
@@ -789,10 +789,10 @@
   },
   {
    "part": 17,
-   "triangles": 1788,
+   "triangles": 700,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "79b450a1657485697e557507a828ebff"
+   "hash": "fa8e7f832020029c14111c13606be3bd"
   },
   {
    "part": 18,
@@ -831,10 +831,10 @@
   },
   {
    "part": 23,
-   "triangles": 1804,
+   "triangles": 652,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "52f82d9cadd8d55685feec13565ff370"
+   "hash": "87e9ca2d06ff55234dd0101586f71636"
   },
   {
    "part": 24,
@@ -855,7 +855,7 @@
    "triangles": 616,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "e4149f98a69a6e9b2c3a1490d88659b4"
+   "hash": "1c77880ae4b9dfc92d64bf2306486e95"
   },
   {
    "part": 27,

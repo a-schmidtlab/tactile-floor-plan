@@ -1,37 +1,46 @@
 // Step 6: print plates – print bed, proposal, editing cuts (x vertical / y horizontal), puzzle joints,
 // plate list with status (fits / notes / too large).
 import { $, esc, replaceHtml, announce } from "./helpers.js";
-import { state, S, actions, fitsWhole } from "./state.js";
+import { state, S, actions, fitsWhole, current, activeProfile } from "./state.js";
 import { drawOverlay } from "./preview.js";
-import { DEFAULTS } from "../core/settings.js";
+import { PRINTERS, printer } from "../core/profiles.js";
 import * as M from "./messages.js";
 import { t, num } from "../i18n.js";
 
-// Printer presets (bed size in mm). The OpenSpec change generalize-regional-profiles moves them into a data file.
-export const BEDS = [
-  { name: "Bambu Lab H2D, one nozzle", mm: [325, 320] },
-  { name: "Bambu Lab H2D, both nozzles", mm: [300, 320] },
-  { name: "Bambu Lab X1 / P1 / A1", mm: [256, 256] },
-  { name: "Bambu Lab A1 mini", mm: [180, 180] },
-  { name: "Prusa MK4 / Core One", mm: [250, 210] },
-  { name: "Prusa XL", mm: [360, 360] },
-  { name: "Creality Ender-3", mm: [220, 220] },
-];
 const DIRS = { x: ["right", "left"], y: ["up", "down"] };
+const CUSTOM_KEY = "tfp:customPrinter";
 
+/** Printer presets from app/profiles/printers.json, grouped by vendor, plus "custom". */
 export function fillBedPresets() {
   const value = $("#bedPreset").value;
-  $("#bedPreset").innerHTML = BEDS.map((b, i) => `<option value="${i}">${esc(b.name)} (${b.mm[0]} × ${b.mm[1]})</option>`).join("") +
-    `<option value="">${esc(t("plates.customBed"))}</option>`;
+  const vendors = [...new Set(PRINTERS.map((p) => p.vendor))];
+  $("#bedPreset").innerHTML = vendors.map((v) => `<optgroup label="${esc(v)}">${PRINTERS.filter((p) => p.vendor === v)
+    .map((p) => `<option value="${esc(p.id)}">${esc(`${p.vendor} ${p.model}`)} (${p.bed_mm[0]} × ${p.bed_mm[1]})</option>`).join("")}</optgroup>`).join("") +
+    `<option value="custom">${esc(t("plates.customBed"))}</option>`;
   $("#bedPreset").value = value;
 }
 
+/** Printer of the storey: its own choice, otherwise the profile's printer. */
+export function printerOf() {
+  const id = S()?.settings.printer ?? activeProfile().printer;
+  if (!id || typeof id === "object" || id === "custom") return null;
+  try { return printer(id); } catch (e) { return null; }
+}
+
 export function showBed() {
-  const [w, h] = S().settings.tiling?.bed_mm || DEFAULTS.tiling.bed_mm;
+  const { bed_mm: [w, h], bed_margin_mm: margin } = current().tiling;
   $("#bedW").value = w;
   $("#bedH").value = h;
-  const i = BEDS.findIndex((x) => x.mm[0] === w && x.mm[1] === h);
-  $("#bedPreset").value = i >= 0 ? String(i) : "";
+  $("#bedMargin").value = margin;
+  const p = printerOf();
+  $("#bedPreset").value = p && p.bed_mm[0] === w && p.bed_mm[1] === h ? p.id : "custom";
+  const mm = p ? p.multi_material : "unknown";
+  $("#printerNote").textContent = p ? t(`plates.multi.${mm}`) : "";
+  $("#singleMaterialNote").hidden = mm === "built-in";
+}
+
+function readCustom() {
+  try { return JSON.parse(localStorage.getItem(CUSTOM_KEY)) || null; } catch (e) { return null; }
 }
 
 /** Cut list: grouped by axis (columns / rows), sorted by position, one row per cut. */
@@ -68,8 +77,7 @@ export function showPlates(plates) {
   showCuts();
   const s = S(), m = state.result;
   const nx = s.cuts.filter((c) => c.axis !== "y").length + 1, ny = s.cuts.filter((c) => c.axis === "y").length + 1;
-  const [bw, bh] = s.settings.tiling?.bed_mm || DEFAULTS.tiling.bed_mm;
-  const bm = DEFAULTS.tiling.bed_margin_mm;
+  const { bed_mm: [bw, bh], bed_margin_mm: bm } = current().tiling;
   let info = "";
   if (m) {
     info = `<p><b>${esc(t("plates.model", { w: num(m.plate[0], 0), h: num(m.plate[1], 0) }))}</b> · ${esc(t("plates.usableBed", { w: num(bw - 2 * bm, 0), h: num(bh - 2 * bm, 0) }))}</p>` +
@@ -163,15 +171,29 @@ export function setup() {
     announce(t("plates.cutRemoved", { n: i + 1 }));
   });
   $("#bedPreset").addEventListener("change", (ev) => {
-    const b = BEDS[+ev.target.value];
-    if (!b || ev.target.value === "") return;
-    [$("#bedW").value, $("#bedH").value] = b.mm;
-    setBed();
+    const id = ev.target.value;
+    if (id === "custom") {
+      const c = readCustom();
+      S().settings.printer = "custom";
+      if (c) S().settings.tiling = { bed_mm: [...c.bed_mm], bed_margin_mm: c.bed_margin_mm };
+    } else {
+      const p = printer(id);
+      S().settings.printer = id;
+      S().settings.tiling = { bed_mm: [...p.bed_mm], bed_margin_mm: p.usable_margin_mm };
+    }
+    S().cuts = [];
+    showBed();
+    showCuts();
+    actions.compute();
   });
-  for (const id of ["#bedW", "#bedH"]) $(id).addEventListener("change", () => { setBed(); showBed(); });
-}
-
-function setBed() {
-  S().settings.tiling = { bed_mm: [+$("#bedW").value, +$("#bedH").value] };
-  actions.compute();
+  // own values: custom printer, remembered in this browser
+  for (const id of ["#bedW", "#bedH", "#bedMargin"]) $(id).addEventListener("change", () => {
+    const bed = { bed_mm: [+$("#bedW").value, +$("#bedH").value], bed_margin_mm: +$("#bedMargin").value || 0 };
+    if (!(bed.bed_mm[0] > 0 && bed.bed_mm[1] > 0)) return;
+    S().settings.printer = "custom";
+    S().settings.tiling = bed;
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(bed)); } catch (e) { /* private mode */ }
+    showBed();
+    actions.compute();
+  });
 }

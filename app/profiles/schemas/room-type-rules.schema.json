@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-schmidtlab/tactile-floor-plan/app/profiles/schemas/room-type-rules.schema.json",
+  "title": "Room-type rule set",
+  "description": "Room names are matched case-insensitively at word starts; the first matching rule wins (rule sets in the order of the profile, rules in file order).",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "language",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "patterns"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "wet",
+              "kitchen",
+              "circulation",
+              "living",
+              "service",
+              "none"
+            ]
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

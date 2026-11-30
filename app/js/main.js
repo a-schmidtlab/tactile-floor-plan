@@ -1,17 +1,17 @@
 // Interface as a wizard in 7 steps: load, storey, align and crop, rooms, guide paths, print plates,
 // export. The preview stays visible. All computation runs in the Web Worker (worker.js ->
 // core/session.js); this module wires the interface to it. See docs/architecture.md.
-import { DEFAULTS } from "./core/settings.js";
-import { serializeProject, parseProject, matchesIfc, ifcHeaderHash, convertLegacyStorey } from "./core/project-file.js";
+import { serializeProject, parseProject, matchesIfc, ifcHeaderHash, convertLegacyStorey, LEGACY_PROFILE } from "./core/project-file.js";
 import { LANGUAGES, detectLanguage, setLanguage, onLanguageChange, language, t, raw, num, has } from "./i18n.js";
 import { APP_VERSION } from "./version.js";
 import { $, $$, esc, fileSize, download, replaceHtml, brailleUnicode, announce } from "./ui/helpers.js";
-import { state, actions, S, newSettings, DIMENSIONS, fitsWhole } from "./ui/state.js";
+import { state, actions, S, newSettings, DIMENSIONS, fitsWhole, activeProfile, current } from "./ui/state.js";
 import * as M from "./ui/messages.js";
 import { drawStepper, showStep, drawHeading } from "./ui/steps.js";
 import * as V from "./ui/preview.js";
 import * as R from "./ui/rooms.js";
 import * as P from "./ui/plates.js";
+import * as Pr from "./ui/profile.js";
 
 // Single-file build: worker code as blob URL from the bundle (classic worker; WASM bytes come with "load")
 const worker = globalThis.TFP_WORKER_URL
@@ -34,13 +34,16 @@ function sendLabels() {
         heading: raw("legend.heading"), title: raw("legend.title"),
         columns: [raw("legend.colBraille"), raw("legend.colRoom"), raw("legend.colArea")],
         textures: raw("legend.textures"), structures: raw("legend.structures"), review: raw("legend.review"), locale: LANGUAGES[language()].locale,
+        textureNames: Object.fromEntries(["dots", "diagonal", "longitudinal", "smooth"].map((k) => [k, raw(`texture.${k}`)])),
+        typeNames: Object.fromEntries(["wet", "kitchen", "circulation", "living", "service"].map((k) => [k, raw(`type.${k}`)])),
+        table: raw("legend.table"), pending: raw("legend.pending"),
       },
     },
   });
 }
 
 function drawDimensionFields() {
-  replaceHtml($("#dimensionFields"), DIMENSIONS.map((k) => `<label for="dim_${k}">${esc(t(`dim.${k}`))}</label><span class="unit-field"><input id="dim_${k}" data-dim="${k}" type="number" step="0.1" min="0" value="${S()?.settings[k] ?? DEFAULTS[k]}" inputmode="decimal"><span>mm</span></span>`).join(""));
+  replaceHtml($("#dimensionFields"), DIMENSIONS.map((k) => `<label for="dim_${k}">${esc(t(`dim.${k}`))}</label><span class="unit-field"><input id="dim_${k}" data-dim="${k}" type="number" step="0.1" min="0" value="${S()?.settings[k] ?? current()[k]}" inputmode="decimal"><span>mm</span></span>`).join(""));
 }
 
 onLanguageChange((code) => {
@@ -51,7 +54,8 @@ onLanguageChange((code) => {
   drawHeading();
   drawTheme();
   V.drawToolText();
-  if (state.modelInfo) { showModelInfo(); showStoreys(); showAdditions(); showTitleBraille(); showVariants(); }
+  Pr.drawAll();
+  if (state.modelInfo) { showModelInfo(); showStoreys(); showAdditions(); showTitleBraille(); showVariants(); Pr.drawClassification(state.modelInfo.classification); }
   if (state.result) {
     R.showRooms();
     P.showPlates(state.result.plates);
@@ -81,7 +85,7 @@ worker.onmessage = (e) => {
     if (m.stack) console.error(m.stack);
     countAnswer();
   } else if (m.type === "loaded") loaded(m);
-  else if (m.type === "result") { showResult(m); countAnswer(); }
+  else if (m.type === "result") { if (S()) showResult(m); countAnswer(); } // no storey: answer from before a reload
   else if (m.type === "proposal") {
     S().cuts = m.cuts;
     M.clear("proposal");
@@ -143,7 +147,23 @@ Object.assign(actions, { compute: () => compute(), send, refresh });
 // ---------------------------------------------------------------- local storage
 const storageKey = () => state.file && `tfp:${state.file.name}:${state.file.size}`;
 function saveLocal() {
-  try { localStorage.setItem(storageKey(), JSON.stringify(state.project)); } catch (e) { /* private mode or full */ }
+  try {
+    localStorage.setItem(storageKey(), JSON.stringify(state.project));
+    localStorage.setItem(`${storageKey()}:profile`, JSON.stringify(Pr.projectProfile()));
+  } catch (e) { /* private mode or full */ }
+}
+/**
+ * Profile remembered for this IFC file. Settings saved without profile information (also those of
+ * the predecessor) are read as "Germany"; a new file gets the default profile.
+ */
+function loadLocalProfile() {
+  let p = null, older = false;
+  try {
+    p = JSON.parse(localStorage.getItem(`${storageKey()}:profile`));
+    older = !p && !!(localStorage.getItem(storageKey()) || localStorage.getItem(`tastmodell:${state.file.name}:${state.file.size}`));
+  } catch (e) { /* none */ }
+  Pr.useProjectProfile(p && p.id ? p : older ? LEGACY_PROFILE : { id: Pr.defaultProfileId(), overrides: {} });
+  Pr.drawAll();
 }
 /** Saved settings of this IFC file; settings of the private predecessor are converted (and kept). */
 function loadLocal() {
@@ -161,20 +181,28 @@ function loadLocal() {
 }
 
 // ---------------------------------------------------------------- step 1: load file
-async function loadFile(file) {
+async function loadFile(file, { keep = false } = {}) {
+  // keep: read the same file again (element rules changed), stay at storey and step
+  state.reload = keep ? { step: state.step, storeyId: state.storeyId } : null;
+  if (keep) saveLocal();
+  state.ifcFile = file;
   state.file = { name: file.name, size: file.size };
   state.modelInfo = null;
   state.result = null;
   state.storeyId = null;
   M.clear();
   $("#errorBanner").hidden = true;
-  showStep(1);
+  if (!keep) { showStep(1); loadLocalProfile(); }
   refresh();
   progress(t("progress.readFile"), 0.02);
   const data = await file.arrayBuffer();
   state.file.header_sha256 = await ifcHeaderHash(new Uint8Array(data));
   const wasm = globalThis.TFP_WASM_BYTES ? globalThis.TFP_WASM_BYTES.slice(0) : null;
-  send({ type: "load", data, wasm }, [data, ...(wasm ? [wasm] : [])]);
+  send({ type: "load", data, wasm, classification: activeProfile().classification_sets }, [data, ...(wasm ? [wasm] : [])]);
+}
+/** The element rules of the profile changed: read the model again. */
+function reloadModel() {
+  if (state.ifcFile) loadFile(state.ifcFile, { keep: true });
 }
 $("#ifcFile").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) loadFile(f); e.target.value = ""; });
 for (const b of $$("[data-choose-ifc]")) b.addEventListener("click", () => $("#ifcFile").click());
@@ -211,7 +239,16 @@ function loaded(m) {
   state.modelInfo = { ...m, saved: !!saved };
   showModelInfo();
   showStoreys();
+  Pr.drawClassification(m.classification);
   $("#saveProject").disabled = false;
+  const again = state.reload;
+  state.reload = null;
+  if (again) {
+    announce(t("classification.reloaded"));
+    chooseStorey(m.storeys.some((g) => g.id === again.storeyId) ? again.storeyId : m.storeys[0].id);
+    if (state.step !== again.step) showStep(again.step);
+    return refresh();
+  }
   announce(t("load.announce", { name: state.file.name, count: m.storeys.length }));
   chooseStorey(m.storeys[Math.min(1, m.storeys.length - 1)]?.id ?? m.storeys[0].id);
   // without notes about the file go straight to the storey step
@@ -266,7 +303,7 @@ function showSettings() {
   const s = S();
   $("#title").value = s.settings.title || "";
   showTitleBraille();
-  for (const f of $$(".scale-field")) f.value = s.settings.scale || 100;
+  for (const f of $$(".scale-field")) f.value = current().scale;
   for (const r of $$('input[name="rotation"]')) r.checked = +r.value === (s.section.extra_rotation || 0);
   $("#sectionHeight").value = s.section.section_height_m ?? 1.1;
   drawDimensionFields();
@@ -286,7 +323,7 @@ function showVariants() {
 }
 
 function showTitleBraille() {
-  const u = brailleUnicode($("#title").value.trim().toLowerCase());
+  const u = brailleUnicode($("#title").value.trim().toLowerCase(), current().braille_table);
   $("#titleBraille").textContent = u === null ? t("braille.unrepresentable") : u || "–";
   $("#title").toggleAttribute("aria-invalid", u === null);
 }
@@ -353,7 +390,7 @@ $("#layerAids").addEventListener("change", () => V.drawOverlay());
 function compute() {
   if (state.storeyId == null) return;
   saveLocal();
-  send({ type: "compute", storeyId: state.storeyId, storey: S() });
+  send({ type: "compute", storeyId: state.storeyId, storey: S(), profile: activeProfile() });
 }
 
 function showStatus(m) {
@@ -491,7 +528,7 @@ function showExportInfo() {
   $("#exportInfo").innerHTML = `
     <dl class="info-list">
       <div><dt>${esc(t("export.info.storey"))}</dt><dd>${esc(t("export.info.storeyValue", { name: s.settings.name, title: s.settings.title || "–" }))}</dd></div>
-      <div><dt>${esc(t("export.info.model"))}</dt><dd>${esc(t("export.info.modelValue", { w: num(m.plate[0], 0), h: num(m.plate[1], 0), scale: s.settings.scale }))}</dd></div>
+      <div><dt>${esc(t("export.info.model"))}</dt><dd>${esc(t("export.info.modelValue", { w: num(m.plate[0], 0), h: num(m.plate[1], 0), scale: current().scale }))}</dd></div>
       <div><dt>${esc(t("export.info.tiles"))}</dt><dd>${esc(t("export.info.tilesValue", { count: m.tiles, braille: withBraille }))}</dd></div>
       <div><dt>${esc(t("export.info.plates"))}</dt><dd>${platesText}</dd></div>
     </dl>
@@ -502,7 +539,7 @@ function showExportInfo() {
 function saveProject() {
   if (!state.file || !state.modelInfo) return;
   const name = `${state.file.name.replace(/\.ifc$/i, "")}.tfp.json`;
-  download(name, serializeProject(state.project, state.file, APP_VERSION), "application/json");
+  download(name, serializeProject(state.project, state.file, APP_VERSION, Pr.projectProfile()), "application/json");
   announce(t("project.saved", { name }));
 }
 for (const b of $$("[data-save-project]")) b.addEventListener("click", saveProject);
@@ -518,12 +555,16 @@ async function loadProject(file) {
     showStep(1);
     return refresh();
   }
+  const rules = JSON.stringify(activeProfile().classification_sets);
+  Pr.useProjectProfile(p.profile);
+  Pr.drawAll();
   for (const g of state.storeys) state.project[g.id] = p.storeys[g.id] || state.project[g.id];
   for (const w of p.warnings) M.add("project.unknownKey", w.params, "warn", 1);
   if (!matchesIfc(p, state.file)) M.add("project.otherIfc", { project: p.ifc?.name || "?", file: state.file.name }, "warn", 1);
   else M.add(p.legacy ? "project.loadedLegacy" : "project.loaded", { name: file.name }, "info", 1);
   showSettings();
-  compute();
+  if (JSON.stringify(activeProfile().classification_sets) !== rules) reloadModel();
+  else compute();
   refresh();
 }
 $("#projectFile").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) loadProject(f); e.target.value = ""; });
@@ -619,6 +660,11 @@ $("#zoomFit").onclick = () => V.fit();
 V.setup({ done: toolDone, cutMoved: P.cutMoved, cutDragging: P.cutDragging });
 R.setup();
 P.setup();
+Pr.setup({
+  changed: () => { if (S()) { showSettings(); compute(); } else { showTitleBraille(); P.showBed(); } },
+  reload: reloadModel,
+  error: (text) => showError(text),
+});
 
 $("#helpButton").onclick = () => $("#help").showModal();
 $("#aboutButton").onclick = async () => {
@@ -677,6 +723,8 @@ document.addEventListener("keydown", (ev) => {
 // ---------------------------------------------------------------- start
 setTheme(theme);
 setLanguage(detectLanguage(), { save: false });
+Pr.initProfiles();
+Pr.drawAll();
 showStep(1);
 refresh();
 document.body.dataset.ready = "1"; // interface ready (the single-file build starts with a delay)

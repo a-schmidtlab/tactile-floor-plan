@@ -1,0 +1,47 @@
+{
+  "$schema": "../schemas/room-type-rules.schema.json",
+  "id": "nl",
+  "name": "Dutch room names",
+  "language": "nl",
+  "rules": [
+    {
+      "type": "wet",
+      "patterns": [
+        "Badkamer",
+        "Douche"
+      ]
+    },
+    {
+      "type": "kitchen",
+      "patterns": [
+        "Keuken"
+      ]
+    },
+    {
+      "type": "none",
+      "patterns": [
+        "Trap",
+        "Trappenhuis"
+      ]
+    },
+    {
+      "type": "circulation",
+      "patterns": [
+        "Hal",
+        "Overloop",
+        "Gang",
+        "Corridor"
+      ]
+    },
+    {
+      "type": "service",
+      "patterns": [
+        "Berging",
+        "Bergruimte",
+        "Kast",
+        "Techniek",
+        "Balkon"
+      ]
+    }
+  ]
+}

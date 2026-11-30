@@ -1,0 +1,220 @@
+{
+  "$schema": "schemas/printers.schema.json",
+  "note": "Bed sizes from the manufacturers' pages (see source of each entry). usable_margin_mm is the clearance this app keeps from the bed edge on every side, not a manufacturer value. multi_material: none | optional | built-in | unknown (not stated in the source).",
+  "printers": [
+    {
+      "id": "bambu-lab-h2d-one-nozzle",
+      "vendor": "Bambu Lab",
+      "model": "H2D, one nozzle",
+      "bed_mm": [
+        325,
+        320
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "built-in",
+      "source": {
+        "url": "https://bambulab.com/es/h2d/tech-specs",
+        "checked": "2026-11-30",
+        "how": "value from a search-engine excerpt of the manufacturer page (the page refused automated reading)"
+      },
+      "notes": "Single nozzle printing 325 × 320 × 325 mm; the second nozzle prints a second material in the 300 × 320 mm area."
+    },
+    {
+      "id": "bambu-lab-h2d-two-nozzles",
+      "vendor": "Bambu Lab",
+      "model": "H2D, both nozzles",
+      "bed_mm": [
+        300,
+        320
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "built-in",
+      "source": {
+        "url": "https://eu.store.bambulab.com/products/h2d",
+        "checked": "2026-11-30",
+        "how": "value from a search-engine excerpt of the manufacturer page (the page refused automated reading)"
+      },
+      "notes": "Dual nozzle printing 300 × 320 × 325 mm."
+    },
+    {
+      "id": "bambu-lab-p1s",
+      "vendor": "Bambu Lab",
+      "model": "P1S",
+      "bed_mm": [
+        256,
+        256
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "unknown",
+      "source": {
+        "url": "https://bambulab.com/en-gb/p1",
+        "checked": "2026-11-30",
+        "how": "value from a search-engine excerpt of the manufacturer page (the page refused automated reading)"
+      }
+    },
+    {
+      "id": "bambu-lab-a1",
+      "vendor": "Bambu Lab",
+      "model": "A1",
+      "bed_mm": [
+        256,
+        256
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "unknown",
+      "source": {
+        "url": "https://asia.store.bambulab.com/collections/3d-printer/products/a1",
+        "checked": "2026-11-30",
+        "how": "value from a search-engine excerpt of the manufacturer page (the page refused automated reading)"
+      }
+    },
+    {
+      "id": "bambu-lab-a1-mini",
+      "vendor": "Bambu Lab",
+      "model": "A1 mini",
+      "bed_mm": [
+        180,
+        180
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "unknown",
+      "source": {
+        "url": "https://bambulab.com/hu/a1-mini/tech-specs",
+        "checked": "2026-11-30",
+        "how": "value from a search-engine excerpt of the manufacturer page (the page refused automated reading)"
+      }
+    },
+    {
+      "id": "prusa-core-one",
+      "vendor": "Prusa Research",
+      "model": "CORE One",
+      "bed_mm": [
+        250,
+        220
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "optional",
+      "source": {
+        "url": "https://www.prusa3d.com/product/prusa-core-one/",
+        "checked": "2026-11-30",
+        "how": "value read from the manufacturer page"
+      },
+      "notes": "Multi-material with the optional MMU3 add-on."
+    },
+    {
+      "id": "prusa-mk4s",
+      "vendor": "Prusa Research",
+      "model": "MK4S",
+      "bed_mm": [
+        250,
+        210
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "optional",
+      "source": {
+        "url": "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/",
+        "checked": "2026-11-30",
+        "how": "value read from the manufacturer page"
+      },
+      "notes": "Multi-material with the optional MMU3 add-on."
+    },
+    {
+      "id": "prusa-mini-plus",
+      "vendor": "Prusa Research",
+      "model": "MINI+",
+      "bed_mm": [
+        180,
+        180
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "none",
+      "source": {
+        "url": "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-enclosure-bundle-5/",
+        "checked": "2026-11-30",
+        "how": "value read from the manufacturer page"
+      }
+    },
+    {
+      "id": "prusa-xl",
+      "vendor": "Prusa Research",
+      "model": "XL",
+      "bed_mm": [
+        360,
+        360
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "optional",
+      "source": {
+        "url": "https://www.prusa3d.com/product/original-prusa-xl-3d-printer/",
+        "checked": "2026-11-30",
+        "how": "value read from the manufacturer page"
+      },
+      "notes": "Tool changer with one to five print heads depending on the configuration."
+    },
+    {
+      "id": "creality-ender-3-v3",
+      "vendor": "Creality",
+      "model": "Ender-3 V3",
+      "bed_mm": [
+        220,
+        220
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "unknown",
+      "source": {
+        "url": "https://www.creality.com/support/creality-ender-3-v3",
+        "checked": "2026-11-30",
+        "how": "value read from the manufacturer page"
+      }
+    },
+    {
+      "id": "creality-k1c",
+      "vendor": "Creality",
+      "model": "K1C",
+      "bed_mm": [
+        220,
+        220
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "unknown",
+      "source": {
+        "url": "https://creality.com/products/k1c-carbon-3d-printer",
+        "checked": "2026-11-30",
+        "how": "value from a search-engine excerpt of the manufacturer page (the page refused automated reading)"
+      }
+    },
+    {
+      "id": "elegoo-neptune-4-pro",
+      "vendor": "Elegoo",
+      "model": "Neptune 4 Pro",
+      "bed_mm": [
+        225,
+        225
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "unknown",
+      "source": {
+        "url": "https://www.elegoo.com/en-gb/products/elegoo-neptune-4-pro-fdm-3d-printer",
+        "checked": "2026-11-30",
+        "how": "value from a search-engine excerpt of the manufacturer page (the page refused automated reading)"
+      }
+    },
+    {
+      "id": "anycubic-kobra-3-combo",
+      "vendor": "Anycubic",
+      "model": "Kobra 3 Combo",
+      "bed_mm": [
+        250,
+        250
+      ],
+      "usable_margin_mm": 5,
+      "multi_material": "built-in",
+      "source": {
+        "url": "https://store.anycubic.com/products/kobra-3-combo",
+        "checked": "2026-11-30",
+        "how": "value from a search-engine excerpt of the manufacturer page (the page refused automated reading)"
+      },
+      "notes": "The combo includes the ACE Pro unit for four filaments."
+    }
+  ]
+}

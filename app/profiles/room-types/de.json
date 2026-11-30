@@ -1,0 +1,73 @@
+{
+  "$schema": "../schemas/room-type-rules.schema.json",
+  "id": "de",
+  "name": "German room names",
+  "language": "de",
+  "rules": [
+    {
+      "type": "wet",
+      "patterns": [
+        "Bad",
+        "WC",
+        "Dusche",
+        "Sanitär",
+        "Toilette",
+        "Bad/WC"
+      ]
+    },
+    {
+      "type": "living",
+      "patterns": [
+        "Wohnküche"
+      ]
+    },
+    {
+      "type": "kitchen",
+      "patterns": [
+        "Küche",
+        "Teeküche",
+        "Kochnische"
+      ]
+    },
+    {
+      "type": "none",
+      "patterns": [
+        "Treppe",
+        "Treppenhaus",
+        "Aufzug",
+        "Schacht",
+        "Luftraum"
+      ]
+    },
+    {
+      "type": "circulation",
+      "patterns": [
+        "Flur",
+        "Laubengang",
+        "Gang",
+        "Diele",
+        "Leitweg",
+        "Erschließung",
+        "Brücke",
+        "Korridor",
+        "Foyer"
+      ]
+    },
+    {
+      "type": "service",
+      "patterns": [
+        "Lager",
+        "Abstell",
+        "Technik",
+        "Balkon",
+        "Vorplatz",
+        "Keller",
+        "Mieterkeller",
+        "Heizung",
+        "Terrasse",
+        "Loggia",
+        "Garage"
+      ]
+    }
+  ]
+}

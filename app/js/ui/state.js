@@ -1,8 +1,9 @@
 // Interface state and per-storey settings. The storey settings (see core/project-file.js) are what
 // the worker computes from and what project files store; pure interface state (current step,
 // visited steps) is neither sent to the worker nor saved.
-import { DEFAULTS } from "../core/settings.js";
+import { settingsFor } from "../core/settings.js";
 import { newStoreySettings } from "../core/project-file.js";
+import { profileById, withOverrides, ROOM_TYPES as TYPES } from "../core/profiles.js";
 
 export const state = {
   file: null,           // {name, size, header_sha256}
@@ -11,6 +12,8 @@ export const state = {
   variants: [],
   storeyId: null,
   project: {},          // storeyId -> storey settings
+  profile: { id: "germany", overrides: {} },   // settings profile of the project and its overrides
+  userProfiles: {},     // id -> profile saved by the user in this browser
   result: null,
   tool: null,           // guide | room | crop | area | floor
   drawing: [],          // points of the current tool (plan metres)
@@ -51,11 +54,23 @@ export function titleFromStoreyName(name) {
 }
 
 export function newSettings(storey) {
-  return newStoreySettings(storey, { title: titleFromStoreyName(storey.name), bed_mm: DEFAULTS.tiling.bed_mm });
+  return newStoreySettings(storey, { title: titleFromStoreyName(storey.name) });
 }
 
 /** Settings of the selected storey. */
 export const S = () => state.project[state.storeyId];
+
+/** The active settings profile with the project's overrides applied. */
+export function activeProfile() {
+  let base;
+  try { base = profileById(state.profile.id, state.userProfiles); } catch (e) { base = profileById("germany"); }
+  return withOverrides(base, state.profile.overrides);
+}
+
+/** Effective settings: profile -> project overrides -> settings of the selected storey. */
+export function current() {
+  return settingsFor(activeProfile(), {}, S()?.settings || {});
+}
 
 /** Fields of "heights and dimensions" (setting key; label key is dim.<key>). */
 export const DIMENSIONS = [
@@ -63,12 +78,12 @@ export const DIMENSIONS = [
   "braille_height_mm", "min_wall_width_mm", "tile_gap_mm", "margin_mm", "title_strip_mm", "chamfer_mm",
 ];
 
-export const ROOM_TYPES = [...new Set(DEFAULTS.room_types.map((t) => t.type))];
+export const ROOM_TYPES = TYPES;
 
-/** Texture of a room type (first entry of the rule table). */
+/** Texture of a room type in the effective settings. */
 export function textureOf(type) {
   if (type === "none") return null;
-  return DEFAULTS.room_types.find((t) => t.type === type)?.texture || "smooth";
+  return current().room_types.find((t) => t.type === type)?.texture || "smooth";
 }
 
 export function visited(n) {
@@ -82,7 +97,6 @@ export function fitsWhole() {
   const m = state.result;
   if (!m || !S()) return true;
   const [W, H] = m.plate;
-  const [bw, bh] = S().settings.tiling?.bed_mm || DEFAULTS.tiling.bed_mm;
-  const bm = DEFAULTS.tiling.bed_margin_mm;
+  const { bed_mm: [bw, bh], bed_margin_mm: bm } = current().tiling;
   return (W <= bw - 2 * bm && H <= bh - 2 * bm) || (W <= bh - 2 * bm && H <= bw - 2 * bm);
 }

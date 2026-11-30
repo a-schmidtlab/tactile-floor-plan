@@ -1,4 +1,5 @@
-// Project files (*.tfp.json): settings, corrections, guide paths and plate cuts per storey.
+// Project files (*.tfp.json): settings profile with the project's overrides, and settings,
+// corrections, guide paths and plate cuts per storey.
 // The IFC file itself is never modified or embedded; the project records its name, size and a
 // hash of its header so that a project can be matched to its model.
 //
@@ -6,7 +7,9 @@
 import { convertLegacySettings, LEGACY_ROOM_TYPES } from "./settings.js";
 
 export const FORMAT = "tactile-floor-plan-project";
-export const FORMAT_VERSION = "1.0";
+export const FORMAT_VERSION = "1.1";
+/** Profile of project files without profile information (format 1.0 and legacy files). */
+export const LEGACY_PROFILE = { id: "germany", overrides: {} };
 const LEGACY_FORMAT = "tastmodell-projekt";
 
 export class ProjectFileError extends Error {
@@ -17,11 +20,17 @@ export class ProjectFileError extends Error {
   }
 }
 
-/** Settings of a storey that has not been edited yet. */
-export function newStoreySettings(storey, { title = "", bed_mm = [325, 320] } = {}) {
+/**
+ * Settings of a storey that has not been edited yet. Scale and print bed come from the settings
+ * profile unless given here.
+ */
+export function newStoreySettings(storey, { title = "", scale, bed_mm } = {}) {
+  const settings = { title, name: storey.name.split("|")[0].trim() };
+  if (scale) settings.scale = scale;
+  if (bed_mm) settings.tiling = { bed_mm: [...bed_mm] };
   return {
     section: { extra_rotation: 0, section_height_m: 1.1, variants_off: [], added_areas: [], floor_levels: [] },
-    settings: { title, scale: 100, name: storey.name.split("|")[0].trim(), tiling: { bed_mm: [...bed_mm] } },
+    settings,
     extras: { rooms: {}, derived: [], guidePaths: [], crop: null },
     cuts: [],
     layers: { textures: true, braille: true, numbers: false },
@@ -39,14 +48,16 @@ export async function ifcHeaderHash(bytes) {
  * Serialise a project.
  * @param storeys  {storeyId: storey settings}
  * @param ifc      {name, size, header_sha256}
+ * @param profile  {id, overrides, definition?}: definition = the whole profile when it is a user
+ *                 profile, so that the project opens on another computer
  */
-export function serializeProject(storeys, ifc, appVersion = "") {
-  return JSON.stringify({ format: FORMAT, version: FORMAT_VERSION, app_version: appVersion, ifc, storeys }, null, 1);
+export function serializeProject(storeys, ifc, appVersion = "", profile = LEGACY_PROFILE) {
+  return JSON.stringify({ format: FORMAT, version: FORMAT_VERSION, app_version: appVersion, ifc, profile, storeys }, null, 1);
 }
 
 /**
  * Parse a project file (current or legacy format).
- * @returns {storeys, ifc, legacy: boolean, warnings: [{code, params}]}
+ * @returns {storeys, ifc, profile: {id, overrides, definition?}, legacy: boolean, warnings: [{code, params}]}
  */
 export function parseProject(text) {
   let d;
@@ -64,9 +75,12 @@ export function parseProject(text) {
       `The project file has format version ${d.version}; this app supports ${FORMAT_VERSION}.`);
   }
   const warnings = [];
-  const known = new Set(["format", "version", "app_version", "ifc", "storeys"]);
+  const known = new Set(["format", "version", "app_version", "ifc", "profile", "storeys"]);
   for (const k of Object.keys(d)) if (!known.has(k)) warnings.push({ code: "project.unknown_key", params: { key: k } });
-  return { storeys: d.storeys || {}, ifc: d.ifc || {}, legacy: false, warnings };
+  const profile = d.profile && typeof d.profile.id === "string"
+    ? { id: d.profile.id, overrides: d.profile.overrides || {}, ...(d.profile.definition ? { definition: d.profile.definition } : {}) }
+    : structuredClone(LEGACY_PROFILE);
+  return { storeys: d.storeys || {}, ifc: d.ifc || {}, profile, legacy: false, warnings };
 }
 
 /** Checks whether a project belongs to the loaded IFC file. */
@@ -121,5 +135,5 @@ function convertLegacyProject(d) {
     for (const k of unknown) warnings.push({ code: "project.unknown_key", params: { key: k } });
   }
   const ifc = { name: d.ifc?.name, size: d.ifc?.groesse };
-  return { storeys, ifc, legacy: true, warnings };
+  return { storeys, ifc, profile: structuredClone(LEGACY_PROFILE), legacy: true, warnings };
 }

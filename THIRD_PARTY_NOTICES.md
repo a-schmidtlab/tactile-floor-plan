@@ -43,3 +43,9 @@ Copyright Mozilla Foundation and contributors. The `pdfjs-dist` package contains
 ## Development tools (not distributed)
 
 The following packages are used only for testing and building and are not part of the app or the single-file build: `esbuild` (MIT), `puppeteer-core` (Apache-2.0), `@puppeteer/browsers` (Apache-2.0), `axe-core` (MPL-2.0, accessibility checks in the browser tests).
+
+## Reference material quoted in tests and documentation
+
+- **The Rules of Unified English Braille, Third Edition 2024**, © 2024 International Council on English Braille, licensed under CC BY-NC-ND 2.5 Australia. `tests/core/profiles.test.mjs` quotes 27 short examples (print text and braille) from sections 5.11 and 6 with their section numbers, to check the table `en-ueb-g1`; the rules themselves are not distributed. Source: https://iceb.org
+- **Braille dimensions** of the 2010 ADA Standards for Accessible Design (U.S. Access Board) and of NLS Specification 800 as published by BANA are recorded as numbers with their source in `app/js/core/braille/presets.js` and `docs/braille.md`.
+- **Printer bed sizes** in `app/profiles/printers.json` are taken from the manufacturers' pages named in each entry.

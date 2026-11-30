@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-schmidtlab/tactile-floor-plan/app/profiles/schemas/braille-dimensions.schema.json",
+  "title": "Braille dimension preset",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "source",
+    "dot_diameter_mm",
+    "dot_spacing_mm",
+    "cell_spacing_mm"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "title",
+        "edition",
+        "clause",
+        "url",
+        "verified"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clause": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "ranges": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "dot_diameter_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "dot_spacing_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "cell_spacing_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    }
+  }
+}

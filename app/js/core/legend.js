@@ -6,11 +6,27 @@ export const DEFAULT_LEGEND_TEXTS = {
   heading: (name, scale) => `Braille legend ${name} (scale 1:${scale})`,
   title: (title) => `Title on the strip at the bottom: ${title}`,
   columns: ["Braille", "Room", "Area m²"],
-  textures: "Textures: dots = bathroom/WC, diagonal grooves = kitchen, longitudinal grooves = guide path/corridor, smooth = other rooms.",
+  textures: (list) => `Textures: ${list}. Guide paths have longitudinal grooves.`,
+  textureNames: { dots: "dots", diagonal: "diagonal grooves", longitudinal: "longitudinal grooves", smooth: "smooth" },
+  typeNames: { wet: "bathroom/WC", kitchen: "kitchen", circulation: "corridor", living: "living rooms", service: "storage and service rooms" },
   structures: "Low wall = window, curtain wall or parapet. Ribs = stair treads. Chamfered corner = top left.",
+  table: (name) => `Braille table: ${name}.`,
+  pending: "This braille table has not yet been reviewed by a braille reader.",
   review: "Have the braille texts proof-read by a braille reader before use.",
   locale: "en",
 };
+
+/** "dots = bathroom/WC, diagonal grooves = kitchen, …" from the room-type rules [{type, texture}]. */
+export function texturesList(roomTypes, T = DEFAULT_LEGEND_TEXTS) {
+  const groups = new Map();
+  for (const rt of roomTypes || []) {
+    if (rt.type === "none") continue;
+    if (!groups.has(rt.texture)) groups.set(rt.texture, []);
+    const g = groups.get(rt.texture);
+    if (!g.includes(rt.type)) g.push(rt.type);
+  }
+  return [...groups].map(([tex, types]) => `${T.textureNames[tex] ?? tex} = ${types.map((t) => T.typeNames[t] ?? t).join("/")}`).join(", ");
+}
 
 /** Legend entries grouped by braille text and room name, sorted by braille text. */
 export function legendRows(m, locale = "en") {
@@ -25,20 +41,22 @@ export function legendRows(m, locale = "en") {
 
 /**
  * @param m     buildTactileModel() result
- * @param info  {name, scale, title}
+ * @param info  {name, scale, title, roomTypes: [{type, texture}], table: {name, reviewStatus}}
  * @param T     texts (DEFAULT_LEGEND_TEXTS or a translation)
  * @returns {text, html}
  */
 export function buildLegend(m, info, T = DEFAULT_LEGEND_TEXTS) {
   const fmt = new Intl.NumberFormat(T.locale, { maximumFractionDigits: 2 });
   const rows = legendRows(m, T.locale);
+  const textures = T.textures(texturesList(info.roomTypes, T));
+  const tableLines = info.table ? [T.table(info.table.name), ...(info.table.reviewStatus === "reviewed" ? [] : [T.pending])] : [];
   const areas = (r) => r.areas.map((a) => fmt.format(a)).join(" / ");
   const text = [
     T.heading(info.name, info.scale), "",
     ...(info.title ? [T.title(info.title), ""] : []),
     T.columns.join(" | "), T.columns.map(() => "---").join("|"),
     ...rows.map((r) => `${r.text} | ${r.name} | ${areas(r)}`),
-    "", T.textures, T.structures, "", T.review,
+    "", textures, T.structures, "", ...tableLines, T.review,
   ].join("\n");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const html = `<!doctype html>
@@ -48,7 +66,8 @@ export function buildLegend(m, info, T = DEFAULT_LEGEND_TEXTS) {
 ${info.title ? `<p>${esc(T.title(info.title))}</p>` : ""}
 <table><thead><tr>${T.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
 <tbody>${rows.map((r) => `<tr><td>${esc(r.text)}</td><td>${esc(r.name)}</td><td>${esc(areas(r))}</td></tr>`).join("\n")}</tbody></table>
-<p>${esc(T.textures)}</p><p>${esc(T.structures)}</p><p><strong>${esc(T.review)}</strong></p>
+<p>${esc(textures)}</p><p>${esc(T.structures)}</p>
+${tableLines.map((l) => `<p><strong>${esc(l)}</strong></p>`).join("")}<p><strong>${esc(T.review)}</strong></p>
 </body></html>`;
   return { text, html };
 }

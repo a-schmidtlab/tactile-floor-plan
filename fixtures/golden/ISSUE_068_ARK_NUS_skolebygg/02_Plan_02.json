@@ -393,8 +393,8 @@
     "area_mm2": 4559.8,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrerarbeid",
-    "braille_dots": 26
+    "braille_text": "33",
+    "braille_dots": 8
    },
    {
     "nr": 34,
@@ -448,8 +448,8 @@
     "area_mm2": 1644.79,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrergard",
-    "braille_dots": 25
+    "braille_text": "38",
+    "braille_dots": 9
    },
    {
     "nr": 39,
@@ -459,8 +459,8 @@
     "area_mm2": 3531.33,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "personalmte",
-    "braille_dots": 33
+    "braille_text": "person",
+    "braille_dots": 20
    },
    {
     "nr": 40,
@@ -613,8 +613,8 @@
     "area_mm2": 4121.91,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrerarbeid",
-    "braille_dots": 26
+    "braille_text": "53",
+    "braille_dots": 8
    },
    {
     "nr": 54,
@@ -624,8 +624,8 @@
     "area_mm2": 7708.47,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "aulavre",
-    "braille_dots": 16
+    "braille_text": "aula",
+    "braille_dots": 6
    },
    {
     "nr": 55,
@@ -635,8 +635,8 @@
     "area_mm2": 1159.83,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrerga",
-    "braille_dots": 18
+    "braille_text": "55",
+    "braille_dots": 8
    },
    {
     "nr": 56,
@@ -701,8 +701,8 @@
     "area_mm2": 1027.55,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "mterom",
-    "braille_dots": 19
+    "braille_text": "61",
+    "braille_dots": 8
    },
    {
     "nr": 62,
@@ -866,8 +866,8 @@
     "area_mm2": 7491.92,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrerarbeid",
-    "braille_dots": 26
+    "braille_text": "76",
+    "braille_dots": 11
    },
    {
     "nr": 77,
@@ -965,8 +965,8 @@
     "area_mm2": 4453.3,
     "dots": 0,
     "grooves": 0,
-    "braille_text": "lrerarbeid",
-    "braille_dots": 26
+    "braille_text": "85",
+    "braille_dots": 9
    },
    {
     "nr": 86,
@@ -1775,10 +1775,10 @@
   },
   {
    "part": 33,
-   "triangles": 1792,
+   "triangles": 640,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "8fa0818a1cc8f2f43ca89798c8380db4"
+   "hash": "cc6cc7c33696420214e82fa8d293a854"
   },
   {
    "part": 34,
@@ -1810,17 +1810,17 @@
   },
   {
    "part": 38,
-   "triangles": 1728,
+   "triangles": 704,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "8fb9532c96863c9a5fa1e48323c52afd"
+   "hash": "ae21064c901e30b562b46ac56174a850"
   },
   {
    "part": 39,
-   "triangles": 2172,
+   "triangles": 1340,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "2ccfb71098a10967c68559e33dba4e82"
+   "hash": "72b1e18f9d102df713feae38c4928fc6"
   },
   {
    "part": 40,
@@ -1915,24 +1915,24 @@
   },
   {
    "part": 53,
-   "triangles": 1816,
+   "triangles": 664,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "76e516117ffcdbdebd9a737a4b0dd5a9"
+   "hash": "1344145d89d7aea25c16cbc854f8f0d9"
   },
   {
    "part": 54,
-   "triangles": 1388,
+   "triangles": 748,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "13d35c02c21fb802db82b040ea31ba2d"
+   "hash": "cf3c6acd2a71fdc54dbbf4c319cb0ce5"
   },
   {
    "part": 55,
-   "triangles": 1244,
+   "triangles": 604,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "1c74e3670745ec96034727e8e5250302"
+   "hash": "bcb26b87afe1f43bc8a29a4ff9c97a35"
   },
   {
    "part": 56,
@@ -1971,10 +1971,10 @@
   },
   {
    "part": 61,
-   "triangles": 1260,
+   "triangles": 556,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "7192726e24fd447897746edfe4f6f408"
+   "hash": "199787c74603b3733fb259f7a99a5696"
   },
   {
    "part": 62,
@@ -2076,10 +2076,10 @@
   },
   {
    "part": 76,
-   "triangles": 1788,
+   "triangles": 828,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "489edbbba30fdc5f963bc59568e2ba35"
+   "hash": "a336047baf90ecc5dc374a5c04bbbb55"
   },
   {
    "part": 77,
@@ -2139,10 +2139,10 @@
   },
   {
    "part": 85,
-   "triangles": 1780,
+   "triangles": 692,
    "open_edges": 0,
    "duplicate_edges": 0,
-   "hash": "a194a4f1dac4ecfc12aa969d13ed5628"
+   "hash": "29918be20fa22da58f7f7be9a75ae29f"
   },
   {
    "part": 86,

@@ -37,6 +37,6 @@ None at spec level: `ifc-import`, `tactile-model` and `plate-tiling` already ref
 
 ## Impact
 
-- New `app/profiles/` folder with JSON and table files; settings UI extended in steps 3, 4 and 6 and a profile selector in the header.
+- New `app/profiles/` folder with JSON data files and schemas (braille tables stay modules in `app/js/core/braille/`); settings UI extended in steps 1, 2, 4 and 6, with the profile selector in step 2 next to the braille title.
 - Project files store the profile and its overrides; format minor version increases.
 - Golden files must stay identical with the "Germany" profile.

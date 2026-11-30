@@ -101,8 +101,8 @@ export function drawToolText() {
 /** Overlay: helper areas, additions, current drawing, keyboard crosshair, cut lines. */
 export function drawOverlay(mouse) {
   const g = $("#overlay");
-  if (!g || !state.result) return;
   const s = S();
+  if (!g || !state.result || !s) return;
   const pathOf = (json) => json.map((p) => "M" + p.a.map(toSvg).map((q) => q.map((v) => v.toFixed(2)).join(",")).join("L") + "Z").join("");
   let out = "";
   if ($("#layerAids").checked) {

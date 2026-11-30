@@ -24,6 +24,8 @@ Braille must be proof-read by a braille reader before a model is used, and every
 |---|---|
 | [docs/user-guide.md](docs/user-guide.md) | the seven steps of the app, with screenshots |
 | [docs/tactile-design.md](docs/tactile-design.md) | design rules of the tactile model: heights, textures, braille, scale |
+| [docs/braille.md](docs/braille.md) | braille tables, labels, dimension presets with sources, review status |
+| [docs/profiles.md](docs/profiles.md) | regional profiles, room-type and classification rules, printers, file formats |
 | [docs/accessibility.md](docs/accessibility.md) | keyboard, screen reader and contrast support of the app |
 | [docs/translating.md](docs/translating.md) | adding an interface language |
 | [docs/methods.md](docs/methods.md) | how the app computes the model, step by step, with all rules and known limitations |

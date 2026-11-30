@@ -38,7 +38,7 @@ Spaces and window openings are not part of web-ifc's mesh stream; the app reques
 
 ## 2. Classifying elements
 
-Every element gets one category: *wall*, *window*, *door*, *stair*, *space*, *other* (not used) or none (ignored). The rules apply in this order:
+Every element gets one category: *wall*, *window*, *door*, *stair*, *space*, *other* (not used) or none (ignored). Besides the IFC class, rule sets of the active settings profile decide (`app/profiles/classification/`, see [profiles.md](profiles.md#classification-rules)): classification references (`IfcRelAssociatesClassification`), codes or words in layer names, keywords. The rules apply in this order:
 
 1. **IFC class**
 
@@ -50,7 +50,9 @@ Every element gets one category: *wall*, *window*, *door*, *stair*, *space*, *ot
    | `IfcSlab`, `IfcBeam`, `IfcCovering`, `IfcRoof`, `IfcRailing`, furniture, building services, annotations and others | ignored |
    | `IfcWall*`, `IfcColumn`, `IfcChimney` | wall |
 
-2. **DIN 276 cost group in the layer name.** Many German offices name layers by cost group, for example Archicad "2 | 331 | …" or layers starting with the code:
+   In detail: space, window and door classes decide first; then a stair class or a **stair rule**; then an ignored class or an **ignore rule**; then a wall class; then the first **wall, window or door rule**. Classification-reference rules come before layer rules. So a rule can turn a slab on a stair layer into a stair and an `IfcWall` on an ignored layer into nothing, but it cannot turn an `IfcWall` into a window.
+
+2. **Layer rules, for example the DIN 276 cost group** (profile "Germany"). Many German offices name layers by cost group, for example Archicad "2 | 331 | …" or layers starting with the code:
 
    | Cost group | Category |
    |---|---|
@@ -58,11 +60,13 @@ Every element gets one category: *wall*, *window*, *door*, *stair*, *space*, *ot
    | 350 | stair |
    | 351, 352, 360, 076, 000 | ignored |
 
+   The NL-SfB sets read four-digit codes from layer names ("2110_buitenwanden …") or classification references ("21.12"): 21, 22 → wall, 24 → stair, 313, 323 → door, 31 → window.
+
 3. **Inheritance.** Parts without their own meaning inherit the category of their aggregating element: `IfcBuildingElementPart`, `IfcMember`, `IfcPlate`, `IfcBuildingElementProxy`, `IfcElementAssembly`. Examples: wall layers exported with "split complex elements", mullions and panels of a curtain wall, parts of a stair.
-4. **Keyword in the layer name**, for parts without an aggregating element: *wall, column, parapet* (and German equivalents) → wall; *stair* → stair; *window, glass, curtain, facade* → window.
+4. **Keyword in the layer name**, for parts without an aggregating element: *wall, column, parapet* (and the equivalents of the active keyword sets) → wall; *stair* → stair; *window, glass, curtain, facade* → window. Walls win over stairs, stairs over windows.
 5. Everything else is *other* and is not used.
 
-The regional rule sets (DIN 276, keywords) will become selectable profiles; see the OpenSpec change `generalize-regional-profiles`.
+The load step reports per category how many elements were decided by class, classification reference, layer rule, inheritance and keyword, and lists the layers of proxies and parts that no rule matched.
 
 ## 3. Storeys, units, position
 
@@ -195,8 +199,9 @@ Module: `app/js/core/tactile-model.js`.
 A margin of 1.5 mm around braille stays free of texture.
 
 **Braille.**
-- The default table is German Basisschrift (uncontracted, 6 dots): letters, umlauts and ß, the letter groups of the Basisschrift (sch, ch, au, eu, ei, ie, äu, st) and numbers with the number sign. Capital letters are written in lower case. Characters the table does not contain are reported, never replaced. <!-- lang-ok -->
-- **Text**: the first word of the room name; if it does not fit, an abbreviation from the list (e.g. "Küche" → "kü"); otherwise the first 6 or 4 letters; rooms without name get their tile number. <!-- lang-ok -->
+- The braille table comes from the profile: German Basisschrift or English UEB uncontracted (see [braille.md](braille.md)). Capital letters are written in lower case. Characters the table does not contain are reported, never replaced or dropped. <!-- lang-ok -->
+- **Text**: the first word of the room name; if it does not fit, an abbreviation from the list (e.g. "Küche" → "kü"); otherwise the first 6 or 4 letters, leaving out forms with a letter the table cannot write; rooms without name (or without a writable form) get their tile number. <!-- lang-ok -->
+- **Dimensions**: dot diameter, dot spacing and cell spacing come from the profile's preset (DIN 32976: 1.5, 2.5, 6.0 mm).
 - In rooms with texture the app chooses the longest text that still leaves room for at least 6 texture elements, so a small bathroom stays recognisable as a bathroom.
 - **Placement**:
   - The text block is placed as close as possible to the interior point of the tile, with 1.2 mm distance to the tile edge.
@@ -291,5 +296,6 @@ These are inherited from the predecessor implementation and are kept unchanged u
 |---|---|---|
 | Orientation uses all horizontal mesh edges, including triangle diagonals | Very thin wall layers (a few cm, e.g. split complex elements) can bias the detected rotation by up to about 0.1° | ignore edges that are not boundary edges of the wall footprint |
 | Braille cut check tests whether a plate contains the dot centre | A cut exactly through a dot centre is not reported, because the 0.3 mm gap leaves the centre outside both plates | test the dot circle against the cut line instead |
+| German Basisschrift without letter sign after numbers <!-- lang-ok --> | A label like "2a" is written without dots 6 between number and letter and reads as "21" | add `letterIndicator` to the table `de-basic` and update the golden files |
 | Dormers, sloped roofs | The section at 1.10 m shows sloped roofs as walls where they cross the plane | adjust the section height |
 | Open-plan layouts | Rooms derived from walls merge areas without separating walls | add areas by hand |

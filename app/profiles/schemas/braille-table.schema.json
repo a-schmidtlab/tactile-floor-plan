@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-schmidtlab/tactile-floor-plan/app/profiles/schemas/braille-table.schema.json",
+  "title": "Braille table",
+  "description": "Transcription data for the braille engine (app/js/core/braille/). Cells are dot numbers in ascending order, e.g. \"1245\"; \"\" is a blank cell.",
+  "type": "object",
+  "required": [
+    "meta",
+    "signs",
+    "capitals"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "language",
+        "standard",
+        "reviewStatus"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+        },
+        "standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewStatus": {
+          "enum": [
+            "pending review",
+            "reviewed"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "signs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^1?2?3?4?5?6?$"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "minItems": 1
+          }
+        ]
+      }
+    },
+    "numbers": {
+      "type": "object",
+      "required": [
+        "indicator",
+        "digits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "indicator": {
+          "type": "string",
+          "pattern": "^1?2?3?4?5?6?$"
+        },
+        "digits": {
+          "type": "object",
+          "required": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "0": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "1": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "2": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "3": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "4": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "5": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "6": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "7": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "8": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            },
+            "9": {
+              "type": "string",
+              "pattern": "^1?2?3?4?5?6?$"
+            }
+          }
+        },
+        "inside": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^1?2?3?4?5?6?$"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^1?2?3?4?5?6?$"
+                },
+                "minItems": 1
+              }
+            ]
+          }
+        },
+        "letterIndicator": {
+          "type": "object",
+          "required": [
+            "cell",
+            "letters"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cell": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^1?2?3?4?5?6?$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^1?2?3?4?5?6?$"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "letters": {
+              "type": "string"
+            }
+          }
+        },
+        "modeEnds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capitals": {
+      "enum": [
+        "ignore"
+      ]
+    }
+  }
+}

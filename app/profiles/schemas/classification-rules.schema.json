@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-schmidtlab/tactile-floor-plan/app/profiles/schemas/classification-rules.schema.json",
+  "title": "Element classification rule set",
+  "description": "source layer: codes are read from presentation layer names with the regular expressions in codes (capture groups joined); classification: from IfcClassificationReference whose system name matches system; keyword: contains matches anywhere in the layer name. Matching is case-insensitive.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "source",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "layer",
+        "classification",
+        "keyword"
+      ]
+    },
+    "system": {
+      "type": "string"
+    },
+    "codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false,
+        "minProperties": 2,
+        "properties": {
+          "code": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "prefix": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "contains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "wall",
+              "window",
+              "door",
+              "stair",
+              "ignore"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

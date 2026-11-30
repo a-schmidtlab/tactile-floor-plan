@@ -5,6 +5,7 @@
 // Works for IFC2x3 and IFC4 from different authoring tools (see docs/tested-models.md).
 
 import { warning } from "./warnings.js";
+import { classify, compileClassification, classificationReport, WINDOW } from "./classification.js";
 
 /** Decode IFC string escapes (\X\FC = ü, \X2\00FC\X0\, \S\…). */ // lang-ok: language data
 export function decodeIfcText(s) {
@@ -20,48 +21,9 @@ export function decodeIfcText(s) {
 
 const val = (x) => (x && typeof x === "object" && "value" in x ? x.value : x);
 
-// Classes -> category. Parts (IfcBuildingElementPart, IfcMember, IfcPlate, …) inherit the category
-// of their aggregating element (IfcRelAggregates), e.g. wall layers or curtain wall members.
-const WALL = ["IFCWALL", "IFCWALLSTANDARDCASE", "IFCWALLELEMENTEDCASE", "IFCCOLUMN", "IFCCOLUMNSTANDARDCASE", "IFCCHIMNEY"];
-const WINDOW = ["IFCWINDOW", "IFCWINDOWSTANDARDCASE", "IFCCURTAINWALL"];
-const DOOR = ["IFCDOOR", "IFCDOORSTANDARDCASE"];
-const STAIR = ["IFCSTAIR", "IFCSTAIRFLIGHT"];
-const IGNORED = ["IFCBEAM", "IFCBEAMSTANDARDCASE", "IFCCOVERING", "IFCOPENINGELEMENT", "IFCOPENINGSTANDARDCASE", "IFCROOF", "IFCRAILING",
-  "IFCSITE", "IFCSLAB", "IFCSLABSTANDARDCASE", "IFCSLABELEMENTEDCASE", "IFCFOOTING", "IFCPILE", "IFCRAMP", "IFCRAMPFLIGHT",
-  "IFCFURNISHINGELEMENT", "IFCFURNITURE", "IFCSYSTEMFURNITUREELEMENT", "IFCFLOWTERMINAL", "IFCFLOWSEGMENT", "IFCFLOWFITTING",
-  "IFCDISTRIBUTIONELEMENT", "IFCENERGYCONVERSIONDEVICE", "IFCFLOWCONTROLLER", "IFCSANITARYTERMINAL", "IFCLIGHTFIXTURE",
-  "IFCANNOTATION", "IFCGRID", "IFCVIRTUALELEMENT", "IFCTRANSPORTELEMENT", "IFCGEOGRAPHICELEMENT", "IFCREINFORCINGBAR"];
-const PARTS = ["IFCBUILDINGELEMENTPART", "IFCMEMBER", "IFCPLATE", "IFCBUILDINGELEMENTPROXY", "IFCELEMENTASSEMBLY"];
-
-/**
- * Category of an element: space | wall | window | door | stair | other | null (ignored).
- * Order: IFC class; DIN 276 cost group in the layer name (common in German offices, e.g. Archicad
- * "2 | 331 | …"); category of the aggregating element (parts, layers); keyword in the layer name;
- * otherwise "other" (not used).
- */
-export function classifyElement(type, layer, parentCategory = null) {
-  // DIN 276 cost group in the layer name: Archicad "2 | 331 | …" or layers starting with the code
-  const m = /^\d+ \| (\d{3}) \|/.exec(layer || "") || /^(\d{3})(?:[\s_.\-]|$)/.exec(layer || "");
-  const c = m ? m[1] : "";
-  if (type === "IFCSPACE") return "space";
-  if (WINDOW.includes(type)) return "window";
-  if (DOOR.includes(type)) return "door";
-  if (STAIR.includes(type) || c === "350") return "stair";
-  if (IGNORED.includes(type)) return null;
-  // "Unterzüge" = downstand beams (German layer name) // lang-ok: language data
-  if ((layer || "").includes("Unterzüge") || ["076", "000", "351", "352", "360"].includes(c)) return null; // lang-ok: language data
-  if (["331", "332", "333", "335", "341", "342"].includes(c)) return "wall";
-  if (WALL.includes(type)) return "wall";
-  if (PARTS.includes(type)) {
-    if (parentCategory) return parentCategory;
-    const l = (layer || "").toLowerCase();
-    // German and English keywords (wall, column, pillar, parapet / stair / window, glass, facade)
-    if (/wand|wände|wall|mauer|stütze|stuetze|column|pfeiler|brüstung|parapet/.test(l)) return "wall"; // lang-ok: language data
-    if (/treppe|stair/.test(l)) return "stair";
-    if (/fenster|window|glas|curtain|fassade/.test(l)) return "window";
-  }
-  return "other";
-}
+// Element categories (IFC class, classification references, layer rules, inheritance, keywords):
+// see classification.js.
+export { classifyElement } from "./classification.js";
 
 /** Space name: prefer the field containing letters (Archicad/Revit: LongName = name, Name = number). */
 export function spaceName(name, longName) {
@@ -78,9 +40,11 @@ export function spaceName(name, longName) {
  * @param progress  callback (messageKey, fraction 0..1, params)
  * @param wasmPath  optional: folder of web-ifc.wasm (browser) or function (path) => URL
  *                  (single-file build: embedded WASM as blob URL)
- * @returns {storeys, elements, openingOf, origin, schema, unit, warnings}
+ * @param options   {classification: rule sets (ids or objects, see classification.js)}
+ * @returns {storeys, elements, openingOf, origin, schema, unit, warnings, classification}
  */
-export async function readIfc(W, data, progress = () => {}, wasmPath = null) {
+export async function readIfc(W, data, progress = () => {}, wasmPath = null, options = {}) {
+  const rules = compileClassification(options.classification);
   const api = new W.IfcAPI();
   // always the single-threaded WASM (the multi-threaded one needs special server headers)
   if (typeof wasmPath === "function") await api.Init(wasmPath, true);
@@ -235,15 +199,44 @@ export async function readIfc(W, data, progress = () => {}, wasmPath = null) {
     if (WINDOW.includes(typeName(el))) openingOf.set(el, val(r.RelatingOpeningElement));
   }
 
+  // classification references (IfcRelAssociatesClassification), only when a rule set uses them
+  const refsOf = new Map();
+  if (rules.classification.length) {
+    const systemOf = (refId) => {
+      // IFC4: ReferencedSource may be another reference; IFC2x3: IfcClassification with Name
+      let x = refId;
+      for (let i = 0; i < 8 && x != null; i++) {
+        const r = line(x);
+        if (typeName(x) === "IFCCLASSIFICATION") return decodeIfcText(r.Name) || decodeIfcText(r.Source);
+        x = val(r.ReferencedSource);
+      }
+      return "";
+    };
+    for (const id of ids(W.IFCRELASSOCIATESCLASSIFICATION)) {
+      try {
+        const r = line(id);
+        const cid = val(r.RelatingClassification);
+        if (typeName(cid) !== "IFCCLASSIFICATIONREFERENCE") continue;
+        const c = line(cid);
+        const ref = { system: systemOf(val(c.ReferencedSource)), code: decodeIfcText(c.Identification ?? c.ItemReference) || decodeIfcText(c.Name) };
+        for (const o of r.RelatedObjects || []) {
+          const oid = val(o);
+          if (!refsOf.has(oid)) refsOf.set(oid, []);
+          refsOf.get(oid).push(ref);
+        }
+      } catch (e) { /* unreadable reference */ }
+    }
+  }
+
   // category with inheritance from the aggregating element
   const categoryCache = new Map();
-  function category(id) {
+  function classified(id) {
     if (categoryCache.has(id)) return categoryCache.get(id);
-    categoryCache.set(id, null); // guard against cycles
+    categoryCache.set(id, { category: null, source: "none" }); // guard against cycles
     const el = line(id);
     const p = parent.get(id);
-    const parentCategory = p != null && !storeyById.has(p) && typeName(p) !== "IFCSPACE" && typeName(p) !== "IFCBUILDING" ? category(p) : null;
-    const k = classifyElement(typeName(id), layerOf(el), parentCategory === "other" ? null : parentCategory);
+    const parentCategory = p != null && !storeyById.has(p) && typeName(p) !== "IFCSPACE" && typeName(p) !== "IFCBUILDING" ? classified(p).category : null;
+    const k = classify(typeName(id), layerOf(el), parentCategory === "other" ? null : parentCategory, refsOf.get(id) || [], rules);
     categoryCache.set(id, k);
     return k;
   }
@@ -277,8 +270,9 @@ export async function readIfc(W, data, progress = () => {}, wasmPath = null) {
     const verts = Float64Array.from(vs);
     let zmin = Infinity, zmax = -Infinity;
     for (let k = 2; k < verts.length; k += 3) { if (verts[k] < zmin) zmin = verts[k]; if (verts[k] > zmax) zmax = verts[k]; }
+    const k = classified(id);
     elements.set(id, {
-      id, type, layer: layerOf(el), category: category(id), variant: variant.get(id) ?? variant.get(parent.get(id)) ?? "",
+      id, type, layer: layerOf(el), category: k.category, classifiedBy: { source: k.source, set: k.set ?? null }, variant: variant.get(id) ?? variant.get(parent.get(id)) ?? "",
       name: decodeIfcText(el.Name), longName: decodeIfcText(el.LongName), storey: storeyOfElement(id),
       verts, faces: Uint32Array.from(fs), zmin, zmax,
     });
@@ -344,7 +338,8 @@ export async function readIfc(W, data, progress = () => {}, wasmPath = null) {
   if (assigned) warnings.push(warning("model.spaces_assigned_by_height", { count: assigned }, { step: 1 }));
 
   progress("progress.done", 1);
-  return { storeys, elements, openingOf, origin, schema, unit, warnings };
+  const classification = { sets: rules.ids, ...classificationReport(elements.values()) };
+  return { storeys, elements, openingOf, origin, schema, unit, warnings, classification };
 }
 
 // small vector/matrix helpers (4x4 row-major)

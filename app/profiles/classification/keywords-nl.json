@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/classification-rules.schema.json",
+  "id": "keywords-nl",
+  "name": "Dutch keywords in layer names",
+  "source": "keyword",
+  "description": "Used only for building element parts and proxies that are not decided otherwise; a keyword matches anywhere in the layer name, case-insensitive.",
+  "rules": [
+    {
+      "contains": [
+        "wand",
+        "muur",
+        "kolom"
+      ],
+      "category": "wall"
+    },
+    {
+      "contains": [
+        "trap"
+      ],
+      "category": "stair"
+    },
+    {
+      "contains": [
+        "raam",
+        "gevel"
+      ],
+      "category": "window"
+    }
+  ]
+}

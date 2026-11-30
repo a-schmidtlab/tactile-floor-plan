@@ -1,0 +1,57 @@
+{
+  "$schema": "../schemas/settings-profile.schema.json",
+  "id": "international-en",
+  "name": {
+    "en": "International – English UEB",
+    "de": "International – Englisch UEB"
+  },
+  "description": "English UEB uncontracted braille, ADA 2010 dimensions, room names in English first, NL-SfB and DIN 276 layer rules, NL-SfB classification references.",
+  "braille_table": "en-ueb-g1",
+  "braille_dimensions": "ada-2010",
+  "abbreviations": [
+    "en"
+  ],
+  "room_type_sets": [
+    "en",
+    "de",
+    "nl",
+    "no",
+    "sv"
+  ],
+  "classification_sets": [
+    "nl-sfb-classification",
+    "nl-sfb",
+    "din-276",
+    "keywords-en",
+    "keywords-de",
+    "keywords-nl",
+    "keywords-no",
+    "keywords-sv"
+  ],
+  "printer": "bambu-lab-p1s",
+  "scale": 100,
+  "dimensions": {},
+  "type_styles": {
+    "wet": {
+      "texture": "dots",
+      "colour": "#3f8ce6"
+    },
+    "kitchen": {
+      "texture": "diagonal",
+      "colour": "#f2bf33"
+    },
+    "circulation": {
+      "texture": "longitudinal",
+      "colour": "#e6735a"
+    },
+    "living": {
+      "texture": "smooth",
+      "colour": "#99d999"
+    },
+    "service": {
+      "texture": "smooth",
+      "colour": "#999999"
+    }
+  },
+  "base_colour": "#f2f2f2"
+}

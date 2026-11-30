@@ -69,14 +69,15 @@ Plain text (`.txt`) and HTML (`.html`) companion sheet: model name and scale, br
 
 ## Project file
 
-A project file stores, per storey, everything the user set or corrected – but never the IFC file itself. File extension `.tfp.json`.
+A project file stores the settings profile with the project's changes and, per storey, everything the user set or corrected – but never the IFC file itself. File extension `.tfp.json`.
 
 ```json
 {
  "format": "tactile-floor-plan-project",
- "version": "1.0",
+ "version": "1.1",
  "app_version": "1.0.0",
  "ifc": { "name": "house.ifc", "size": 2570803, "header_sha256": "70cc8ff2…" },
+ "profile": { "id": "international-en", "overrides": { "abbreviation_overrides": { "Lobby": ["lobby", "lob"] } } },
  "storeys": {
   "79": {
    "section": {
@@ -86,7 +87,7 @@ A project file stores, per storey, everything the user set or corrected – but 
     "added_areas": [],
     "floor_levels": [ { "area": [ { "a": [[0, 0], [4, 0], [4, 3], [0, 3]], "l": [] } ], "floor_rel_m": 1.5 } ]
    },
-   "settings": { "title": "eg", "scale": 100, "name": "Ground floor", "tiling": { "bed_mm": [256, 256] } },
+   "settings": { "title": "eg", "scale": 100, "name": "Ground floor", "printer": "custom", "tiling": { "bed_mm": [400, 400], "bed_margin_mm": 5 } },
    "extras": {
     "rooms": { "1234": { "name": "Kitchen", "type": "kitchen", "braille": "ki", "off": false } },
     "derived": [ { "name": "Hall", "area": [ … ], "door_m": 0.9 } ],
@@ -103,11 +104,16 @@ A project file stores, per storey, everything the user set or corrected – but 
 | Key | Meaning |
 |---|---|
 | `ifc.header_sha256` | SHA-256 of the first 4 KB of the IFC file; identifies the model without storing it |
+| `profile` | id of the settings profile and the project's changes to it (a partial profile, see [profiles.md](profiles.md#settings-profile-file)); `definition` contains the whole profile when it is a user profile |
 | `section` | section options in plan metres; areas as lists of `{a: outer ring, l: holes}` |
-| `settings` | any setting that differs from the defaults (see `app/js/core/settings.js`); model millimetres |
+| `settings` | any setting of this storey that differs from the profile (see `app/js/core/settings.js`); model millimetres; `printer` is a printer id or `custom` |
 | `extras.rooms` | per IFC space id: renamed, retyped, own braille text, switched off |
 | `extras.derived` | rooms derived from walls in user-selected areas |
 | `extras.guidePaths` | drawn (`line`, `width_m`) or imported (`area`, `direction`) guide paths |
 | `cuts` | print plate cuts in model millimetres; joint direction `right`/`left` (axis x) or `up`/`down` (axis y) |
 
-**Compatibility.** A file with a newer major version is rejected with a message naming both versions; unknown keys of the same major version are ignored with a warning. Project files of the private predecessor (`.tastmodell.json`, German keys) are converted on loading and saved in the current format.
+**Compatibility.** A file with a newer major version is rejected with a message naming both versions; unknown keys of the same major version are ignored with a warning. Files of format 1.0 have no `profile` and are read with the "Germany" profile without changes. Project files of the private predecessor (`.tastmodell.json`, German keys) are converted on loading, read with the "Germany" profile and saved in the current format.
+
+## Profile file
+
+Settings profiles are exchanged as `.tfp-profile.json` files (`"format": "tactile-floor-plan-profile"`); rule sets as plain JSON files. Both are described with examples in [profiles.md](profiles.md), their schemas are in `app/profiles/schemas/`.

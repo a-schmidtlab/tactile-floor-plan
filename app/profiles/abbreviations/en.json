@@ -1,0 +1,44 @@
+{
+  "$schema": "../schemas/abbreviations.schema.json",
+  "id": "en",
+  "language": "en",
+  "name": "English room names",
+  "abbreviations": {
+    "Bathroom": [
+      "bath",
+      "b"
+    ],
+    "Bath": [
+      "bath",
+      "b"
+    ],
+    "Kitchen": [
+      "kitchen",
+      "ki"
+    ],
+    "Living": [
+      "living",
+      "liv"
+    ],
+    "Bedroom": [
+      "bed",
+      "be"
+    ],
+    "Corridor": [
+      "corridor",
+      "cor"
+    ],
+    "Hall": [
+      "hall",
+      "ha"
+    ],
+    "Storage": [
+      "storage",
+      "st"
+    ],
+    "Office": [
+      "office",
+      "off"
+    ]
+  }
+}

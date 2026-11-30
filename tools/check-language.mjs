@@ -11,7 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const EXEMPT = [
-  /^app\/vendor\//, /^app\/js\/profiles\//, /^app\/js\/core\/braille\/[a-z-]+\.js$/, /^app\/i18n\/(?!en\.json)/,
+  /^app\/vendor\//, /^app\/profiles\/(room-types|abbreviations|classification)\//, /^app\/js\/core\/braille\/[a-z-]+\.js$/, /^app\/i18n\/(?!en\.json)/,
   /^fixtures\//, /^tests\//, /^openspec\//, /^tools\/licenses\//, /^tools\/check-language\.mjs$/, /^package-lock\.json$/,
 ];
 const EXTENSIONS = /\.(js|mjs|md|json|yml|yaml|html|css)$/;

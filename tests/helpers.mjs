@@ -15,14 +15,14 @@ export async function loadWebIfc() {
   return webIfc;
 }
 
-/** Reads an IFC file with the app's reader, silencing web-ifc's console output. */
-export async function readModel(file) {
+/** Reads an IFC file with the app's reader, silencing web-ifc's console output. options: see readIfc(). */
+export async function readModel(file, options = {}) {
   const { readIfc } = await import("../app/js/core/ifc-reader.js");
   const W = await loadWebIfc();
   const log = console.log;
   console.log = (...a) => { if (!String(a[0]).includes("WEB-IFC")) log(...a); };
   try {
-    return await readIfc(W, new Uint8Array(readFileSync(file)));
+    return await readIfc(W, new Uint8Array(readFileSync(file)), () => {}, null, options);
   } finally {
     console.log = log;
   }

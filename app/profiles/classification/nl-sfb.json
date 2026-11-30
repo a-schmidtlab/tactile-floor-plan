@@ -1,0 +1,42 @@
+{
+  "$schema": "../schemas/classification-rules.schema.json",
+  "id": "nl-sfb",
+  "name": "NL-SfB codes in layer names (Netherlands)",
+  "source": "layer",
+  "description": "Layer names that start with a four-digit NL-SfB code, e.g. \"2110_buitenwanden - niet constructief\" or \"21.10 …\". Validated on the public model schependomlaan.ifc.",
+  "codes": [
+    "^(\\d{2})\\.?(\\d{2})[_\\s.\\-]"
+  ],
+  "rules": [
+    {
+      "prefix": [
+        "24"
+      ],
+      "category": "stair",
+      "note": "24 trappen en hellingen (stairs and ramps)"
+    },
+    {
+      "prefix": [
+        "21",
+        "22"
+      ],
+      "category": "wall",
+      "note": "21 buitenwanden (exterior walls), 22 binnenwanden (interior walls)"
+    },
+    {
+      "prefix": [
+        "313",
+        "323"
+      ],
+      "category": "door",
+      "note": "wall openings filled with doors"
+    },
+    {
+      "prefix": [
+        "31"
+      ],
+      "category": "window",
+      "note": "31 buitenwandopeningen (exterior wall openings)"
+    }
+  ]
+}

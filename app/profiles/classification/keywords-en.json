@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/classification-rules.schema.json",
+  "id": "keywords-en",
+  "name": "English keywords in layer names",
+  "source": "keyword",
+  "description": "Used only for building element parts and proxies that are not decided otherwise; a keyword matches anywhere in the layer name, case-insensitive.",
+  "rules": [
+    {
+      "contains": [
+        "wall",
+        "column",
+        "parapet"
+      ],
+      "category": "wall"
+    },
+    {
+      "contains": [
+        "stair"
+      ],
+      "category": "stair"
+    },
+    {
+      "contains": [
+        "window",
+        "curtain"
+      ],
+      "category": "window"
+    }
+  ]
+}

@@ -21,14 +21,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - About dialog with version, license and third-party notices.
 - Browser test of the whole wizard in every language with axe-core audits in light and dark scheme (`npm run test:e2e`), run in CI.
 - Documentation: user guide with screenshots, accessibility, translating.
+- Regional profiles: "Germany" (behaviour of the predecessor) and "International – English UEB", chosen on first start by interface language and shown in step 2; own profiles saved in the browser and exchanged as `.tfp-profile.json` files. Project files (format 1.1) store the profile id and the project's changes only.
+- Braille table English UEB uncontracted (`en-ueb-g1`), checked against examples of The Rules of Unified English Braille 2024; braille tables are data with standard and review status; review notices at the braille title, in the room step and in the legend.
+- Braille dimension presets with sources: DIN 32976, ADA 2010 (Table 703.3.1), NLS Specification 800.
+- Room-type rule sets per language (de, en, nl, no, sv) and abbreviation lists per language as data files; rule sets can be switched, ordered, extended, imported and exported in step 4; own abbreviations.
+- Element classification by rule sets: DIN 276 and NL-SfB layer codes, NL-SfB classification references (`IfcRelAssociatesClassification`), keywords in five languages; report in step 1 with the reason per category and the layers no rule matched; rule sets can be switched and imported.
+- Printer presets with manufacturer sources (Bambu Lab, Prusa, Creality, Elegoo, Anycubic), margin and custom printer remembered in the browser; printing notes for printers without an automatic material system.
+- Scale presets 1:50, 1:96, 1:100, 1:125, 1:192, 1:200; any whole number is accepted.
+- JSON schemas for all data files (`app/profiles/schemas/`); imports report the line of an error.
+- Documentation: braille, profiles and rule sets; tool `tools/update-golden.mjs` for reviewed golden updates.
 
 ### Changed
 
 - Settings and colour scheme saved in the browser by the predecessor are taken over (copied, not removed).
 - Export identifiers are English and independent of the interface language: DXF layers (`WALLS`, `TILES_WET`, …), IFC property set `TFP_TactileModel`, IFC layers `TFP …`.
 - The default pattern for guide-path layers in PDFs is neutral (`guide|tactile|leitweg|leitlinie`).
+- Automatic braille labels never drop a letter the braille table cannot write: "Lærerarbeid" was labelled "lrerarbeid", now a shorter form before that letter is used or the room number, and the room is marked in step 4. This changes labels in three storeys of the public test model `ISSUE_068_ARK_NUS_skolebygg.ifc`; the golden files were updated accordingly.
+- The legend describes the textures of the active profile and names the braille table.
 
 ### Known issues
 
 - Plan orientation can be biased by up to about 0.1° by triangle diagonals of very thin wall layers.
 - A plate cut exactly through the centre of a braille dot is not reported.
+- German Basisschrift: the letter sign before a letter a–j directly after a number is not written yet ("2a" is ambiguous). <!-- lang-ok -->

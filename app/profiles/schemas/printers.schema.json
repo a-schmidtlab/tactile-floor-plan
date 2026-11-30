@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-schmidtlab/tactile-floor-plan/app/profiles/schemas/printers.schema.json",
+  "title": "Printer presets",
+  "type": "object",
+  "required": [
+    "printers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "printers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/printer"
+      }
+    }
+  },
+  "$defs": {
+    "printer": {
+      "type": "object",
+      "required": [
+        "id",
+        "vendor",
+        "model",
+        "bed_mm",
+        "usable_margin_mm",
+        "multi_material",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "bed_mm": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "usable_margin_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "multi_material": {
+          "enum": [
+            "none",
+            "optional",
+            "built-in",
+            "unknown"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "url",
+            "checked"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "checked": {
+              "type": "string"
+            },
+            "how": {
+              "type": "string"
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

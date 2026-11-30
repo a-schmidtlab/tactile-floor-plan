@@ -1,0 +1,77 @@
+{
+  "$schema": "../schemas/room-type-rules.schema.json",
+  "id": "en",
+  "name": "English room names",
+  "language": "en",
+  "rules": [
+    {
+      "type": "wet",
+      "patterns": [
+        "Bath",
+        "Bathroom",
+        "Toilet",
+        "Restroom",
+        "Shower",
+        "Lavatory",
+        "Washroom",
+        "WC"
+      ]
+    },
+    {
+      "type": "living",
+      "patterns": [
+        "Living Kitchen"
+      ]
+    },
+    {
+      "type": "kitchen",
+      "patterns": [
+        "Kitchen",
+        "Kitchenette",
+        "Pantry"
+      ]
+    },
+    {
+      "type": "none",
+      "patterns": [
+        "Stair",
+        "Stairs",
+        "Stairwell",
+        "Staircase",
+        "Lift",
+        "Elevator",
+        "Shaft",
+        "Void"
+      ]
+    },
+    {
+      "type": "circulation",
+      "patterns": [
+        "Corridor",
+        "Hall",
+        "Hallway",
+        "Lobby",
+        "Circulation",
+        "Passage",
+        "Entrance Hall",
+        "Foyer"
+      ]
+    },
+    {
+      "type": "service",
+      "patterns": [
+        "Storage",
+        "Store",
+        "Closet",
+        "Technical",
+        "Mechanical",
+        "Plant",
+        "Utility",
+        "Balcony",
+        "Terrace",
+        "Loggia",
+        "Garage"
+      ]
+    }
+  ]
+}

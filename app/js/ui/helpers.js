@@ -49,10 +49,10 @@ export function replaceHtml(el, html) {
   try { if (memo.sel != null) target.setSelectionRange(memo.sel, memo.sel); } catch (e) { /* not possible */ }
 }
 
-/** Braille text as Unicode braille (visual check on screen); null = cannot be represented. */
-export function brailleUnicode(text) {
+/** Braille text as Unicode braille with the given table (visual check on screen); null = cannot be represented. */
+export function brailleUnicode(text, table) {
   if (!text) return "";
-  try { return unicode(text); } catch (e) { return null; }
+  try { return unicode(text, table); } catch (e) { return null; }
 }
 
 /** Short announcement for screen readers (aria-live). */

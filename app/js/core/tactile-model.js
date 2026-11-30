@@ -188,36 +188,53 @@ export function buildTactileModel(plan, S, extras = {}, names = DEFAULT_NAMES) {
   // --- Braille
   const B = S.braille;
   const dims = { dot: B.dot_spacing_mm, cell: B.cell_spacing_mm, d: B.dot_diameter_mm };
+  const table = braille.table(S.braille_table || braille.DEFAULT_TABLE);
+  const tableLetters = new Set(braille.letters(table));
+  const brailleIssues = []; // labels the table cannot write: {name, text, character}
   function place(texts, geo) {
     const inner = G.buffer(geo, -B.edge_mm, mitre);
     if (inner.isEmpty()) return null;
     const [x0, y0, x1, y1] = G.bounds(inner);
     const [mx, my] = G.interiorPoint(inner);
     for (const text of texts) {
-      if (!braille.representable(text)) continue;
-      const [b, h] = braille.size(text, dims);
+      if (!braille.representable(text, table)) continue;
+      const [b, h] = braille.size(text, dims, table);
       if (b > x1 - x0 || h > y1 - y0) continue;
       const cands = [[mx, my]];
       for (let x = x0 + b / 2; x <= x1 - b / 2; x += 1.5) for (let y = y0 + h / 2; y <= y1 - h / 2; y += 1.5) cands.push([x, y]);
       cands.sort((p, q) => Math.hypot(p[0] - mx, p[1] - my) - Math.hypot(q[0] - mx, q[1] - my));
       for (const [cx, cy] of cands) {
         const box = G.rect(cx - b / 2, cy - h / 2, cx + b / 2, cy + h / 2);
-        if (inner.contains(box)) return { text, pts: braille.dots(text, [cx, cy], dims), box };
+        if (inner.contains(box)) return { text, pts: braille.dots(text, [cx, cy], dims, table), box };
       }
     }
     return null;
   }
   const brailleTexts = (rm, nr) => {
-    if (rm.braille) return [].concat(rm.braille);
+    if (rm.braille) {
+      const own = [].concat(rm.braille);
+      for (const text of own) {
+        const character = braille.unrepresentable(text, table);
+        if (character) brailleIssues.push({ name: rm.name, text, character });
+      }
+      return own;
+    }
     if (!rm.name) return [String(nr)];
     const word = rm.name.split(/\s+/)[0];
     // abbreviation list, case-insensitive ("CORRIDOR" = "Corridor")
     const lookup = (n) => S.abbreviations[n] || Object.entries(S.abbreviations).find(([key]) => key.toLowerCase() === n.toLowerCase())?.[1];
     const t = lookup(rm.name) || lookup(word);
-    if (t) return t;
-    const letters = word.toLowerCase().replace(/[^a-zäöüß]/g, ""); // lang-ok: language data
-    // whole word, otherwise its first 6 or 4 letters (not shorter: single letter groups are ambiguous)
-    return letters ? [...new Set([letters, letters.slice(0, 6), letters.slice(0, 4)])] : [String(nr)];
+    if (t && t.some((x) => braille.representable(x, table))) return t;
+    // letters of the word (digits and punctuation dropped): whole word, otherwise its first 6 or 4
+    // letters (not shorter: single letter groups are ambiguous). Forms with a letter the table
+    // cannot write are left out and reported (never print a word with a letter dropped); when no
+    // form is left, the room number is used.
+    const letters = [...word.toLowerCase()].filter((ch) => /\p{L}/u.test(ch)).join("");
+    if (!letters) return [String(nr)];
+    const forms = [...new Set([letters, letters.slice(0, 6), letters.slice(0, 4)])];
+    const ok = forms.filter((f) => [...f].every((ch) => tableLetters.has(ch)));
+    if (ok.length < forms.length) brailleIssues.push({ name: rm.name, text: letters, character: [...letters].find((ch) => !tableLetters.has(ch)), shortened: !!ok.length });
+    return ok.length ? ok : [String(nr)];
   };
 
   // --- Textures
@@ -309,9 +326,13 @@ export function buildTactileModel(plan, S, extras = {}, names = DEFAULT_NAMES) {
 
   // --- Title, chamfer
   let title = [];
-  if (S.title && braille.representable(S.title)) {
-    const [b] = braille.size(S.title, dims);
-    title = braille.dots(S.title, [margin + 3 + b / 2, oy / 2], dims);
+  if (S.title) {
+    const character = braille.unrepresentable(S.title, table);
+    if (character) brailleIssues.push({ name: null, text: S.title, character, title: true });
+    else {
+      const [b] = braille.size(S.title, dims, table);
+      title = braille.dots(S.title, [margin + 3 + b / 2, oy / 2], dims, table);
+    }
   }
   const c = S.chamfer_mm;
   const chamfer = c > 0 ? G.polygon([[-1, H + 1], [-1, H - c], [c, H + 1]]) : G.gf.createPolygon();
@@ -326,7 +347,8 @@ export function buildTactileModel(plan, S, extras = {}, names = DEFAULT_NAMES) {
   return {
     name: plan.name, scale: S.scale, plate: [+W.toFixed(3), +H.toFixed(3)],
     walls: G.parts(wallT), windows: G.parts(T(windows)), stairs: stairs.map(T), tiles, title, chamfer,
-    legend, warnings,
+    legend, warnings, brailleIssues,
+    brailleTable: { id: table.meta.id, reviewStatus: table.meta.reviewStatus },
     // plan metres -> model mm (for interface tools): x' = k*x + dx
     mapping: { k, dx, dy },
   };

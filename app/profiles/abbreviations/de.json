@@ -1,0 +1,141 @@
+{
+  "$schema": "../schemas/abbreviations.schema.json",
+  "id": "de",
+  "language": "de",
+  "name": "German room names",
+  "abbreviations": {
+    "Bad": [
+      "bad",
+      "b"
+    ],
+    "WC": [
+      "wc",
+      "w"
+    ],
+    "Küche": [
+      "küche",
+      "kü"
+    ],
+    "Teeküche": [
+      "teeküche",
+      "tkü"
+    ],
+    "Wohnküche": [
+      "wohnküche",
+      "wokü"
+    ],
+    "Wohnen": [
+      "wohnen",
+      "wo"
+    ],
+    "Schlafen": [
+      "schlafen",
+      "schl"
+    ],
+    "Eingang": [
+      "eingang",
+      "ein",
+      "e"
+    ],
+    "Abstell": [
+      "abstell",
+      "ab"
+    ],
+    "Lager": [
+      "lager",
+      "la"
+    ],
+    "Gemeinschaftsraum": [
+      "gemeinschaft",
+      "gem"
+    ],
+    "Gemeinschaft": [
+      "gemeinschaft",
+      "gem"
+    ],
+    "Balkon": [
+      "balkon",
+      "bal"
+    ],
+    "Büro": [
+      "büro",
+      "bü"
+    ],
+    "Besprechung": [
+      "besprechung",
+      "bespr"
+    ],
+    "Technik": [
+      "technik",
+      "tech"
+    ],
+    "Vorplatz": [
+      "vorplatz",
+      "vpl"
+    ],
+    "Flur": [
+      "flur",
+      "fl"
+    ],
+    "Laubengang": [
+      "laubengang",
+      "lg"
+    ],
+    "Mieterkeller": [
+      "keller",
+      "kel"
+    ],
+    "Heizungsraum": [
+      "heizung",
+      "hz"
+    ],
+    "Schlafzimmer": [
+      "schlafzimmer",
+      "schlafen",
+      "schl"
+    ],
+    "Zimmer": [
+      "zimmer",
+      "zi"
+    ],
+    "Kinderzimmer": [
+      "kinderzimmer",
+      "kinder",
+      "ki"
+    ],
+    "Arbeitszimmer": [
+      "arbeitszimmer",
+      "arbeiten",
+      "arb"
+    ],
+    "Badezimmer": [
+      "bad",
+      "b"
+    ],
+    "Wohnzimmer": [
+      "wohnzimmer",
+      "wohnen",
+      "wo"
+    ],
+    "Esszimmer": [
+      "essen",
+      "es"
+    ],
+    "Buero": [
+      "büro",
+      "bü"
+    ],
+    "Kueche": [
+      "küche",
+      "kü"
+    ],
+    "Gaeste": [
+      "gäste",
+      "gä"
+    ],
+    "Hauswirtschaft": [
+      "hauswirtschaft",
+      "hwr"
+    ]
+  }
+}

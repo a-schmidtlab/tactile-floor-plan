@@ -70,6 +70,20 @@
           <button type="button" class="button primary large" data-choose-ifc data-i18n="step.load.choose">Choose IFC file …</button>
         </div>
         <div class="card" id="modelInfo" hidden></div>
+        <div class="card" id="classificationBox" hidden>
+          <h3 data-i18n="classification.title">Building elements</h3>
+          <div id="classificationReport"></div>
+          <details class="advanced">
+            <summary data-i18n="classification.rules">Rules for building elements</summary>
+            <p class="small" data-i18n="classification.rulesHelp">Elements whose IFC class does not tell what they are (for example proxies) are recognised by these rule sets. Changing them reads the model again.</p>
+            <fieldset class="group">
+              <legend class="small" data-i18n="classification.sets">Active rule sets</legend>
+              <div id="classificationSets" class="layer-list"></div>
+            </fieldset>
+            <button type="button" class="button" id="classificationImport" data-i18n="classification.import">Import rule set …</button>
+            <input type="file" id="classificationFile" accept=".json,application/json" hidden>
+          </details>
+        </div>
         <div class="card quiet-card">
           <h3 data-i18n="step.load.continue.title">Continue working</h3>
           <p class="small" data-i18n-html="step.load.continue.text">Settings are remembered automatically per IFC file in this browser. A saved project file (<code>.tfp.json</code>) can be opened after the IFC file has been loaded.</p>
@@ -98,6 +112,43 @@
           <input id="title" type="text" data-i18n-attr="placeholder:step.storey.titlePlaceholder" placeholder="e.g. og 2" autocomplete="off" spellcheck="false" aria-describedby="titleHelp">
           <p class="small" id="titleHelp"><span data-i18n="braille.check">Check:</span> <span class="braille-text large" id="titleBraille">–</span></p>
         </div>
+        <div class="card profile-card" id="profileCard">
+          <div class="field">
+            <label for="profile" data-i18n="profile.label">Regional profile</label>
+            <select id="profile" aria-describedby="profileSummary profileReview"></select>
+          </div>
+          <p class="small" id="profileSummary"></p>
+          <p class="small warn-text" id="profileReview" hidden></p>
+          <details class="advanced" id="profileOptions">
+            <summary data-i18n="profile.options">Profile options</summary>
+            <div class="field-row">
+              <div class="field">
+                <label for="brailleTable" data-i18n="profile.table">Braille table</label>
+                <select id="brailleTable"></select>
+              </div>
+              <div class="field">
+                <label for="brailleDimensions" data-i18n="profile.dimensions">Braille dimensions</label>
+                <select id="brailleDimensions" aria-describedby="brailleDimensionsSource"></select>
+              </div>
+            </div>
+            <p class="small" id="brailleDimensionsSource"></p>
+            <p class="small" id="profileChanged" hidden></p>
+            <div class="tool-row">
+              <div class="field compact">
+                <label for="profileName" data-i18n="profile.name">Name for your profile</label>
+                <input id="profileName" type="text" autocomplete="off">
+              </div>
+              <button type="button" class="button" id="profileSave" data-i18n="profile.save">Save as my profile</button>
+            </div>
+            <div class="tool-row">
+              <button type="button" class="button" id="profileExport" data-i18n="profile.export">Export profile</button>
+              <button type="button" class="button" id="profileImport" data-i18n="profile.import">Import profile …</button>
+              <button type="button" class="button quiet" id="profileReset" data-i18n="profile.reset">Undo changes to the profile</button>
+              <button type="button" class="button quiet" id="profileDelete" data-i18n="profile.delete" hidden>Delete my profile</button>
+            </div>
+            <input type="file" id="profileFile" accept=".json,application/json" hidden>
+          </details>
+        </div>
         <details class="tips">
           <summary data-i18n="tips.summary">What to look out for</summary>
           <ul>
@@ -123,7 +174,8 @@
         <div class="field-row">
           <div class="field">
             <label for="scale" data-i18n="field.scale">Scale</label>
-            <span class="unit-field prefix"><span>1:</span><input id="scale" class="scale-field" type="number" min="20" max="500" step="10" value="100" inputmode="numeric"></span>
+            <span class="unit-field prefix"><span>1:</span><input id="scale" class="scale-field" type="number" min="10" max="1000" step="1" value="100" inputmode="numeric" list="scalePresets"></span>
+            <datalist id="scalePresets"><option value="50"></option><option value="96"></option><option value="100"></option><option value="125"></option><option value="192"></option><option value="200"></option></datalist>
           </div>
           <div class="field">
             <label for="sectionHeight" data-i18n="step.align.sectionHeight">Section height above floor</label>
@@ -176,6 +228,7 @@
       <!-- Step 4: rooms -->
       <section class="step" data-step="4" data-i18n-attr="aria-label:step.rooms.name" hidden>
         <p class="intro" data-i18n="step.rooms.intro">Every room becomes its own tile with a texture and a braille label. Check names, room types and braille texts.</p>
+        <p class="small warn-text" id="roomsReview" hidden></p>
         <div class="row-between">
           <p class="summary-line" id="roomCount"></p>
           <div class="field compact search-field">
@@ -202,6 +255,41 @@
           <button type="button" class="button" data-tool="room" aria-pressed="false" data-i18n="tool.room">Rooms from walls</button>
         </div>
         <ul class="list" id="derivedList" hidden></ul>
+        <details class="advanced" id="rulesBox">
+          <summary data-i18n="rules.title">Advanced: room-type rules and abbreviations</summary>
+          <p class="small" data-i18n="rules.help">Room names are matched at word starts against these rule sets, from top to bottom; the first match decides the type. Names that match nothing are living rooms.</p>
+          <ol class="list rule-sets" id="ruleSetList" data-i18n-attr="aria-label:rules.sets"></ol>
+          <div class="tool-row">
+            <div class="field compact">
+              <label for="patternText" data-i18n="rules.pattern">Room name or word start</label>
+              <input id="patternText" type="text" autocomplete="off">
+            </div>
+            <div class="field compact">
+              <label for="patternType" data-i18n="rules.type">Type</label>
+              <select id="patternType"></select>
+            </div>
+            <button type="button" class="button" id="patternAdd" data-i18n="rules.add">Add rule</button>
+          </div>
+          <div class="tool-row">
+            <button type="button" class="button" id="ruleSetImport" data-i18n="rules.import">Import rule set …</button>
+            <input type="file" id="ruleSetFile" accept=".json,application/json" hidden>
+          </div>
+          <h3 class="small-title" data-i18n="abbr.title">Braille abbreviations</h3>
+          <p class="small" data-i18n="abbr.help">For a room name, braille texts from long to short; the first one that fits into the tile is used.</p>
+          <div class="tool-row">
+            <div class="field compact">
+              <label for="abbrName" data-i18n="abbr.name">Room name</label>
+              <input id="abbrName" type="text" autocomplete="off">
+            </div>
+            <div class="field compact">
+              <label for="abbrTexts" data-i18n="abbr.texts">Braille texts, separated by commas</label>
+              <input id="abbrTexts" type="text" autocomplete="off" spellcheck="false" aria-describedby="abbrBraille">
+            </div>
+            <button type="button" class="button" id="abbrAdd" data-i18n="abbr.add">Add abbreviation</button>
+          </div>
+          <p class="small"><span data-i18n="braille.check">Check:</span> <span class="braille-text" id="abbrBraille">–</span></p>
+          <ul class="list" id="abbrList"></ul>
+        </details>
         <details class="tips">
           <summary data-i18n="tips.summary">What to look out for</summary>
           <ul>
@@ -268,7 +356,8 @@
         <p class="intro" data-i18n="step.plates.intro">If the model is larger than the print bed, it is split into plates that are joined with puzzle joints.</p>
         <div class="field">
           <label for="bedPreset" data-i18n="step.plates.printer">Printer</label>
-          <select id="bedPreset"></select>
+          <select id="bedPreset" aria-describedby="printerNote"></select>
+          <p class="small" id="printerNote"></p>
         </div>
         <div class="field-row">
           <div class="field">
@@ -280,8 +369,12 @@
             <span class="unit-field"><input id="bedH" type="number" value="320" step="5" min="50" inputmode="numeric"><span>mm</span></span>
           </div>
           <div class="field">
+            <label for="bedMargin" data-i18n="step.plates.bedMargin">Margin</label>
+            <span class="unit-field"><input id="bedMargin" type="number" value="5" step="1" min="0" inputmode="numeric"><span>mm</span></span>
+          </div>
+          <div class="field">
             <label for="scale6" data-i18n="field.scale">Scale</label>
-            <span class="unit-field prefix"><span>1:</span><input id="scale6" class="scale-field" type="number" min="20" max="500" step="10" value="100" inputmode="numeric"></span>
+            <span class="unit-field prefix"><span>1:</span><input id="scale6" class="scale-field" type="number" min="10" max="1000" step="1" value="100" inputmode="numeric" list="scalePresets"></span>
           </div>
         </div>
         <div class="card plate-info" id="plateInfo" aria-live="polite"></div>
@@ -337,6 +430,7 @@
           <summary data-i18n="step.export.printTips">Printing notes</summary>
           <ul>
             <li data-i18n-html="step.export.tip1">Open the 3MF in Bambu Studio, OrcaSlicer or PrusaSlicer, answer "load as a single object with multiple parts" with <b>Yes</b> and assign filaments to the tiles – or print everything in one colour.</li>
+            <li id="singleMaterialNote" data-i18n="step.export.singleMaterial">Without an automatic material system: print in one colour, or pause the print at the height of the tiles and change the filament, or print the tiles separately and glue them in.</li>
             <li data-i18n="step.export.tip2">Matte PLA, 0.2 mm layer height (textures possibly 0.12 mm), 15 % infill, no supports.</li>
             <li data-i18n="step.export.tip3">Print one plate first and let it be explored by touch.</li>
             <li data-i18n-html="step.export.tip4"><b>Have braille proof-read by a braille reader before use.</b></li>

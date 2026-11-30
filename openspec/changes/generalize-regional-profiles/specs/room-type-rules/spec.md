@@ -12,7 +12,7 @@ Room names SHALL be matched against the patterns of the active rule sets at word
 
 #### Scenario: Word start
 - **WHEN** the active sets contain the pattern "hall" and a room is named "Entrance hall"
-- **THEN** the room is `circulation`, while a room named "Hallmark office" is not matched by "hall" at a later word
+- **THEN** the room is `circulation`, while in a room named "Townhall office" "hall" is not at a word start and does not match
 
 #### Scenario: Order matters
 - **WHEN** a German set lists "Wohnküche" (`living`) before "Küche" (`kitchen`)

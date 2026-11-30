@@ -11,6 +11,9 @@ export default {
     language: "de",
     standard: "Das System der deutschen Brailleschrift, Basisschrift",
     reviewStatus: "pending review",
+    reviewer: null,
+    reviewDate: null,
+    notes: "Letters a–j directly after a number are written without the letter sign (dots 6); see docs/braille.md.",
   },
   // Single characters and multi-character groups; the engine matches the longest group first.
   signs: {

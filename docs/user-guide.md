@@ -32,20 +32,24 @@ Drag the IFC file into the window or click **Choose IFC file …**. Large files 
 
 Notes about the file appear at the top of the step, for example when storey elevations had to be taken from the walls. Without notes the app moves on to step 2 by itself.
 
+The card **Building elements** shows how many walls, windows, doors and stairs were recognised and why: by their IFC class, a classification reference, a layer rule, as part of another element or by a keyword. If proxies or parts were not recognised, their layers are listed – if walls are missing in the preview, switch on or import a rule set under **Rules for building elements**; the model is then read again. See [profiles.md](profiles.md#classification-rules).
+
 The app remembers your settings for each IFC file in this browser. To continue on another computer or to share your work, save a **project file** (header, or step 7) and open it after loading the same IFC file.
 
 ## Step 2 – Choose storey
 
 Every storey becomes its own tactile model. Choose the storey; the list shows the number of spaces and the elevation. Storeys without spaces are marked – their tiles are derived from the walls and numbered; give them names in step 4.
 
-**Title in braille:** a short title for the strip at the bottom of the model, for example "eg" or "og 2". The check below the field shows the braille dots (Unicode braille). If a character cannot be written in braille, the field is marked.
+**Title in braille:** a short title for the strip at the bottom of the model, for example "eg" or "og 2". The check below the field shows the braille dots (Unicode braille). If a character cannot be written with the braille table, the field is marked.
+
+**Regional profile:** decides the braille table, the braille dimensions, the room names the app recognises, the layer rules and the default printer. On first start the app chooses "Germany" with a German interface and "International – English UEB" otherwise. The notice below the profile says whether the braille table has been reviewed by a braille reader. Under **Profile options** you can choose another braille table or braille dimensions for this project, save the result as your own profile, and export or import profiles to share them. See [profiles.md](profiles.md) and [braille.md](braille.md).
 
 ## Step 3 – Align and crop
 
 ![Step 3: rotation, scale, section height and crop tools](images/step-align.png)
 
 - **Rotation** (0/90/180/270°): what is "up" in the plan becomes the far edge of the model. The chamfered corner always marks the top left.
-- **Scale:** 1:100 ("1 cm = 1 m") is easy to explain. A smaller scale saves print plates but makes rooms, doors and braille areas tighter. If the model needs many plates, the app suggests a scale.
+- **Scale:** 1:100 ("1 cm = 1 m") is easy to explain. A smaller scale saves print plates but makes rooms, doors and braille areas tighter. If the model needs many plates, the app suggests a scale. The field offers 1:50, 1:96, 1:100, 1:125, 1:192 and 1:200 and accepts any whole number.
 - **Section height:** the floor plan is a horizontal cut at this height above the floor (default 1.10 m). Windows and parapets become low walls, doors become gaps.
 - **Design variants:** if the model contains Archicad design options, untick the ones you do not want.
 - **Crop:** only the marked rectangle goes on the model – for example one flat of a large building.
@@ -64,11 +68,13 @@ Every room becomes its own tile with a texture and a braille label.
 - **Tick:** untick to leave a room out (for example shafts).
 - **Name:** change the room name; the IFC name stays visible below.
 - **Type:** determines texture and colour – bathroom/WC (dots), kitchen (diagonal grooves), corridor/guide path (longitudinal grooves), living and service rooms (smooth), or "no tile".
-- **Braille:** leave empty for the automatic text (whole word, otherwise an abbreviation). The check shows the dots. "too small" means that no text fits into the room; "cannot be represented" that a character has no braille cell.
+- **Braille:** leave empty for the automatic text (whole word, otherwise an abbreviation). The check shows the dots. "too small" means that no text fits into the room; "cannot be represented" that a character has no braille cell. If a room name contains a letter the braille table cannot write, the app uses a shorter form before that letter or the room number, and says so below the field – enter a braille text in that case.
 
 The chips above the table show which textures are used. Keep it to at most 4–5 different textures so that they remain clearly distinguishable.
 
 **Rooms from walls:** for areas without spaces in the IFC, enter a name and mark a rectangle – tiles are created between the walls.
+
+**Advanced: room-type rules and abbreviations.** The list shows the rule sets that turn room names into types, in the order they are tried. Switch sets on or off, move them up or down, add your own rule (a room name or word start and a type), or import and export rule sets. Below, add braille abbreviations: a room name and braille texts from long to short, for example "Lobby" → "lobby, lob". Your changes belong to the project and are saved with it. See [profiles.md](profiles.md#room-type-rules).
 
 > Have every braille text proof-read by a braille reader before the model is used.
 
@@ -88,7 +94,7 @@ Guide paths show the way through the building as grooves in walking direction. T
 
 If the model is larger than the print bed, it is split into plates joined with puzzle joints.
 
-- **Printer:** choose a preset or enter the bed size.
+- **Printer:** choose a preset, or enter your own bed size and margin (remembered in this browser). The note below says whether the printer prints several materials; the presets and their sources are listed in `app/profiles/printers.json`.
 - **Split automatically** places the cuts so that they avoid rooms, braille and stairs, and puts the puzzle joints at free places.
 - **+ Vertical / + Horizontal** adds a cut; **No split** removes all.
 - **Cuts:** drag a cut in the preview or type its position; choose the direction of the joints. A cut without free place for joints is marked.
@@ -110,7 +116,7 @@ If the model is larger than the print bed, it is split into plates joined with p
 
 The file formats are described in [file-formats.md](file-formats.md).
 
-**Printing notes:** open the 3MF, answer "load as a single object with multiple parts" with yes, and assign filaments to the tiles – or print everything in one colour. Matte PLA, 0.2 mm layers (textures possibly 0.12 mm), 15 % infill, no supports. Print one plate first and let it be explored by touch.
+**Printing notes:** open the 3MF, answer "load as a single object with multiple parts" with yes, and assign filaments to the tiles – or print everything in one colour. Without an automatic material system, pause the print at the height of the tiles and change the filament, or print the tiles separately and glue them in. Matte PLA, 0.2 mm layers (textures possibly 0.12 mm), 15 % infill, no supports. Print one plate first and let it be explored by touch.
 
 ## Keyboard
 

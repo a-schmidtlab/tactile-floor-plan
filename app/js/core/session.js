@@ -2,9 +2,10 @@
 // worker.js connects it to a Web Worker; tests drive it directly in Node.
 //
 // Messages (interface -> session), see docs/architecture.md:
-//   {type: "load", data: ArrayBuffer, wasm?: ArrayBuffer}
+//   {type: "load", data: ArrayBuffer, wasm?: ArrayBuffer, classification?: rule sets}
 //   {type: "labels", labels: {room, guidePath, plateAndWalls, tile, plate, ...}}   localized name templates
-//   {type: "compute", storeyId, storey}            storey = storey settings (project-file.js)
+//   {type: "compute", storeyId, storey, profile?}  storey = storey settings (project-file.js),
+//                                                  profile = settings profile with overrides applied
 //   {type: "propose"}                              automatic cuts for the last computed storey
 //   {type: "joints", index, axis, pos, dir}        joints for a cut placed by hand
 //   {type: "pdfGuidePaths", wall, guide, w, h, res, layers}
@@ -16,6 +17,8 @@ import { readIfc } from "./ifc-reader.js";
 import { prepareModel, extractFloorPlan } from "./section.js";
 import { buildTactileModel } from "./tactile-model.js";
 import { withValues, roomType } from "./settings.js";
+import { profileValues } from "./profiles.js";
+import { table as brailleTable } from "./braille/index.js";
 import * as Tiling from "./tiling.js";
 import { buildMeshes } from "./mesh.js";
 import { build3mf, stlZip, stl } from "./export-print.js";
@@ -69,7 +72,7 @@ export function createSession(W, post) {
       const url = URL.createObjectURL(new Blob([msg.wasm], { type: "application/wasm" }));
       wasm = () => url;
     }
-    model = await readIfc(W, new Uint8Array(msg.data), progress, wasm);
+    model = await readIfc(W, new Uint8Array(msg.data), progress, wasm, { classification: msg.classification });
     progress("progress.prepare", 0.95);
     prepared = prepareModel(model);
     planCache = { key: null, plan: null };
@@ -81,7 +84,7 @@ export function createSession(W, post) {
       storeys: model.storeys.filter((g) => g.spaces.length || g.walls).map((g) => ({ id: g.id, name: g.name, spaces: g.spaces.length, walls: g.walls, elevation: g.elevation, z: g.z })),
       variants,
       elements: model.elements.size,
-      schema: model.schema, unit: model.unit, warnings: model.warnings,
+      schema: model.schema, unit: model.unit, warnings: model.warnings, classification: model.classification,
     });
   }
 
@@ -98,7 +101,7 @@ export function createSession(W, post) {
     const plan = planCache.plan;
     if (!plan) throw codedError("session.empty_storey", "The storey has neither spaces nor walls");
     progress("progress.tactile", 0.5);
-    const S = withValues(st.settings);
+    const S = msg.profile ? withValues(st.settings, withValues(profileValues(msg.profile))) : withValues(st.settings);
     const m = buildTactileModel(plan, S, st.extras, names());
     const plates = st.cuts && st.cuts.length ? Tiling.plates(m, st.cuts, S.tiling) : [];
     const hint = Tiling.scaleHint(m, S);
@@ -117,15 +120,17 @@ export function createSession(W, post) {
       const a = edits[r.id] || {};
       const rt = a.type ? S.room_types.find((t) => t.type === a.type) : roomType(a.name ?? r.name, S);
       const tile = m.tiles.find((f) => f.id === r.id);
+      const issue = m.brailleIssues.find((x) => !x.title && x.name === (a.name ?? r.name));
       return { id: r.id, ifcName: r.name, name: a.name ?? r.name, type: rt ? rt.type : "living", off: !!a.off,
         braille: tile ? tile.braille_text : null, ownBraille: a.braille || "", area: +(r.geom.getArea()).toFixed(1),
-        floor_rel_m: r.floor_rel_m };
+        floor_rel_m: r.floor_rel_m, brailleIssue: issue ? { text: issue.text, character: issue.character } : null };
     });
     post({
       type: "result",
       svg: renderSvg(m, S, { plates, layers: st.layers, labels: { plate: (nr) => fill(labels.plate, { nr }) } }),
       plate: m.plate, mapping: m.mapping, aids,
       rooms, tiles: m.tiles.length, legend: m.legend, warnings: m.warnings,
+      brailleIssues: m.brailleIssues, brailleTable: m.brailleTable,
       floorLevels: plan.floorLevels, withoutSpaces: plan.withoutSpaces,
       plates: plates.map((t) => ({ size: t.size, fits: t.fits, tiles: t.tiles.length, chamfer: t.chamfer, warnings: t.warnings })),
       duration: Date.now() - t0,
@@ -173,7 +178,9 @@ export function createSession(W, post) {
       return;
     }
     if (msg.format === "legend") {
-      const L = buildLegend(m, { name, scale: S.scale, title: S.title }, labels.legend ? { ...DEFAULT_LEGEND_TEXTS, ...withFunctions(labels.legend) } : DEFAULT_LEGEND_TEXTS);
+      const tb = brailleTable(S.braille_table);
+      const info = { name, scale: S.scale, title: S.title, roomTypes: S.room_types, table: { name: tb.meta.name, reviewStatus: tb.meta.reviewStatus } };
+      const L = buildLegend(m, info, labels.legend ? { ...DEFAULT_LEGEND_TEXTS, ...withFunctions(labels.legend) } : DEFAULT_LEGEND_TEXTS);
       const base = safeName(fill(labels.fileLegend, { name }));
       post({ type: "export", files: [{ name: base + ".txt", data: new TextEncoder().encode(L.text) }, { name: base + ".html", data: new TextEncoder().encode(L.html) }] });
       return;
@@ -236,5 +243,7 @@ function withFunctions(t) {
   const out = { ...t };
   if (typeof t.heading === "string") out.heading = (name, scale) => fill(t.heading, { name, scale });
   if (typeof t.title === "string") out.title = (title) => fill(t.title, { title });
+  if (typeof t.textures === "string") out.textures = (list) => fill(t.textures, { list });
+  if (typeof t.table === "string") out.table = (name) => fill(t.table, { name });
   return out;
 }

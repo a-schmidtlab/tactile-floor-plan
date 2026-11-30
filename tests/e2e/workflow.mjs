@@ -3,13 +3,15 @@
 // load the synthetic apartment, choose a storey, title, rotation, room table with braille check,
 // guide paths from the layered PDF and drawn with the keyboard, a crop entered as numbers, print plates
 // (proposal, horizontal cut added and removed), all downloads, project file round trip, language switch
-// at runtime, migration of settings of the predecessor. Every step is audited with axe-core in the
+// at runtime, migration of settings of the predecessor, regional profiles (first-start choice, review
+// notices, abbreviations, room-type rules with invalid import, printers, scale 1:96, profile export
+// and import, settings kept after reopening). Every step is audited with axe-core in the
 // light and dark theme, and screenshots are taken at three widths.
 //
 //   node tests/e2e/workflow.mjs [--lang en,de] [--out test-output/e2e]
 //
 // Fails on console errors, failed checks or serious/critical accessibility violations.
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { ROOT, startServer, chromePath } from "./support.mjs";
@@ -99,6 +101,11 @@ for (const lang of LANGS) {
   await settle(0);
   check(await page.$eval("#panelTitle", (e) => document.querySelector('.step[data-step="2"]').hidden === false), "after loading, step 2 opens");
   check((await page.$$("#storeyList input")).length === 2, "two storeys listed");
+  check(!(await page.$eval("#classificationBox", (e) => e.hidden)), "element classification report shown in step 1");
+  await step(1);
+  await page.$eval("#classificationBox details", (d) => { d.open = true; });
+  await audit("step 1 (classification)");
+  await step(2);
 
   // ---- step 2: storey and title
   let n = await answers();
@@ -107,6 +114,10 @@ for (const lang of LANGS) {
   await page.focus("#title");
   await page.keyboard.type("eg");
   check((await text("#titleBraille")) === "⠑⠛", "braille check of the title");
+  const firstProfile = lang === "de" ? "germany" : "international-en";
+  check(await page.$eval("#profile", (e) => e.value) === firstProfile, `first start: profile ${firstProfile} shown in step 2`);
+  check(!(await page.$eval("#profileReview", (e) => e.hidden)), "braille review notice at the title");
+  await page.$eval("#profileOptions", (d) => { d.open = true; });
   await audit("step 2");
   await shots("2_storey");
 
@@ -126,6 +137,14 @@ for (const lang of LANGS) {
   check((await page.$$("#cropList li")).length === 1, "crop entered as numbers");
   await click('#cropList [data-remove="crop"]');
   await pause(300);
+  const status100 = await text("#status");
+  n = await answers();
+  await page.$eval("#scale", (e) => { e.value = "96"; e.dispatchEvent(new Event("change", { bubbles: true })); });
+  await settle(n);
+  check((await text("#status")) !== status100 && (await page.$eval("#scale6", (e) => e.value)) === "96", "scale 1:96 computed");
+  n = await answers();
+  await page.$eval("#scale", (e) => { e.value = "100"; e.dispatchEvent(new Event("change", { bubbles: true })); });
+  await settle(n);
   await audit("step 3");
   await shots("3_align");
 
@@ -138,6 +157,34 @@ for (const lang of LANGS) {
   await page.keyboard.type("€");
   check(await page.evaluate((e) => e.getAttribute("aria-invalid") === "true", field), "unrepresentable braille is flagged (aria-invalid)");
   await field.evaluate((e) => { e.value = ""; e.dispatchEvent(new Event("input", { bubbles: true })); });
+  check(!(await page.$eval("#roomsReview", (e) => e.hidden)), "braille review notice in the room step");
+  await page.$eval("#rulesBox", (d) => { d.open = true; });
+  const roomRow = (name) => page.$$eval("#roomTable tbody tr", (trs, nm) => {
+    const tr = trs.find((x) => x.querySelector('[data-field="name"]').value === nm);
+    return tr && { braille: tr.querySelector('[data-field="braille"]').placeholder, type: tr.querySelector('[data-field="type"]').value };
+  }, name);
+  // custom abbreviation
+  await page.$eval("#abbrName", (e) => { e.value = "Kitchen"; });
+  await page.$eval("#abbrTexts", (e) => { e.value = "kit"; });
+  n = await answers();
+  await click("#abbrAdd");
+  await settle(n);
+  check((await roomRow("Kitchen"))?.braille === "kit", "custom abbreviation used for the kitchen");
+  // own room-type rule
+  await page.$eval("#patternText", (e) => { e.value = "Bathroom"; });
+  await page.select("#patternType", "service");
+  n = await answers();
+  await click("#patternAdd");
+  await settle(n);
+  check((await roomRow("Bathroom"))?.type === "service", "own rule: Bathroom is a service room");
+  // invalid rule set import: the line and the unknown value are named
+  const invalid = path.join(OUT, `invalid-rules-${lang}.json`);
+  writeFileSync(invalid, '{\n  "id": "x",\n  "name": "Test",\n  "language": "en",\n  "rules": [\n    {"type": "wet", "patterns": ["Bath"]},\n    {"type": "office", "patterns": ["Office"]}\n  ]\n}\n');
+  await (await page.$("#ruleSetFile")).uploadFile(invalid);
+  await page.waitForFunction(() => !document.querySelector("#errorBanner").hidden, { timeout: 10000 });
+  const banner = await text("#errorBanner .banner-text");
+  check(banner.includes("7") && banner.includes("office"), `invalid import rejected with line and value: ${banner}`);
+  await click("#errorClose");
   await audit("step 4");
   await shots("4_rooms");
 
@@ -166,8 +213,23 @@ for (const lang of LANGS) {
   await audit("step 5");
   await shots("5_guide_paths");
 
-  // ---- step 6: plates
+  // ---- step 6: plates, printers
   await step(6);
+  n = await answers();
+  await page.select("#bedPreset", "bambu-lab-p1s");
+  await settle(n);
+  check((await text("#plateInfo")).includes("246"), "printer preset 256 × 256 mm with 5 mm margin gives 246 × 246 mm");
+  n = await answers();
+  await page.select("#bedPreset", "prusa-mini-plus");
+  await settle(n);
+  check((await text("#printerNote")).length > 0 && !(await page.$eval("#singleMaterialNote", (e) => e.hidden)), "single-material printer: printing notes shown");
+  n = await answers();
+  await page.$eval("#bedW", (e) => { e.value = "400"; e.dispatchEvent(new Event("change", { bubbles: true })); });
+  await settle(n);
+  n = await answers();
+  await page.$eval("#bedH", (e) => { e.value = "400"; e.dispatchEvent(new Event("change", { bubbles: true })); });
+  await settle(n);
+  check((await page.$eval("#bedPreset", (e) => e.value)) === "custom" && (await text("#plateInfo")).includes("390"), "custom bed 400 × 400 mm used");
   n = await answers();
   await page.$eval("#scale6", (e) => { e.value = "20"; e.dispatchEvent(new Event("change", { bubbles: true })); });
   await settle(n);
@@ -219,6 +281,38 @@ for (const lang of LANGS) {
   await pause(800);
   check((await page.$$eval("#messageList .message-text", (m) => m.map((x) => x.textContent).join(" "))).includes(project), "project file loaded again");
 
+  // ---- profile: export, switch, import (sharing with a colleague)
+  await step(2);
+  await page.$eval("#profileOptions", (d) => { d.open = true; });
+  const summary = await text("#profileSummary");
+  await click("#profileExport");
+  let profileFile = null;
+  for (let i = 0; i < 40 && !profileFile; i++) { await pause(250); profileFile = readdirSync(out).find((f) => f.endsWith(".tfp-profile.json")); }
+  check(!!profileFile, "profile exported");
+  n = await answers();
+  await page.select("#profile", firstProfile === "germany" ? "international-en" : "germany");
+  await settle(n);
+  check((await text("#profileSummary")) !== summary, "switching the profile changes braille table and rules");
+  if (profileFile) {
+    n = await answers();
+    await (await page.$("#profileFile")).uploadFile(path.join(out, profileFile));
+    await settle(n);
+    check((await page.$eval("#profile", (e) => e.value)).startsWith("my-") && (await text("#profileSummary")) === summary, "imported profile gives identical settings");
+  }
+
+  // ---- settings kept after reopening the app
+  await page.reload({ waitUntil: "load" });
+  await page.waitForFunction(() => document.body.dataset.ready === "1");
+  await (await page.$("#ifcFile")).uploadFile(IFC);
+  await settle(0);
+  n = await answers();
+  await click('#storeyList input[value]:not(:checked)');
+  await settle(n);
+  await step(4);
+  check((await page.$$eval("#abbrList li", (l) => l.length)) === 1 && (await page.$$eval("#ruleSetList li", (l) => l.length)) >= 6, "abbreviation and own rule set kept after reopening");
+  await step(6);
+  check((await page.$eval("#bedW", (e) => e.value)) === "400", "custom bed kept after reopening");
+
   // ---- language switch at runtime
   const other = lang === "de" ? "en" : "de";
   const introBefore = await text('.step[data-step="7"] .intro');
@@ -244,7 +338,8 @@ for (const lang of LANGS) {
     check(await page.$eval("html", (e) => e.dataset.theme) === "dark", "theme of the predecessor taken over");
     await (await page.$("#ifcFile")).uploadFile(IFC);
     await settle(0);
-    const storey = await page.evaluate(() => Object.entries(JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith("tfp:apartment"))))));
+    const storey = await page.evaluate((key) => Object.entries(JSON.parse(localStorage.getItem(key))), `tfp:apartment.ifc:${size}`);
+    check(await page.$eval("#profile", (e) => e.value) === "germany", "settings of the predecessor use the Germany profile");
     check(storey.some(([, s]) => s.settings?.title === "og 9" && s.section?.extra_rotation === 90), "settings of the predecessor converted");
     check(await page.evaluate((key) => localStorage.getItem(key) !== null, `tastmodell:apartment.ifc:${size}`), "predecessor settings kept (copied, not deleted)");
   }
