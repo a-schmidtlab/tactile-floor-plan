@@ -8,6 +8,8 @@
 //   TFP_PRIVATE_DENYLIST  optional path to a file with one term per line (# = comment).
 //                         Tracked files, paths and commit messages must not contain
 //                         any term. Matched terms are never printed, only their line number.
+//                         Exception: a line of README.md that carries the marker
+//                         "<!-- denylist-exception: acknowledgement -->" (deliberate public thanks).
 //
 // Exit code 0 = clean, 1 = violations found, 2 = the check itself failed.
 
@@ -74,6 +76,9 @@ function commits(cwd, range) {
 function isBinary(buffer) {
   return buffer.subarray(0, 8192).includes(0);
 }
+
+/** Marker for a README line that names a denylisted term on purpose (acknowledgements). */
+export const DENYLIST_EXCEPTION = "<!-- denylist-exception: acknowledgement -->";
 
 /** Terms from the private denylist as case-insensitive whole-word patterns. */
 export function loadDenylist(file) {
@@ -212,7 +217,9 @@ export function checkRepo({ cwd = process.cwd(), range = "HEAD", denylist = proc
         if (f.startsWith("app/vendor/") || !present(f)) continue; // third-party, checksum-verified
         const buf = read(f);
         if (isBinary(buf)) continue;
-        t = hit(buf.toString("utf8"));
+        let text = buf.toString("utf8");
+        if (f === "README.md") text = text.split("\n").filter((l) => !l.includes(DENYLIST_EXCEPTION)).join("\n");
+        t = hit(text);
         if (t) add("private-term", f, `content matches denylist entry on line ${t.line}`);
       }
       for (const c of log) {

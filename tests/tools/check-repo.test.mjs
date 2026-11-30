@@ -189,6 +189,20 @@ test("private denylist: files, paths and commit messages, without printing the t
   for (const x of f) assert.doesNotMatch(x.message, /acmetower|zx9/i);
 });
 
+test("private denylist: a marked acknowledgement line in README.md is the only exception", () => {
+  const dir = makeRepo();
+  const list = path.join(dir, "..", `denylist-${path.basename(dir)}.txt`);
+  temps.push(list);
+  writeFileSync(list, "AcmeTower\n");
+  put(dir, "README.md", "# Test\n\nThanks to AcmeTower for the idea. <!-- denylist-exception: acknowledgement -->\n");
+  put(dir, "docs/a.md", "Thanks to AcmeTower. <!-- denylist-exception: acknowledgement -->\n");
+  git(dir, ["commit", "-q", "-m", "Add thanks"]);
+  assert.deepEqual(run(dir, { denylist: list }).map((x) => `${x.rule}:${x.where}`), ["private-term:docs/a.md"]);
+  put(dir, "README.md", "# Test\n\nThanks to AcmeTower for the idea.\n");
+  git(dir, ["commit", "-q", "-m", "Remove marker"]);
+  assert.ok(run(dir, { denylist: list }).some((x) => x.where === "README.md"), "without the marker the line is found");
+});
+
 test("missing denylist file is reported", () => {
   const dir = makeRepo();
   assert.deepEqual(rules(run(dir, { denylist: path.join(dir, "nope.txt") })), ["denylist"]);

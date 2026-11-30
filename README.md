@@ -95,6 +95,10 @@ npm run build         # dist/tactile-floor-plan.html
 
 During development, serve the repository folder with any static web server (for example `python3 -m http.server`) and open <http://localhost:8000/app/>. Development follows the specifications and change plans in [`openspec/`](openspec/). Contributions are welcome – printers, room names of your language, layer rules of your office standard, braille reviews; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Acknowledgements
+
+Thanks to Jörk Finkbeiner, Tjasa Kogovsek and Alena Jacobs of Partner&Partner for the initial impulse for this project. <!-- lang-ok: names --> <!-- denylist-exception: acknowledgement -->
+
 ## License
 
 [MIT](LICENSE) © 2026 schmidtlab. Bundled third-party libraries keep their own licenses, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
