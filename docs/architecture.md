@@ -176,7 +176,7 @@ The public code uses these terms consistently (the private predecessor used Germ
 - A `Content-Security-Policy` meta tag allows only this start script (by hash), `blob:` and `data:` URLs and WebAssembly; nothing can be loaded from another origin. PDF.js runs on the main thread without eval.
 - The build is reproducible: no timestamps except `SOURCE_DATE_EPOCH` (default: time of the last commit). CI builds twice and compares the files byte by byte.
 
-The hosted version on GitHub Pages is the same file as `index.html` (see CONTRIBUTING.md, "Releasing").
+The hosted version on GitHub Pages is the file of the published release as `index.html`, deployed by `.github/workflows/pages.yml` after checking its checksum (see CONTRIBUTING.md, "Releasing").
 
 ## Testing
 

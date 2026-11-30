@@ -64,7 +64,7 @@ Maintainers who work with client projects can keep a list of private terms (clie
 1. Update `CHANGELOG.md`: move the entries of "Unreleased" to a section `## [x.y.z] – YYYY-MM-DD` (SemVer: a change of the project-file format or of export identifiers that old versions cannot read is a major version).
 2. Set the version in `package.json` (and `package-lock.json`, e.g. `npm version x.y.z --no-git-tag-version`), commit, push.
 3. Tag and push the tag: `git tag vx.y.z && git push origin vx.y.z`. Pre-releases use `vx.y.z-rc.n`.
-4. The workflow `release.yml` runs all checks and tests, builds twice and compares, runs the browser test against the built file from disk and hosted, uploads the release files (`tactile-floor-plan.html`, `.sha256`, `release-notes.md`) as artifact "release", and deploys the file to GitHub Pages.
+4. The workflow `release.yml` runs all checks and tests, builds twice and compares, runs the browser test against the built file from disk and hosted, and uploads the release files (`tactile-floor-plan.html`, `.sha256`, `release-notes.md`) as artifact "release".
 5. Create the release from the artifact with the project's account:
 
    ```bash
@@ -73,9 +73,10 @@ Maintainers who work with client projects can keep a list of private terms (clie
      --title "Tactile Floor Plan x.y.z" --notes-file release/release-notes.md [--prerelease]
    ```
 
-6. Check the hosted version: `node tests/e2e/workflow.mjs --target live`.
+6. Publishing a release (not a pre-release) starts `pages.yml`: it downloads the release file, checks its checksum and serves it on GitHub Pages. To serve another release by hand: `gh workflow run pages.yml -f tag=vx.y.z`.
+7. Check the hosted version: `node tests/e2e/workflow.mjs --target live`.
 
-Rollback: delete the release and push the previous tag's build to Pages by re-running its release workflow.
+Rollback: serve the previous release with `gh workflow run pages.yml -f tag=<previous tag>`, then delete the faulty release.
 
 ## Pull requests and authorship
 

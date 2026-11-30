@@ -1,0 +1,59 @@
+name: Pages
+
+# The hosted version: the file of a published release, served as index.html on GitHub Pages.
+# Runs when a (non-pre-)release is published, or by hand with the tag of a release.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to serve (for example v0.9.0)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Hosted version (GitHub Pages)
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read # wait until the uploaded artifact is listed
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Download the release file and check its checksum
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'tactile-floor-plan.html*' --dir release
+          (cd release && sha256sum -c tactile-floor-plan.html.sha256)
+          mkdir site
+          cp release/tactile-floor-plan.html site/index.html
+          cp release/tactile-floor-plan.html release/tactile-floor-plan.html.sha256 site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Wait until the artifact is listed
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            [ "$n" -ge 1 ] && exit 0
+            sleep 5
+          done
+          echo "artifact github-pages not listed"; exit 1
+      - id: deploy
+        uses: actions/deploy-pages@v5

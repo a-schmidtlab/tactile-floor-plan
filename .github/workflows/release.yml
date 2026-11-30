@@ -1,10 +1,10 @@
 name: Release
 
 # On a version tag (v1.2.3 or v1.2.3-rc.1): all checks, two builds that must be byte-identical, the
-# browser test against the built file (from disk and hosted, English and German), release files as
-# workflow artifact, and the hosted version on GitHub Pages.
-# The GitHub release itself is created by the maintainer from the artifact (see CONTRIBUTING.md,
-# "Releasing"), so that releases are published by the project's account.
+# browser test against the built file (from disk and hosted, English and German), and the release
+# files as workflow artifact. The GitHub release itself is created by the maintainer from the
+# artifact (see CONTRIBUTING.md, "Releasing"), so that releases are published by the project's
+# account; publishing it starts pages.yml, which serves the release file on GitHub Pages.
 
 on:
   push:
@@ -81,32 +81,3 @@ jobs:
             dist/tactile-floor-plan.html.sha256
             dist/release-notes.md
           if-no-files-found: error
-
-  pages:
-    name: Hosted version (GitHub Pages)
-    runs-on: ubuntu-latest
-    needs: verify
-    permissions:
-      actions: read # deploy-pages reads the uploaded artifact
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: release
-          path: release
-      - name: The hosted version is the release file
-        run: |
-          mkdir site
-          cp release/tactile-floor-plan.html site/index.html
-          cp release/tactile-floor-plan.html site/tactile-floor-plan.html
-          cp release/tactile-floor-plan.html.sha256 site/
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-      - id: deploy
-        uses: actions/deploy-pages@v5
